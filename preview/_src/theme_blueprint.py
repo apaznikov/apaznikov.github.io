@@ -1,0 +1,188 @@
+"""theme_blueprint.py: the Blueprint design (the tutorial's visual family). render(C, out, ctx) writes the variant."""
+import shutil
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ASSETS = HERE / 'blueprint'
+
+
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><rect x="1" y="1" width="30" height="30" rx="8" '
+        'fill="none" stroke="var(--cap)" stroke-width="1.5" opacity=".55"/><path d="M10 8H7v16h3" fill="none" stroke="var(--cap)" '
+        'stroke-width="2.6" stroke-linecap="round"/><path d="M22 8h3v16h-3" fill="none" stroke="var(--cap)" stroke-width="2.6" '
+        'stroke-linecap="round" stroke-dasharray="2.5 3"/><rect x="12.5" y="13" width="7" height="6" rx="1.5" fill="var(--access)"/></svg>')
+SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+
+
+def shell(C, ctx, title, desc, current, body):
+    nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>'
+                  for t, h in (('Home', 'index.html'), ('Research', 'index.html#work'), ('Teaching', 'index.html#teaching'),
+                               ('Publications', 'publications.html'), ('Contact', 'index.html#contact')))
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{C.esc(title)}</title>
+<meta name="description" content="{C.esc(desc)}">
+<meta property="og:title" content="{C.esc(title)}"><meta property="og:description" content="{C.esc(desc)}">
+<script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('home-theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+{ctx.banner}
+<header class="top"><div class="bar">
+<a class="brand" href="index.html">{LOGO}<span>Alexey Paznikov</span></a>
+<nav aria-label="Site">{nav}</nav>
+<button class="icon-btn" type="button" id="theme" aria-label="Switch light or dark theme">{SUN}</button>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer><div class="wrap"><p>Last updated December 2026 · <a href="https://github.com/apaznikov">github.com/apaznikov</a></p></div></footer>
+<script>
+(function(){{var b=document.getElementById('theme'),r=document.documentElement;
+function eff(){{var a=r.getAttribute('data-theme');if(a)return a;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}}
+b.addEventListener('click',function(){{var n=eff()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{{localStorage.setItem('home-theme',n)}}catch(e){{}}}});}})();
+</script>
+{C.MAIL_JS}
+{'<script src="pubs.js"></script>' if current == 'publications.html' else ''}
+</body>
+</html>
+'''
+
+
+def capability_diagram(C):
+    x = lambda k: 26 + k * 20
+    cells = ''.join(f'<rect x="{x(k) + 1.5}" y="70" width="17" height="30" rx="4" class="{"in" if k < 16 else "out"}"/>' for k in range(19))
+    return (f'<svg viewBox="0 0 420 150" class="capdiag" role="img" aria-label="A capability over a 16-byte buffer; the access at byte 16 is refused">'
+            f'<path d="M{x(0)} 66V44H{x(16)}V66" class="br"/><text x="{x(0)}" y="36" class="lab">p · [base, base+16)</text>{cells}'
+            f'<rect x="{x(16) + 1}" y="69" width="18" height="32" rx="5" class="ref"/>'
+            f'<path d="M{x(16) + 10} 136V110" class="probe"/><path d="M{x(16) + 4} 116l6 -9l6 9z" class="probe-head"/>'
+            f'<text x="{x(16) - 10}" y="148" class="code">p[16]</text></svg>')
+
+
+def home(C, ctx):
+    links = ''.join(C.link(t, h) for t, h in C.LINKS)
+    work = ''.join(
+        f'<article class="blk"><div class="blk-h"><span class="badge {k}">{k}</span><span class="yr">{C.esc(y)}</span></div>'
+        f'<h3>{C.esc(t)}</h3><p>{C.esc(d)}</p>'
+        + (f'<a class="next" href="{u}">{C.esc(lab)} →</a>' if u else '') + '</article>'
+        for k, y, t, d, u, lab in C.WORK)
+    pos = ''.join(f'<li><span class="yr">{C.esc(y)}</span><div><b>{C.esc(r)}</b>, {C.esc(o)}<p>{C.esc(d)}</p></div></li>' for y, r, o, d in C.POSITIONS)
+    grants = ''.join(f'<li>{C.esc(g)}</li>' for g in C.GRANTS)
+    comm = ''.join(f'<li>{C.esc(c)}</li>' for c in C.COMMITTEES)
+    hon = ''.join(f'<li>{C.esc(h)}</li>' for h in C.HONORS)
+    recent = sorted(C.PUBS, key=lambda p: -p['year'])[:5]
+    sel = ''.join(f'<li><span class="yr">{p["year"]}</span><span>{C.mark_self(p["text"])}</span></li>' for p in recent)
+    body = f'''
+<section class="hero wrap">
+<div class="hero-text">
+<span class="kicker">Senior Research Fellow · National University of Singapore</span>
+<h1>Alexey Paznikov</h1>
+<p class="lede">I work on making parallel programs fast and correct on the machines they actually run on: performance
+engineering, compilers, MPI and multithreading. At NUS I design efficient data-race detection algorithms and tools.</p>
+<nav class="links" aria-label="Profiles">{links}</nav>
+</div>
+<figure class="photo-sheet"><img src="photo-480.webp" width="240" height="320" alt="Alexey Paznikov">
+<figcaption>fig. 1</figcaption></figure>
+</section>
+
+<section class="wrap now" aria-labelledby="now-h">
+<h2 id="now-h"><span class="n">00</span>Now</h2>
+<ul class="dated">
+<li><span class="yr">2024–</span><span>Data-race detection algorithms and software at NUS.</span></li>
+<li><span class="yr">Dec 2026</span><span><a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.</span></li>
+</ul>
+</section>
+
+<section class="wrap" id="work" aria-labelledby="work-h">
+<h2 id="work-h"><span class="n">01</span>Selected work</h2>
+<div class="blocks">{work}</div>
+<div class="areas">
+<div><h3>Performance engineering</h3><p>Microarchitecture-aware optimisation, data and code layout, vectorisation, LLVM and Clang transformations, profiling and instrumentation.</p></div>
+<div><h3>HPC and MPI</h3><p>Task mapping, collective operations, one-sided communication (MPI RMA), hybrid models, distributed data structures.</p></div>
+<div><h3>Multithreading</h3><p>Scalable locks, lock-free, relaxed and persistent concurrent data structures, transactional and non-volatile memory, OpenMP.</p></div>
+</div>
+</section>
+
+<section class="wrap" id="teaching" aria-labelledby="teach-h">
+<h2 id="teach-h"><span class="n">02</span>Teaching</h2>
+<a class="feature" href="{C.TUTORIAL}">
+<div class="feature-text"><span class="kicker">Teaching artefact · 2026</span><h3>Memory safety in hardware</h3>
+<p>Nine short C programs with classic memory errors, run on a capability processor in QEMU and on an FPGA board, on
+x86-64 and under AddressSanitizer. Step-through replays, a fault-line decoder, exercises and a grader that runs in the
+browser.</p><span class="next">Open the tutorial →</span></div>
+<div class="feature-fig">{capability_diagram(C)}</div></a>
+<p class="courses">Courses taught: Parallel Programming · Computer Systems · Performance Engineering (Compiler Optimisation) ·
+Parallel Computing Technologies · Object-oriented Programming (C++). Supervision: more than 30 bachelor and master
+students, 6 PhD students.</p>
+</section>
+
+<section class="wrap" aria-labelledby="pubs-h">
+<h2 id="pubs-h"><span class="n">03</span>Recent publications</h2>
+<ul class="dated pubs">{sel}</ul>
+<p><a class="next" href="publications.html">All {len(C.PUBS)} publications, with filters →</a></p>
+</section>
+
+<section class="wrap" aria-labelledby="exp-h">
+<h2 id="exp-h"><span class="n">04</span>Experience</h2>
+<ul class="timeline">{pos}</ul>
+<p class="edu"><b>Education</b> · Ph.D. in Computer Science (2010–2013) and M.S. in Computer Science (2005–2010),
+Siberian State University of Telecommunications and Information Sciences, Novosibirsk.
+<a href="{ctx.up}publications/Paznikov-Thesis-2013.pdf">Thesis (PDF)</a>.</p>
+</section>
+
+<section class="wrap" aria-labelledby="svc-h">
+<h2 id="svc-h"><span class="n">05</span>Funding and service</h2>
+<details open><summary>Research grants, as principal investigator ({len(C.GRANTS)})</summary><ul class="plain">{grants}</ul></details>
+<details><summary>Program committees and editorial boards ({len(C.COMMITTEES)})</summary><ul class="plain">{comm}</ul></details>
+<details><summary>Honours and awards ({len(C.HONORS)})</summary><ul class="plain">{hon}</ul></details>
+</section>
+
+<section class="wrap" id="contact" aria-labelledby="ct-h">
+<h2 id="ct-h"><span class="n">06</span>Contact</h2>
+<p class="contact"><a class="mono" href="#contact" data-mail="{C.MAIL}">{C.MAIL}</a> · <a href="https://github.com/apaznikov">GitHub</a> ·
+<a href="https://www.linkedin.com/in/apaznikov/">LinkedIn</a> · <a href="https://t.me/sysproghub">Telegram blog (in Russian)</a></p>
+</section>
+'''
+    return shell(C, ctx, 'Alexey Paznikov', 'Senior Research Fellow at NUS: performance engineering, compilers and parallel systems; '
+                 'data-race detection.', 'index.html', body)
+
+
+def publications(C, ctx):
+    years = sorted({p['year'] for p in C.PUBS}, reverse=True)
+    groups = ''
+    for y in years:
+        items = ''.join(f'<li data-kind="{p["kind"]}" data-ru="{int(p["ru"])}"><span class="badge {p["kind"]}">{p["kind"]}</span>'
+                        f'{" <span class=\"badge ru\">ru</span>" if p["ru"] else ""}<span class="t">{C.mark_self(p["text"])}</span></li>'
+                        for p in C.PUBS if p['year'] == y)
+        groups += f'<section class="year" data-year="{y}"><h2>{y if y else "undated"}</h2><ul>{items}</ul></section>'
+    body = f'''
+<section class="wrap pubs-page">
+<span class="kicker">Publications</span>
+<h1>All publications</h1>
+<p class="lede">{len(C.PUBS)} journal articles and conference papers, newest first, as listed on the current site. The
+2020 online-first entry of the Journal of Supercomputing paper is folded into its 2021 volume.</p>
+<div class="filters" role="group" aria-label="Filter publications">
+<label for="q" class="sr-only">Search</label><input id="q" type="search" placeholder="Search titles, venues, co-authors">
+<div class="seg" id="kind"><button type="button" aria-pressed="true" data-v="all">All</button><button type="button" aria-pressed="false" data-v="journal">Journal</button><button type="button" aria-pressed="false" data-v="conference">Conference</button></div>
+<label class="ck"><input type="checkbox" id="en"> English only</label>
+<span id="count" class="mono" aria-live="polite"></span>
+</div>
+{groups}
+</section>
+'''
+    return shell(C, ctx, 'Publications · Alexey Paznikov', f'All {len(C.PUBS)} publications, with filters.', 'publications.html', body)
+
+
+
+
+def render(C, out, ctx):
+    (out / 'fonts').mkdir(parents=True, exist_ok=True)
+    for f in (ASSETS / 'fonts').iterdir():
+        shutil.copy2(f, out / 'fonts' / f.name)
+    for n in ('home.css', 'pubs.js'):
+        shutil.copy2(ASSETS / n, out / n)
+    shutil.copy2(HERE / 'photo-480.webp', out / 'photo-480.webp')
+    (out / 'index.html').write_text(home(C, ctx), encoding='utf-8')
+    (out / 'publications.html').write_text(publications(C, ctx), encoding='utf-8')
