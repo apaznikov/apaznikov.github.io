@@ -19,7 +19,7 @@ sys.path.insert(0, str(HERE))
 import content  # noqa: E402
 
 # (key, label). Order is the order in the banner; the first one lives at the preview root.
-VARIANTS = [('blueprint', 'Blueprint'), ('monograph', 'Monograph')]
+VARIANTS = [('blueprint', 'Blueprint'), ('monograph', 'Monograph'), ('overprint', 'Overprint'), ('floorplan', 'Floorplan'), ('prism', 'Prism')]
 
 
 def banner(key, depth):
