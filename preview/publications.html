@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
-<div class="preview-banner">Preview of a redesigned homepage. <a href="../index.html">The current site is here.</a></div>
+<div class="preview-banner" role="note"><span>Preview of a redesigned homepage · design:</span> <span class="variants"><a href="index.html" aria-current="page">Blueprint</a> <a href="monograph/index.html">Monograph</a></span> <span>· <a href="../index.html">current site</a></span></div>
 <header class="top"><div class="bar">
 <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="var(--cap)" stroke-width="1.5" opacity=".55"/><path d="M10 8H7v16h3" fill="none" stroke="var(--cap)" stroke-width="2.6" stroke-linecap="round"/><path d="M22 8h3v16h-3" fill="none" stroke="var(--cap)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2.5 3"/><rect x="12.5" y="13" width="7" height="6" rx="1.5" fill="var(--access)"/></svg><span>Alexey Paznikov</span></a>
 <nav aria-label="Site"><a href="index.html">Home</a><a href="index.html#work">Research</a><a href="index.html#teaching">Teaching</a><a href="publications.html" aria-current="page">Publications</a><a href="index.html#contact">Contact</a></nav>
@@ -39,6 +39,7 @@
 function eff(){var a=r.getAttribute('data-theme');if(a)return a;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
 b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('home-theme',n)}catch(e){}});})();
 </script>
+<script>document.querySelectorAll('a[data-mail]').forEach(function(a){a.href='mailto:'+a.getAttribute('data-mail').replace(' [at] ','\x40')})</script>
 <script src="pubs.js"></script>
 </body>
 </html>
