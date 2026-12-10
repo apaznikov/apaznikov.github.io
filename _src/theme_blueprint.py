@@ -16,7 +16,7 @@ SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="curre
 def shell(C, ctx, title, desc, current, body):
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>'
                   for t, h in (('Home', 'index.html'), ('Research', 'index.html#work'), ('Teaching', 'index.html#teaching'),
-                               ('Publications', 'publications.html'), ('Contact', 'index.html#contact')))
+                               ('Publications', 'publications.html'), ('CV', 'Alexey-Paznikov-CV.pdf'), ('Contact', 'index.html#contact')))
     return f'''<!doctype html>
 <html lang="en">
 <head>
