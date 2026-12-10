@@ -167,7 +167,7 @@ Siberian State University of Telecommunications and Information Sciences, Novosi
 <section class="wrap contact" id="contact" aria-labelledby="ct-h">
 <h2 id="ct-h" class="sh"><span>Contact</span></h2>
 <p class="mail">{K.link('Email', 'mailto:', inner=K.MAIL_TEXT)}</p>
-<p class="pills">{K.link('GitHub', 'https://github.com/apaznikov', 'pill')}{K.link('LinkedIn', 'https://www.linkedin.com/in/apaznikov/', 'pill')}{K.link('ORCID', 'https://orcid.org/0000-0002-3735-6882', 'pill')}{K.link('Telegram blog (in Russian)', 'https://t.me/sysproghub', 'pill')}</p>
+<p class="pills">{K.link('GitHub', 'https://github.com/apaznikov', 'pill')}{K.link('LinkedIn', 'https://www.linkedin.com/in/apaznikov/', 'pill')}{K.link('Google Scholar', 'https://scholar.google.com/citations?user=eRU91YoAAAAJ', 'pill')}{K.link('DBLP', 'https://dblp.org/pid/296/1351.html', 'pill')}{K.link('DBLP (second profile)', 'https://dblp.org/pid/272/7356.html', 'pill')}{K.link('ORCID', 'https://orcid.org/0000-0002-3735-6882', 'pill')}{K.link('Telegram blog (in Russian)', 'https://t.me/sysproghub', 'pill')}</p>
 </section>
 '''
     return shell(C, ctx, 'Alexey Paznikov', 'Senior Research Fellow at NUS: performance engineering, compilers and parallel systems; '
