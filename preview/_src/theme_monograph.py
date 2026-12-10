@@ -170,7 +170,7 @@ Siberian State University of Telecommunications and Information Sciences, Novosi
 {label('06', 'Contact', 'ct-h')}
 <div class="body">
 <p class="mail"><a href="#contact" data-mail="{C.MAIL}">{C.MAIL}</a></p>
-<p class="contact"><a href="https://github.com/apaznikov">GitHub</a> · <a href="https://www.linkedin.com/in/apaznikov/">LinkedIn</a> ·
+<p class="contact"><a href="https://github.com/apaznikov">GitHub</a> · <a href="https://www.linkedin.com/in/apaznikov/">LinkedIn</a> · <a href="https://orcid.org/0000-0002-3735-6882">ORCID</a> ·
 <a href="https://t.me/sysproghub">Telegram blog (in Russian)</a></p>
 </div>
 </section>
