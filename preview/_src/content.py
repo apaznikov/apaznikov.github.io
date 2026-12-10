@@ -44,6 +44,8 @@ def pubs():
     dup = [p for p in out if 'self-organized maps' in p['text']]
     if len(dup) == 2:
         out.remove(min(dup, key=lambda p: p['year']))
+    # not yet published: left off until it is
+    out = [p for p in out if 'Binomial Tree Broadcast' not in p['text']]
     # newer papers than the previous site's list, written in its style
     for t, k in EXTRA_PUBS:
         out.insert(0, {'text': t, 'kind': k, 'year': int(re.findall(r'\b(20[0-2]\d)\b', t)[0]), 'ru': False})
@@ -84,7 +86,7 @@ WORK = [
     ('code', '2017–2021', 'Delegation-based locks', 'Remote core locking and its NUMA-aware variants.', None, None),
 ]
 LINKS = [('Email', 'MAIL'), ('GitHub', 'https://github.com/apaznikov'),
-         ('LinkedIn', 'https://www.linkedin.com/in/apaznikov/'), ('Telegram blog', 'https://t.me/sysproghub'),
+         ('LinkedIn', 'https://www.linkedin.com/in/apaznikov/'), ('ORCID', 'https://orcid.org/0000-0002-3735-6882'), ('Telegram blog', 'https://t.me/sysproghub'),
          ('Publications', 'publications.html')]
 
 
