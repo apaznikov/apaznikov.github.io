@@ -80,7 +80,7 @@ def home(C, ctx):
 <span class="kicker">Senior Research Fellow · National University of Singapore</span>
 <h1>Alexey Paznikov</h1>
 <p class="lede">I work on making parallel programs fast and correct on the machines they actually run on: performance
-engineering, compilers, MPI and multithreading. At NUS I design efficient data-race detection algorithms and tools.</p>
+engineering, compilers, MPI and multithreading. At NUS I build compiler analyses for fast data-race detection and the LLVM toolchain for a capability-based RISC-V processor.</p>
 <nav class="links" aria-label="Profiles">{links}</nav>
 </div>
 <figure class="photo-sheet"><img src="photo-480.webp" width="240" height="320" alt="Alexey Paznikov">
@@ -90,8 +90,9 @@ engineering, compilers, MPI and multithreading. At NUS I design efficient data-r
 <section class="wrap now" aria-labelledby="now-h">
 <h2 id="now-h"><span class="n">00</span>Now</h2>
 <ul class="dated">
-<li><span class="yr">2024–</span><span>Data-race detection algorithms and software at NUS.</span></li>
 <li><span class="yr">Dec 2026</span><span><a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.</span></li>
+<li><span class="yr">Nov 2026</span><span><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.</span></li>
+<li><span class="yr">2024–</span><span>Compilers and data-race detection at NUS.</span></li>
 </ul>
 </section>
 
@@ -115,7 +116,7 @@ browser.</p><span class="next">Open the tutorial →</span></div>
 <div class="feature-fig">{capability_diagram(C)}</div></a>
 <p class="courses">Courses taught: Parallel Programming · Computer Systems · Performance Engineering (Compiler Optimisation) ·
 Parallel Computing Technologies · Object-oriented Programming (C++). Supervision: more than 30 bachelor and master
-students, 6 PhD students.</p>
+students, 3 PhD students.</p>
 </section>
 
 <section class="wrap" aria-labelledby="pubs-h">
@@ -134,7 +135,7 @@ Siberian State University of Telecommunications and Information Sciences, Novosi
 
 <section class="wrap" aria-labelledby="svc-h">
 <h2 id="svc-h"><span class="n">05</span>Funding and service</h2>
-<details open><summary>Research grants, as principal investigator ({len(C.GRANTS)})</summary><ul class="plain">{grants}</ul></details>
+<details open><summary>Research grants, as PI ({len(C.GRANTS)})</summary><ul class="plain">{grants}</ul></details>
 <details><summary>Program committees and editorial boards ({len(C.COMMITTEES)})</summary><ul class="plain">{comm}</ul></details>
 <details><summary>Honours and awards ({len(C.HONORS)})</summary><ul class="plain">{hon}</ul></details>
 </section>

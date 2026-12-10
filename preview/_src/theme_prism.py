@@ -113,7 +113,7 @@ def home(C, ctx):
 <p class="role">Senior Research Fellow <span class="dot" aria-hidden="true"></span> National University of Singapore</p>
 <h1 id="name"><span>Alexey</span> <i>Paznikov</i></h1>
 <p class="lede">I work on making parallel programs fast and correct on the machines they actually run on: performance
-engineering, compilers, MPI and multithreading. At NUS I design efficient data-race detection algorithms and tools.</p>
+engineering, compilers, MPI and multithreading. At NUS I build compiler analyses for fast data-race detection and the LLVM toolchain for a capability-based RISC-V processor.</p>
 <nav class="links" aria-label="Profiles">{links}</nav>
 </div>
 <div class="hero-side">
@@ -127,8 +127,9 @@ left and right, so the leaves fill evenly.<span class="hint"> Click to send a to
 <section class="wrap now" aria-labelledby="now-h">
 <h2 id="now-h" class="eyebrow">Now</h2>
 <ul>
-<li><span class="wy">2024–</span><p>Data-race detection algorithms and software at NUS.</p></li>
 <li><span class="wy">Dec 2026</span><p><a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.</p></li>
+<li><span class="wy">Nov 2026</span><p><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.</p></li>
+<li><span class="wy">2024–</span><p>Compilers and data-race detection at NUS.</p></li>
 </ul>
 </section>
 
@@ -154,7 +155,7 @@ x86-64 and under AddressSanitizer. Step-through replays, a fault-line decoder, e
 </a>
 <div class="teach">
 <div><h3 class="eyebrow">Courses taught</h3><p class="courses">Parallel Programming · Computer Systems · Performance Engineering (Compiler Optimisation) · Parallel Computing Technologies · Object-oriented Programming (C++)</p></div>
-<div><h3 class="eyebrow">Supervision</h3><p>More than 30 bachelor and master students, 6 PhD students.</p></div>
+<div><h3 class="eyebrow">Supervision</h3><p>More than 30 bachelor and master students, 3 PhD students.</p></div>
 </div>
 </section>
 
@@ -175,7 +176,7 @@ Siberian State University of Telecommunications and Information Sciences, Novosi
 <section class="wrap sec" aria-labelledby="svc-h">
 <h2 id="svc-h" class="big">Funding and service</h2>
 <div class="svc">
-<details open><summary>Research grants, as principal investigator <span class="n">{len(C.GRANTS)}</span></summary><ul>{grants}</ul></details>
+<details open><summary>Research grants, as PI <span class="n">{len(C.GRANTS)}</span></summary><ul>{grants}</ul></details>
 <details><summary>Program committees and editorial boards <span class="n">{len(C.COMMITTEES)}</span></summary><ul>{comm}</ul></details>
 <details><summary>Honours and awards <span class="n">{len(C.HONORS)}</span></summary><ul>{hon}</ul></details>
 </div>

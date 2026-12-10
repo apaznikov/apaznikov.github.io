@@ -44,14 +44,28 @@ def pubs():
     dup = [p for p in out if 'self-organized maps' in p['text']]
     if len(dup) == 2:
         out.remove(min(dup, key=lambda p: p['year']))
+    # newer papers than the previous site's list, written in its style
+    for t, k in EXTRA_PUBS:
+        out.insert(0, {'text': t, 'kind': k, 'year': int(re.findall(r'\b(20[0-2]\d)\b', t)[0]), 'ru': False})
+    for p in out:  # a journal paper the old list filed under conferences
+        if 'The Journal of Supercomputing' in p['text']:
+            p['kind'] = 'journal'
     return out
 
 
+EXTRA_PUBS = [
+    ('Mohammed O. T., Paznikov A. A., Gorlatch S. Accelerating Neural Network Training Process on Multi-Core Machine Using OpenMP '
+     '// 2022 III International Conference on Neural Networks and Neurotechnologies (NeuroNT). – IEEE, 2022. – P. 7-11.', 'conference'),
+    ('Paznikov A., Schwarz M., Kogutenko A., Osipov Y., Mathur U. Instrumentation Optimization for Practical Dynamic Race Detection '
+     '// Proceedings of the 2026 ACM SIGOPS Annual Technical Conference (ATC). – 2026. – P. 223-238. DOI: 10.1145/3828523.3857050.', 'conference'),
+]
+
 
 POSITIONS = [
-    ('2024–', 'Senior Research Fellow', 'National University of Singapore', 'Efficient data-race detection algorithms and software.'),
-    ('2016–2023', 'Associate Professor & Senior Researcher', 'Saint Petersburg Electrotechnical University “LETI”',
-     'Parallel programming, computer systems and performance engineering; LLVM data-layout passes; MPI RMA collectives and relaxed distributed data structures; scalable locks. Supervised more than 30 bachelor and master students and 6 PhD students.'),
+    ('2024–', 'Senior Research Fellow', 'National University of Singapore',
+     'LLVM analyses that make ThreadSanitizer up to 1.9× faster (ACM SIGOPS ATC 2026), parts under review upstream; the LLVM toolchain for Capstone, a RISC-V capability extension; WTC, an MLIR compiler for multithreading.'),
+    ('2016–2024', 'Associate Professor & Senior Researcher', 'Saint Petersburg Electrotechnical University “LETI”',
+     'Parallel programming, computer systems and performance engineering; LLVM data-layout passes; MPI RMA collectives and relaxed distributed data structures; scalable locks. Supervised more than 30 bachelor and master students and 3 PhD students.'),
     ('2021', 'Senior Research Engineer (part-time consultant)', 'Huawei', 'Data layout optimisation; LLVM-based static analysis.'),
     ('2011–2018', 'Research Scientist', 'Rzhanov Institute of Semiconductor Physics SB RAS',
      'Mapping MPI programs to distributed systems; decentralised scheduling for multiclusters and grids; collectives and profiling for Chapel.'),
@@ -60,12 +74,14 @@ POSITIONS = [
     ('2011', 'Software Engineer (intern)', 'Intel', 'Interoperability of Intel ArBB, Cilk Plus and TBB.'),
 ]
 WORK = [
-    ('research', '2024–', 'Efficient data-race detection', 'Algorithms and tools for detecting data races, at NUS.', None, None),
+    ('research', '2024–', 'Faster data-race detection', 'Static analyses in LLVM that remove ThreadSanitizer instrumentation from accesses that cannot race: up to 1.9× faster (ACM SIGOPS ATC 2026).', 'https://doi.org/10.1145/3828523.3857050', 'paper (DOI)'),
+    ('code', '2025–', 'LLVM toolchain for Capstone', 'Instruction selection, Clang support and codegen passes for a RISC-V extension with hardware capabilities.', 'https://github.com/project-starch/llvm-capstone', 'github.com/project-starch/llvm-capstone'),
+    ('code', '2026–', 'WTC: compiling concurrent queues', 'An MLIR dialect that proves how threads use each queue and lowers it to a specialised implementation.', 'https://github.com/focs-lab/wtc', 'github.com/focs-lab/wtc'),
     ('tutorial', '2026', 'Memory safety in hardware', 'Nine C bugs on four machines, every output recorded; exercises and a grader.', TUTORIAL, 'open the tutorial'),
-    ('code', '2021–2023', 'Data layout optimisation in LLVM', 'Profile-guided structure splitting, peeling and field reordering.', 'https://github.com/apaznikov/dlo-llvm', 'github.com/apaznikov/dlo-llvm'),
+    ('code', '2021–2023', 'Data layout optimisation in LLVM', 'Profile-guided structure splitting, peeling and field reordering.', None, None),
     ('code', '2022–2024', 'Collectives for MPI RMA', 'Collective operations in the one-sided communication model.', 'https://github.com/apaznikov/rmacoll', 'github.com/apaznikov/rmacoll'),
     ('code', '2018–2024', 'Relaxed distributed data structures', 'Queues and pools over MPI remote memory access.', 'https://github.com/apaznikov/mpi-relaxed', 'github.com/apaznikov/mpi-relaxed'),
-    ('code', '2017–2021', 'Delegation-based locks', 'Remote core locking and its NUMA-aware variants.', 'https://bitbucket.org/apaznikov/rcl', 'bitbucket.org/apaznikov/rcl'),
+    ('code', '2017–2021', 'Delegation-based locks', 'Remote core locking and its NUMA-aware variants.', None, None),
 ]
 LINKS = [('Email', 'MAIL'), ('GitHub', 'https://github.com/apaznikov'),
          ('LinkedIn', 'https://www.linkedin.com/in/apaznikov/'), ('Telegram blog', 'https://t.me/sysproghub'),
@@ -97,7 +113,7 @@ def load(site):
     P = pubs()
     honors = [l for l in section('Honors & Awards', ('Selected Publications', 'Journal Articles')) if len(l) > 20]
     comm = [l for l in section('Program Committees & Journal Editorial Boards', ('Research Grants',)) if len(l) > 20]
-    grants = [l for l in section('Research Grants', ('Attended', 'Schools')) if len(l) > 20]
+    grants = [re.sub(r'^Principal investigator, ', '', l) for l in section('Research Grants', ('Attended', 'Schools')) if len(l) > 20]
     assert len(P) > 40 and honors and comm and grants, (len(P), len(honors), len(comm), len(grants))
     return SimpleNamespace(PUBS=P, HONORS=honors, COMMITTEES=comm, GRANTS=grants, POSITIONS=POSITIONS, WORK=WORK,
                            LINKS=LINKS, TUTORIAL=TUTORIAL, esc=esc, mark_self=mark_self,

@@ -94,15 +94,16 @@ def home(C, ctx):
 <div class="who">
 <p class="role">Senior Research Fellow<br>National University of Singapore</p>
 <p class="lede">I work on making parallel programs <em>fast</em> and <em>correct</em> on the machines they actually run
-on: performance engineering, compilers, MPI and multithreading. At NUS I design efficient data-race detection
-algorithms and tools.</p>
+on: performance engineering, compilers, MPI and multithreading. At NUS I build compiler analyses for fast data-race
+detection and the LLVM toolchain for a capability-based RISC-V processor.</p>
 <nav class="links" aria-label="Profiles">{links}</nav>
 </div>
 <aside class="now" aria-labelledby="now-h">
 <h2 id="now-h">Now</h2>
 <dl>
-<dt>2024–</dt><dd>Data-race detection algorithms and software at NUS.</dd>
 <dt>Dec 2026</dt><dd><a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.</dd>
+<dt>Nov 2026</dt><dd><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.</dd>
+<dt>2024–</dt><dd>Compilers and data-race detection at NUS.</dd>
 </dl>
 </aside>
 </div>
@@ -134,7 +135,7 @@ that runs in the browser.</span>
 </a>
 <p class="courses"><b>Courses taught.</b> Parallel Programming · Computer Systems · Performance Engineering (Compiler
 Optimisation) · Parallel Computing Technologies · Object-oriented Programming (C++).</p>
-<p class="courses"><b>Supervision.</b> More than 30 bachelor and master students, 6 PhD students.</p>
+<p class="courses"><b>Supervision.</b> More than 30 bachelor and master students, 3 PhD students.</p>
 </div>
 </section>
 
@@ -159,7 +160,7 @@ Siberian State University of Telecommunications and Information Sciences, Novosi
 <section class="wrap row" aria-labelledby="svc-h">
 {label('05', 'Funding and service', 'svc-h')}
 <div class="body">
-<details open><summary><span>Research grants, as principal investigator</span><span class="ct">{len(C.GRANTS)}</span></summary><ul class="plain">{grants}</ul></details>
+<details open><summary><span>Research grants, as PI</span><span class="ct">{len(C.GRANTS)}</span></summary><ul class="plain">{grants}</ul></details>
 <details><summary><span>Program committees and editorial boards</span><span class="ct">{len(C.COMMITTEES)}</span></summary><ul class="plain">{comm}</ul></details>
 <details><summary><span>Honours and awards</span><span class="ct">{len(C.HONORS)}</span></summary><ul class="plain">{hon}</ul></details>
 </div>

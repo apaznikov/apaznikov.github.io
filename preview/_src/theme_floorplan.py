@@ -96,15 +96,16 @@ def home(C, ctx):
 <p class="role"><span class="role-r">Senior Research Fellow</span><span class="role-o">National University of Singapore</span></p>
 <h1 id="name">Alexey Paznikov</h1>
 <p class="lede">I work on making parallel programs fast and correct on the machines they actually run on: performance
-engineering, compilers, MPI and multithreading. At NUS I design efficient data-race detection algorithms and tools.</p>
+engineering, compilers, MPI and multithreading. At NUS I build compiler analyses for fast data-race detection and the LLVM toolchain for a capability-based RISC-V processor.</p>
 <nav class="links" aria-label="Profiles">{links}</nav>
 </div>
 <figure class="photo"><img src="photo-480.webp" width="240" height="320" alt="Portrait of Alexey Paznikov"></figure>
 </section>
 <section class="blk now" data-label="client" aria-labelledby="now-h">
 <h2 id="now-h" class="blk-h">Now</h2>
-<ul><li><span class="wy">2024–</span>Data-race detection algorithms and software at NUS.</li>
-<li><span class="wy">Dec 2026</span><a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.</li></ul>
+<ul><li><span class="wy">Dec 2026</span><a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.</li>
+<li><span class="wy">Nov 2026</span><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.</li>
+<li><span class="wy">2024–</span>Compilers and data-race detection at NUS.</li></ul>
 </section>
 <section class="blk area a1" data-label="client" aria-labelledby="a1"><h2 id="a1" class="blk-h">Performance engineering</h2>
 <p>Microarchitecture-aware optimisation, data and code layout, vectorisation, LLVM and Clang transformations, profiling and instrumentation.</p></section>
@@ -134,7 +135,7 @@ x86-64 and under AddressSanitizer. Step-through replays, a fault-line decoder, e
 </a>
 <dl class="kv">
 <dt>Courses taught</dt><dd>Parallel Programming · Computer Systems · Performance Engineering (Compiler Optimisation) · Parallel Computing Technologies · Object-oriented Programming (C++)</dd>
-<dt>Supervision</dt><dd>More than 30 bachelor and master students, 6 PhD students.</dd>
+<dt>Supervision</dt><dd>More than 30 bachelor and master students, 3 PhD students.</dd>
 </dl>
 </div>
 </section>
@@ -156,7 +157,7 @@ Siberian State University of Telecommunications and Information Sciences, Novosi
 <section class="row" aria-labelledby="svc-h">
 <h2 id="svc-h" class="sec"><span class="lbl">Funding and service</span></h2>
 <div class="svc">
-<details open><summary>Research grants, as principal investigator<span class="n">{len(C.GRANTS)}</span></summary><ul>{grants}</ul></details>
+<details open><summary>Research grants, as PI<span class="n">{len(C.GRANTS)}</span></summary><ul>{grants}</ul></details>
 <details><summary>Program committees and editorial boards<span class="n">{len(C.COMMITTEES)}</span></summary><ul>{comm}</ul></details>
 <details><summary>Honours and awards<span class="n">{len(C.HONORS)}</span></summary><ul>{hon}</ul></details>
 </div>
