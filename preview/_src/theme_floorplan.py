@@ -167,7 +167,7 @@ Siberian State University of Telecommunications and Information Sciences, Novosi
 <h2 id="ct-h" class="sec"><span class="lbl">Contact</span></h2>
 <div class="contact">
 <p class="mail">{K.link('Email', 'mailto:', inner=K.MAIL_TEXT)}</p>
-<p class="links">{K.link('GitHub', 'https://github.com/apaznikov')}{K.link('LinkedIn', 'https://www.linkedin.com/in/apaznikov/')}{K.link('ORCID', 'https://orcid.org/0000-0002-3735-6882')}{K.link('Telegram blog (in Russian)', 'https://t.me/sysproghub')}</p>
+<p class="links">{K.link('GitHub', 'https://github.com/apaznikov')}{K.link('LinkedIn', 'https://www.linkedin.com/in/apaznikov/')}{K.link('Google Scholar', 'https://scholar.google.com/citations?user=eRU91YoAAAAJ')}{K.link('DBLP', 'https://dblp.org/pid/296/1351.html')}{K.link('DBLP (second profile)', 'https://dblp.org/pid/272/7356.html')}{K.link('ORCID', 'https://orcid.org/0000-0002-3735-6882')}{K.link('Telegram blog (in Russian)', 'https://t.me/sysproghub')}</p>
 </div>
 </section>
 </div>

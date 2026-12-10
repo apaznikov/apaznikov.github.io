@@ -86,7 +86,7 @@ WORK = [
     ('code', '2017–2021', 'Delegation-based locks', 'Remote core locking and its NUMA-aware variants.', None, None),
 ]
 LINKS = [('Email', 'MAIL'), ('GitHub', 'https://github.com/apaznikov'),
-         ('LinkedIn', 'https://www.linkedin.com/in/apaznikov/'), ('ORCID', 'https://orcid.org/0000-0002-3735-6882'), ('Telegram blog', 'https://t.me/sysproghub'),
+         ('LinkedIn', 'https://www.linkedin.com/in/apaznikov/'), ('Google Scholar', 'https://scholar.google.com/citations?user=eRU91YoAAAAJ'), ('DBLP', 'https://dblp.org/pid/296/1351.html'), ('ORCID', 'https://orcid.org/0000-0002-3735-6882'), ('Telegram blog', 'https://t.me/sysproghub'),
          ('Publications', 'publications.html')]
 
 
