@@ -73,7 +73,7 @@ def home(C, ctx):
     comm = ''.join(f'<li>{C.esc(c)}</li>' for c in C.COMMITTEES)
     hon = ''.join(f'<li>{C.esc(h)}</li>' for h in C.HONORS)
     recent = sorted(C.PUBS, key=lambda p: -p['year'])[:5]
-    sel = ''.join(f'<li><span class="yr">{p["year"]}</span><span>{C.mark_self(p["text"])}</span></li>' for p in recent)
+    sel = ''.join(f'<li><span class="yr">{p["year"]}</span><span>{C.pub_html(p)}</span></li>' for p in recent)
     body = f'''
 <section class="hero wrap">
 <div class="hero-text">
@@ -155,7 +155,7 @@ def publications(C, ctx):
     groups = ''
     for y in years:
         items = ''.join(f'<li data-kind="{p["kind"]}" data-ru="{int(p["ru"])}"><span class="badge {p["kind"]}">{p["kind"]}</span>'
-                        f'{" <span class=\"badge ru\">ru</span>" if p["ru"] else ""}<span class="t">{C.mark_self(p["text"])}</span></li>'
+                        f'{" <span class=\"badge ru\">ru</span>" if p["ru"] else ""}<span class="t">{C.pub_html(p)}</span></li>'
                         for p in C.PUBS if p['year'] == y)
         groups += f'<section class="year" data-year="{y}"><h2>{y if y else "undated"}</h2><ul>{items}</ul></section>'
     body = f'''

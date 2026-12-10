@@ -45,8 +45,10 @@ def pubs():
     dup = [p for p in out if 'self-organized maps' in p['text']]
     if len(dup) == 2:
         out.remove(min(dup, key=lambda p: p['year']))
-    # not yet published: left off until it is
-    out = [p for p in out if 'Binomial Tree Broadcast' not in p['text']]
+    # the old list has it as "2023 (accepted)"; it appeared in 2024 (Crossref, DOI 10.17223/19988605/66/10)
+    for p in out:
+        if p['text'].startswith('Paznikov A.A. Binomial Tree Broadcast'):
+            p.update(text=BINOMIAL, year=2024, ru=True)
     # newer papers than the previous site's list, written in its style
     for t, k in EXTRA_PUBS:
         out.insert(0, {'text': t, 'kind': k, 'year': int(re.findall(r'\b(20[0-2]\d)\b', t)[0]), 'ru': False})
@@ -55,7 +57,112 @@ def pubs():
             p['kind'] = 'journal'
         if '(preprint)' in p['text']:  # not yet published: say so in the badge too
             p['kind'] = 'preprint'
+    for p in out:
+        p['url'], p['title'] = next(((u, ti) for k, u, ti in PUB_LINKS if p['text'].startswith(k)), (None, None))
     return out
+
+
+BINOMIAL = ('Paznikov A.A. Binomial Tree Broadcast in Remote Memory Access Model // Tomsk state university journal of control '
+            'and computer science, 2024. – N. 66 – pp. 97-107 (in Russian).')
+
+# (start of the entry, link, title as the publisher has it). DOIs matched through Crossref by title and authors.
+PUB_LINKS = [
+    ('Paznikov A., Schwarz M., Kogutenko A., Osipov Y., Mathur U. Instrumentation Optimization f',
+     'https://doi.org/10.1145/3828523.3857050', 'Instrumentation Optimization for Practical Dynamic Race Detection'),
+    ('Mohammed O. T., Paznikov A. A., Gorlatch S. Accelerating Neural Network Training Process o',
+     'https://doi.org/10.1109/neuront55429.2022.9805549', 'Accelerating Neural Network Training Process on Multi-Core Machine Using OpenMP'),
+    ('Heidari S. M., Paznikov A.A. Multipurpose Cloud-Based Compiler Based on Microservice Archi',
+     'https://doi.org/10.3390/sym14091818', 'Multipurpose Cloud-Based Compiler Based on Microservice Architecture and Container Orchestration'),
+    ('Goncharenko E.A., Paznikov A. Analysis of the efficiency of atomic operations in multi-cor',
+     'https://doi.org/10.17223/19988605/51/12', 'Analysis of the efficiency of atomic operations in multi-core shared-memory computer systems'),
+    ('Paznikov A., Shichkina Y. Algorithms for Optimization of Processor and Memory Affinity for',
+     'https://doi.org/10.3390/info9010021', 'Algorithms for Optimization of Processor and Memory Affinity for Remote Core Locking Synchronization in Multithreaded Applications'),
+    ('Anenkov A., Paznikov A. Algorithms for Optimization of Concurrent Pool Based on Diffractin',
+     'https://doi.org/10.17223/19988605/39/10', 'Algorithms of optimization of scalable thread-safe pool based on diffracting trees for multicore computing systems'),
+    ('Paznikov A. Optimization of Remote Core Locking synchronization // Tomsk state university ',
+     'https://doi.org/10.17223/19988605/38/8', 'Optimization method of remote core locking'),
+    ('Paznikov, A.A. and Kurnosov, M.G., 2024. MPI task mapping for multi-cluster HPC systems. I',
+     'https://doi.org/10.1051/e3sconf/202454803006', 'MPI task mapping for multi-cluster HPC systems'),
+    ('Paznikov, A.A., Burachenko, A.V. and Abuelsoud, M.M., 2024. Decentralized lock-free distri',
+     'https://doi.org/10.1051/e3sconf/202454803007', 'Decentralized lock-free distributed queue in MPI remote memory access model'),
+    ('Kholod I., Rukavitsyn A., Paznikov A., Gorlatch S. Parallelization of the self-organized m',
+     'https://doi.org/10.1007/s11227-020-03509-2', 'Parallelization of the self-organized maps algorithm for federated learning on distributed sources'),
+    ('Mohammed O. T., Heidari M. S., Paznikov A. A. Optimizing regular computations based on neu',
+     'https://doi.org/10.1016/j.procs.2021.04.221', 'Optimizing regular computations based on neural networks and Graph Traversal'),
+    ('Paznikov A. A., Kupriyanov M. S. Adaptive MPI collective operations based on evaluations i',
+     'https://doi.org/10.1016/j.procs.2021.04.208', 'Adaptive MPI collective operations based on evaluations in LogP model'),
+    ('Mohammed O. T., Heidari M. S., Paznikov A. A. Mathematical Computations Based on a Pre-tra',
+     'https://doi.org/10.1109/meco49872.2020.9134081', 'Mathematical Computations Based on a Pre-trained AI Model and Graph Traversal'),
+    ('Paznikov A. A., Gurin A. V., Kupriyanov M. S. Implementation in Actor Model of Leaderless ',
+     'https://doi.org/10.1109/meco49872.2020.9134220', 'Implementation in Actor Model of Leaderless Decentralized Atomic Broadcast'),
+    ('Anenkov A. D., Paznikov A. A., Kupriyanov M. S. Scalable Concurrent Pools Based on Diffrac',
+     'https://doi.org/10.1109/scm50615.2020.9198793', 'Scalable Concurrent Pools Based on Diffracting Trees'),
+    ('Mohammed O. T. Heidari M. S., Paznikov A. A., Kupriyanov M. S. Towards Optimization of Big',
+     'https://doi.org/10.1109/scm50615.2020.9198759', 'Towards Optimization of Big Numbers Computation through an AI Pre-trained Model and Graph Traversal'),
+    ('Goncharenko E.A., Paznikov A.A., Tabakov A.V. Evaluating the performance of atomic operati',
+     'https://doi.org/10.1088/1742-6596/1399/3/033107', 'Evaluating the performance of atomic operations on modern multicore systems'),
+    ('Tabakov A.V., Paznikov A.A. Using relaxed concurrent data structures for contention minimi',
+     'https://doi.org/10.1088/1742-6596/1399/3/033037', 'Using relaxed concurrent data structures for contention minimization in multithreaded MPI programs'),
+    ('Paznikov A.A., Smirnov V.A., Omelnichenko A.R. Towards Efficient Implementation of Concurr',
+     'https://doi.org/10.1109/fareastcon.2019.8934131', 'Towards Efficient Implementation of Concurrent Hash Tables and Search Trees Based on Software Transactional Memory'),
+    ('PaznikovA., Anenkov A. Implementation and Analysis of Distributed Relaxed Concurrent Queue',
+     'https://doi.org/10.1016/j.procs.2019.02.101', 'Implementation and Analysis of Distributed Relaxed Concurrent Queues in Remote Memory Access Model'),
+    ('Tabakov A., Paznikov A. Algorithms for Optimization of Relaxed Concurrent Priority Queues ',
+     'https://doi.org/10.1109/eiconrus.2019.8657105', 'Algorithms for Optimization of Relaxed Concurrent Priority Queues in Multicore Systems'),
+    ('Goncharenko E. A., Paznikov A. A. Analysis of the Influence of Cache Coherence Mechanism P',
+     'https://doi.org/10.1109/scm.2019.8903720', 'Analysis of the Influence of Cache Coherence Mechanism Performance on Atomic Operations in Multicore Computing Systems'),
+    ('Tabakov A. V., Paznikov A. A. Modelling of Parallel Threads Synchronization in Hybrid MPI+',
+     'https://doi.org/10.1109/scm.2019.8903806', 'Modelling of Parallel Threads Synchronization in Hybrid MPI + Threads Programs'),
+    ('Anenkov A., Paznikov A., Kurnosov M. Algorithms for access localization to objects of scal',
+     'https://doi.org/10.1109/apeie.2018.8545197', 'Algorithms for Access Localization to Objects of Scalable Concurrent Pools Based on Diffracting Trees in Multicore Computer Systems'),
+    ('Pavskiy V., Pavskiy K., Paznikov A. Mathematical models and calculation of reliability ind',
+     'https://doi.org/10.1109/apeie.2018.8546173', 'Mathematical Models and Calculation of Reliability Indices of Scalable Distributed Computer Systems Under Full Restoration'),
+    ('Zharikov V., PaznikovA., Pavsky K., Pavsky V. Adaptive Barrier Algorithm in MPI Based on A',
+     'https://doi.org/10.1109/fareastcon.2018.8602527', 'Adaptive Barrier Algorithm in MPI Based on Analytical Evaluations for Communication Time in the LogP Model of Parallel Computation'),
+    ('Paznikov A., Pavsky K., Pavsky V., Kupriyanov M. Simulation of the algorithms for optimiza',
+     'https://doi.org/10.1109/ctsys.2017.8109486', 'Simulation of the algorithms for optimization of remote core locking method for multicore computer systems'),
+    ('Paznikov A., Kurnosov M., Kupriyanov M. Algorithms of collective operations for distribute',
+     'https://doi.org/10.1109/ctsys.2017.8109473', 'Algorithms of collective operations for distributed arrays in partitioned global address space'),
+    ('Paznikov A. Optimization of Thread Affinity and Memory Affinity for Remote Core Locking Sy',
+     'https://doi.org/10.21595/vp.2017.18689', 'Optimization of thread affinity and memory affinity for remote core locking synchronization in multithreaded programs for multicore computer systems'),
+    ('Pavsky V., Pavsky K., Paznikov A., Kupriyanov M. Mathematical Models and the Effectiveness',
+     'https://doi.org/10.1109/scm.2017.7970628', 'Mathematical models and the effectiveness of functioning of scalable distributed computer systems with group and full restorations'),
+    ('Kulagin I., Paznikov A., Kurnosov M. Heuristic Algorithms for Optimizing Array Operations ',
+     'https://doi.org/10.1007/978-3-319-21909-7_39', 'Heuristic Algorithms for Optimizing Array Operations in Parallel PGAS-programs'),
+    ('Kurnosov M., Paznikov A. Efficiency analysis of decentralized grid scheduling with job mig',
+     'https://doi.org/10.1145/2448556.2448600', 'Efficiency analysis of decentralized grid scheduling with job migration and replication'),
+    ('Paznikov A. Distributed relaxed queue in Remote Memory Access Model // Tomsk',
+     'https://doi.org/10.17223/19988605/50/12', 'Distributed relaxed queue in Remote Memory Access Model'),
+    ('Paznikov A.A. Binomial Tree Broadcast in Remote Memory Access Model',
+     'https://doi.org/10.17223/19988605/66/10', 'Binomial Tree Broadcast in Remote Memory Access Model'),
+    ('Paznikov, A.A., 2025. Towards Efficient Collectives for MPI Remote Memory Access',
+     'publications/paznikov2024-rma-collective.pdf', 'Towards Efficient Collectives for MPI Remote Memory Access'),
+]
+
+AUTH_TITLE = re.compile(r'^(.*?\b[A-Z][a-z]*\.(?: ?[A-Z]\.)?)\s+(?=[A-Z][a-z])(.+?)\s*//')
+
+
+def _title_span(text, title):
+    words = re.findall(r'[A-Za-z0-9]+', title)
+    m = re.search(r'\W+'.join(map(re.escape, words)), text, flags=re.I) if words else None
+    if m:
+        return m.span()
+    m = AUTH_TITLE.match(text)
+    return m.span(2) if m else None
+
+
+def pub_html(p):
+    """The entry with its own name in bold and its title linked to the paper."""
+    t = p['text']
+    s = _title_span(t, p['title']) if p.get('url') else None
+    if not s:
+        return mark_self(t)
+    return f'{mark_self(t[:s[0]])}<a href="{esc(p["url"])}">{esc(t[s[0]:s[1]])}</a>{mark_self(t[s[1]:])}'
+
+
+def title_html(p, title):
+    """A title shown on its own (the split layouts), linked when the paper has a link."""
+    return f'<a href="{esc(p["url"])}">{esc(title)}</a>' if p.get('url') else esc(title)
 
 
 EXTRA_PUBS = [
@@ -122,4 +229,4 @@ def load(site):
     assert len(P) > 40 and honors and comm and grants, (len(P), len(honors), len(comm), len(grants))
     return SimpleNamespace(PUBS=P, HONORS=honors, COMMITTEES=comm, GRANTS=grants, POSITIONS=POSITIONS, WORK=WORK,
                            LINKS=LINKS, TUTORIAL=TUTORIAL, esc=esc, mark_self=mark_self,
-                           MAIL=MAIL, MAIL_JS=MAIL_JS, link=link)
+                           MAIL=MAIL, MAIL_JS=MAIL_JS, link=link, pub_html=pub_html, title_html=title_html)
