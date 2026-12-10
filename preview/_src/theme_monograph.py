@@ -62,13 +62,13 @@ addEventListener('afterprint',function(){{document.querySelectorAll('details[dat
 
 
 def label(n, title, hid):
-    return f'<div class="label"><span class="folio">{n}</span><h2 id="{hid}">{title}</h2></div>'
+    return f'<div class="label"><div class="lab"><span class="folio">{n}</span><h2 id="{hid}">{title}</h2></div></div>'
 
 
 def pub_item(C, n, p, tags=True):
     t = ''
     if tags:
-        t = f'<span class="tag">{p["kind"]}</span>' + ('<span class="tag">in Russian</span>' if p['ru'] else '')
+        t = f' <span class="tag">{p["kind"]}</span>' + (' <span class="tag">in Russian</span>' if p['ru'] else '')
     return (f'<li data-kind="{p["kind"]}" data-ru="{int(p["ru"])}"><span class="no">[{n}]</span>'
             f'<div><span class="t">{C.mark_self(p["text"])}</span>{t}</div></li>')
 
@@ -186,7 +186,7 @@ def publications(C, ctx):
             years.append((p['year'], []))
         years[-1][1].append((n, p))
     groups = ''.join(
-        f'<section class="year row" data-year="{y}"><div class="label"><h2>{y if y else "undated"}</h2></div>'
+        f'<section class="year row" data-year="{y}"><div class="label"><div class="lab"><h2>{y if y else "undated"}</h2></div></div>'
         f'<ol class="biblio body">{"".join(pub_item(C, n, p) for n, p in items)}</ol></section>'
         for y, items in years)
     span = sorted(p['year'] for p in C.PUBS if p['year'])
