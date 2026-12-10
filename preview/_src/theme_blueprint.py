@@ -161,7 +161,7 @@ def publications(C, ctx):
 <section class="wrap pubs-page">
 <span class="kicker">Publications</span>
 <h1>All publications</h1>
-<p class="lede">{len(C.PUBS)} journal articles and conference papers, newest first, as listed on the current site. The
+<p class="lede">{len(C.PUBS)} journal articles and conference papers, newest first. The
 2020 online-first entry of the Journal of Supercomputing paper is folded into its 2021 volume.</p>
 <div class="filters" role="group" aria-label="Filter publications">
 <label for="q" class="sr-only">Search</label><input id="q" type="search" placeholder="Search titles, venues, co-authors">

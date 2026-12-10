@@ -201,7 +201,7 @@ def publications(C, ctx):
 <div class="wrap pubs-head">
 <p class="role">Alexey Paznikov <span class="dot" aria-hidden="true"></span> Publications</p>
 <h1>Publi<i>cations</i></h1>
-<p class="lede">{n["all"]} journal articles and conference papers, newest first, as listed on the current site. The 2020 online-first entry of the Journal of Supercomputing paper is folded into
+<p class="lede">{n["all"]} journal articles and conference papers, newest first. The 2020 online-first entry of the Journal of Supercomputing paper is folded into
 its 2021 volume. The 2013 thesis is <a href="{ctx.up}publications/Paznikov-Thesis-2013.pdf">available as a PDF</a>.</p>
 </div>
 <div class="filters-wrap"><div class="wrap filters" role="search" aria-label="Filter publications">

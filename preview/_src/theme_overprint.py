@@ -50,8 +50,9 @@ def shell(C, ctx, title, desc, current, body, extra_js=''):
 {body}
 </main>
 <footer class="foot"><div class="wrap foot-in">
-<p class="colophon"><b>Colophon.</b> Set in Bricolage Grotesque and Space Mono. Printed in two inks, deliberately out of
-register: two threads writing to one location without a lock. Point at the name to bring them into register.</p>
+<p class="colophon"><b>Colophon.</b> Set in Bricolage Grotesque and Space Mono, in black, one blue ink and a red second
+impression. The name is printed slightly out of register, like two threads writing one location without a lock; point at
+it to bring the inks into register.</p>
 <p class="foot-links">{K.link('Email', 'mailto:', inner=K.MAIL_TEXT)} · <a href="https://github.com/apaznikov">github.com/apaznikov</a> · Last updated December 2026</p>
 </div></footer>
 {K.TOGGLE_JS}
@@ -96,7 +97,7 @@ def home(C, ctx):
     body = f'''
 <section class="hero wrap" aria-labelledby="name">
 <div class="hero-text">
-<p class="role"><span>Senior Research Fellow</span> <span>National University of Singapore</span></p>
+<p class="role"><span>Senior Research Fellow</span><span>National University of Singapore</span></p>
 <h1 id="name" class="name">{op('Alexey<br>Paznikov')}</h1>
 <p class="lede">I work on making parallel programs fast and correct on the machines they actually run on: performance
 engineering, compilers, MPI and multithreading. At NUS I design efficient <em>data-race detection</em> algorithms and tools.</p>
@@ -183,9 +184,9 @@ def publications(C, ctx):
                    f'<span class="yc" aria-hidden="true">{len(ps)}</span></h2><ol class="publist">{items}</ol></section>')
     body = f'''
 <section class="wrap pubs-head" aria-labelledby="ph">
-<p class="role"><span>Alexey Paznikov</span> <span>Publications</span></p>
+<p class="role"><span>Alexey Paznikov</span><span>Publications</span></p>
 <h1 id="ph" class="name name-s">{op('Publications')}</h1>
-<p class="lede">{n["all"]} journal articles and conference papers, newest first, as listed on the current site. The 2020 online-first entry of the Journal of Supercomputing paper is folded into
+<p class="lede">{n["all"]} journal articles and conference papers, newest first. The 2020 online-first entry of the Journal of Supercomputing paper is folded into
 its 2021 volume. The 2013 thesis is <a href="{ctx.up}publications/Paznikov-Thesis-2013.pdf">available as a PDF</a>.</p>
 </section>
 <div class="filters-wrap"><div class="wrap filters" role="search" aria-label="Filter publications">
