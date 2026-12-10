@@ -87,6 +87,7 @@ section > h2 .n { font: 700 .8rem/1 "JetBrains Mono", monospace; color: var(--ca
 .badge.tutorial { color: var(--cap); background: var(--cap-soft); }
 .badge.code, .badge.conference { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
 .badge.journal { color: var(--cap); background: var(--cap-soft); }
+.badge.preprint { color: var(--muted); border: 1px dashed var(--line); }
 .badge.ru { color: var(--muted); border: 1px solid var(--line); }
 .next { font: 500 .82rem/1.3 "JetBrains Mono", monospace; text-decoration: none; padding-top: 8px; border-top: 1px dashed var(--line); }
 .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
