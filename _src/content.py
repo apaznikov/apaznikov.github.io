@@ -1,5 +1,6 @@
-"""content.py: the homepage's content, read from the CURRENT site's index.html (lists) plus the fixed tables below.
-Every design variant renders from this one module, so the variants differ in design only, never in content."""
+"""content.py: the homepage's content. The long lists (publications, honours, committees, grants) are read from
+_src/previous-site/index.html, a frozen copy of the old homepage, so nothing in them is retyped; the tables below hold
+the rest. Add new publications to EXTRA_PUBS."""
 import html
 import re
 from pathlib import Path
@@ -52,6 +53,8 @@ def pubs():
     for p in out:  # a journal paper the old list filed under conferences
         if 'The Journal of Supercomputing' in p['text']:
             p['kind'] = 'journal'
+        if '(preprint)' in p['text']:  # not yet published: say so in the badge too
+            p['kind'] = 'preprint'
     return out
 
 

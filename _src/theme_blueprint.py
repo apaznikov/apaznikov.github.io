@@ -179,11 +179,8 @@ def publications(C, ctx):
 
 
 def render(C, out, ctx):
-    (out / 'fonts').mkdir(parents=True, exist_ok=True)
-    for f in (ASSETS / 'fonts').iterdir():
-        shutil.copy2(f, out / 'fonts' / f.name)
+    # fonts/ and photo-480.webp live in the site root and are not regenerated
     for n in ('home.css', 'pubs.js'):
         shutil.copy2(ASSETS / n, out / n)
-    shutil.copy2(HERE / 'photo-480.webp', out / 'photo-480.webp')
     (out / 'index.html').write_text(home(C, ctx), encoding='utf-8')
     (out / 'publications.html').write_text(publications(C, ctx), encoding='utf-8')
