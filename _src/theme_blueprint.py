@@ -61,6 +61,17 @@ def capability_diagram(C):
             f'<text x="{x(16) - 10}" y="148" class="code">p[16]</text></svg>')
 
 
+def warp_diagram(C):
+    x = lambda k: 26 + k * 12
+    def row(y, on, cls):
+        return ''.join(f'<rect x="{x(k)}" y="{y}" width="10" height="22" rx="2.5" class="{cls if on(k) else "idle"}"/>' for k in range(32))
+    return ('<svg viewBox="0 0 420 150" class="warpdiag" role="img" aria-label="One warp of 32 lanes runs both sides of a branch, one after the other">'
+            '<text x="26" y="22" class="code">if (lane &lt; 16) a(); else b();</text>'
+            f'<text x="26" y="48" class="lab">pass 1 · a()</text>{row(54, lambda k: k < 16, "on")}'
+            f'<text x="26" y="104" class="lab">pass 2 · b()</text>{row(110, lambda k: k >= 16, "on2")}'
+            f'<path d="M{x(16) - 1} 50V136" class="cut"/></svg>')
+
+
 def home(C, ctx):
     links = ''.join(C.link(t, h) for t, h in C.LINKS)
     work = ''.join(
@@ -90,6 +101,7 @@ engineering, compilers, MPI and multithreading. At NUS I build compiler analyses
 <section class="wrap now" aria-labelledby="now-h">
 <h2 id="now-h"><span class="n">00</span>Now</h2>
 <ul class="dated">
+<li><span class="yr">Dec 2026</span><span><a href="{C.GPU_COURSE}">GPU from the inside</a>: an interactive course on how GPUs run programs, in English and Russian.</span></li>
 <li><span class="yr">Dec 2026</span><span><a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.</span></li>
 <li><span class="yr">Nov 2026</span><span><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.</span></li>
 <li><span class="yr">2024–</span><span>Compilers and data-race detection at NUS.</span></li>
@@ -114,6 +126,13 @@ engineering, compilers, MPI and multithreading. At NUS I build compiler analyses
 x86-64 and under AddressSanitizer. Step-through replays, a fault-line decoder, exercises and a grader that runs in the
 browser.</p><span class="next">Open the tutorial →</span></div>
 <div class="feature-fig">{capability_diagram(C)}</div></a>
+<a class="feature" href="{C.GPU_COURSE}">
+<div class="feature-text"><span class="kicker">Teaching artefact · 2026</span><h3>GPU from the inside</h3>
+<p>How a GPU runs a program, in thirteen chapters: warps and divergence, coalescing, shared memory, reduction, matrix
+multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compiler backend and data races. Simulators,
+live WebGPU benches in the reader's browser and CUDA runs recorded on an RTX 2080 Ti; exercises and an instructors'
+page. In English and Russian.</p><span class="next">Open the course →</span></div>
+<div class="feature-fig">{warp_diagram(C)}</div></a>
 <p class="courses">Courses taught: Parallel Programming · Computer Systems · Performance Engineering (Compiler Optimisation) ·
 Parallel Computing Technologies · Object-oriented Programming (C++). Supervision: more than 30 bachelor and master
 students, 3 PhD students.</p>
