@@ -117,6 +117,20 @@ section > h2 .n { font: 700 .8rem/1 "JetBrains Mono", monospace; color: var(--ca
 .feature.die .kicker { color: var(--cap); } .feature.die .kicker::before { background: var(--cap); }
 .feature.die .warpdiag .lab { fill: var(--cap); } .feature.die .warpdiag .on { fill: var(--cap-soft); stroke: var(--cap); }
 .feature.die .warpdiag .on2 { fill: var(--te-soft); stroke: var(--te); }
+/* the compiler course is "Bauhaus print": paper or near-black, primary red, blue and yellow, heavy rules, square corners */
+.feature.bauhaus { --ink: light-dark(#111111, #f2efe8); --ink-2: light-dark(#3d3a35, #c4c0b7); --cap: light-dark(#bd2618, #ff5a45);
+  --bh-b: light-dark(#1f4fa3, #6c97ff); --bh-y: light-dark(#f0bd1d, #ffd34d);
+  background: light-dark(#f4f1ea, #161616); border: 3px solid var(--ink); border-radius: 0; box-shadow: 6px 6px 0 var(--ink); }
+.feature.bauhaus:hover { box-shadow: 8px 8px 0 var(--cap); }
+.feature.bauhaus .kicker { color: var(--cap); } .feature.bauhaus .kicker::before { background: var(--cap); border-radius: 0; }
+.feature.bauhaus h3 { font-weight: 800; letter-spacing: -.01em; }
+.nndiag { width: 100%; height: auto; display: block; }
+.nndiag .code { font: 400 11.5px "JetBrains Mono", monospace; fill: var(--ink); } .nndiag .lab { font: 400 11.5px "JetBrains Mono", monospace; fill: var(--cap); }
+.nndiag .e { stroke: var(--ink); stroke-width: 2; fill: none; }
+.nndiag .in { fill: var(--bh-y); stroke: #111; stroke-width: 2; } .nndiag .il { font: 700 12px sans-serif; fill: #111; text-anchor: middle; }
+.nndiag .sh { fill: var(--ink); } .nndiag .r { fill: var(--cap); stroke: var(--ink); stroke-width: 2; } .nndiag .b { fill: var(--bh-b); stroke: var(--ink); stroke-width: 2; }
+.nndiag .ol { font: 700 12px sans-serif; fill: light-dark(#ffffff, #111111); text-anchor: middle; }
+.nndiag .k { fill: none; stroke: var(--cap); stroke-width: 4; }
 .warpdiag { width: 100%; height: auto; display: block; }
 .warpdiag .lab, .warpdiag .code { font: 400 11.5px "JetBrains Mono", monospace; fill: var(--cap); } .warpdiag .code { fill: var(--ink); }
 .warpdiag .on { fill: var(--access-soft); stroke: var(--access); } .warpdiag .on2 { fill: var(--cap-soft); stroke: var(--cap); }

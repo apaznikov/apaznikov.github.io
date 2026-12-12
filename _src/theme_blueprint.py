@@ -78,6 +78,23 @@ def warp_diagram(C):
             f'<path d="M{x(16) - 1} 50V136" class="cut"/></svg>')
 
 
+def fusion_diagram(C):
+    # relu(x @ W + b): inputs on top, three operations framed as one fused kernel
+    def op(y, lab, cls):
+        return (f'<rect x="168" y="{y + 4}" width="96" height="26" class="sh"/>'
+                f'<rect x="164" y="{y}" width="96" height="26" class="{cls}"/>'
+                f'<text x="212" y="{y + 18}" class="ol">{lab}</text>')
+    return ('<svg viewBox="0 0 420 176" class="nndiag" role="img" aria-label="relu(x @ W + b) as a graph: three operations fused into one kernel">'
+            '<text x="12" y="20" class="code">relu(x @ W + b)</text>'
+            '<path d="M92 56L212 70M212 56V70M332 56L240 104M212 96V104M212 130V138" class="e"/>'
+            '<circle cx="92" cy="46" r="13" class="in"/><text x="92" y="51" class="il">x</text>'
+            '<rect x="199" y="33" width="26" height="26" class="in"/><text x="212" y="51" class="il">W</text>'
+            '<rect x="319" y="33" width="26" height="26" class="in"/><text x="332" y="51" class="il">b</text>'
+            + op(70, '@', 'r') + op(104, '+', 'b') + op(138, 'relu', 'r')
+            + '<rect x="152" y="63" width="122" height="106" class="k"/>'
+            '<text x="282" y="160" class="lab">one kernel</text></svg>')
+
+
 def home(C, ctx):
     links = ''.join(C.link(t, h) for t, h in C.LINKS)
     work = ''.join(
@@ -107,6 +124,7 @@ engineering, compilers, MPI and multithreading. At NUS I build compiler analyses
 <section class="wrap now" aria-labelledby="now-h">
 <h2 id="now-h"><span class="n">00</span>Now</h2>
 <ul class="dated">
+<li><span class="yr">Dec 2026</span><span><a href="{C.NN_COURSE}">Compiling neural networks</a>: an interactive course on how compilers turn models into fast code, in English and Russian.</span></li>
 <li><span class="yr">Dec 2026</span><span><a href="{C.GPU_COURSE}">GPU from the inside</a>: an interactive course on how GPUs run programs, in English and Russian.</span></li>
 <li><span class="yr">Dec 2026</span><span><a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.</span></li>
 <li><span class="yr">Nov 2026</span><span><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.</span></li>
@@ -140,6 +158,13 @@ multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compile
 live WebGPU benches in the reader's browser and CUDA runs recorded on an RTX 2080 Ti; exercises and an instructors'
 page. In English and Russian.</p><span class="next">Open the course →</span></div>
 <div class="feature-fig">{warp_diagram(C)}</div></a>
+<a class="feature bauhaus" href="{C.NN_COURSE}">
+<div class="feature-text"><span class="kicker">Interactive course · 2026</span><h3>Compiling neural networks</h3>
+<p>How a model becomes fast code, in sixteen chapters: graph capture, a toy compiler built on the page, graph passes,
+fusion, loop schedules, the polyhedral view, matmul on a CPU, MLIR, code generation, Triton on a GPU, autotuning,
+dynamic shapes and quantisation, attention, and real compilers side by side. Live runs in the reader's browser beside
+recorded CPU, MLIR, PyTorch and Triton runs; exercises and an instructors' page. In English and Russian.</p><span class="next">Open the course →</span></div>
+<div class="feature-fig">{fusion_diagram(C)}</div></a>
 </div>
 <p class="courses">Courses taught: Parallel Programming · Computer Systems · Performance Engineering (Compiler Optimisation) ·
 Parallel Computing Technologies · Object-oriented Programming (C++). Supervision: more than 30 bachelor and master
