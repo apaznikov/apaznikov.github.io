@@ -106,7 +106,7 @@ section > h2 .n { font: 700 .8rem/1 "JetBrains Mono", monospace; color: var(--ca
 .capdiag .in { fill: var(--access-soft); stroke: var(--access); } .capdiag .out { fill: none; stroke: var(--cell-line); stroke-dasharray: 3 3; }
 .capdiag .ref { fill: var(--refuse-soft); stroke: var(--refuse); stroke-width: 2.4; }
 .capdiag .probe { stroke: var(--refuse); stroke-width: 2; } .capdiag .probe-head { fill: var(--refuse); }
-.feature + .feature { margin-top: 18px; }
+.features { display: grid; gap: 22px; }
 .warpdiag { width: 100%; height: auto; display: block; }
 .warpdiag .lab, .warpdiag .code { font: 400 11.5px "JetBrains Mono", monospace; fill: var(--cap); } .warpdiag .code { fill: var(--ink); }
 .warpdiag .on { fill: var(--access-soft); stroke: var(--access); } .warpdiag .on2 { fill: var(--cap-soft); stroke: var(--cap); }

@@ -1,4 +1,5 @@
 """theme_blueprint.py: the Blueprint design (the tutorial's visual family). render(C, out, ctx) writes the variant."""
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -11,6 +12,11 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><rec
         'stroke-width="2.6" stroke-linecap="round"/><path d="M22 8h3v16h-3" fill="none" stroke="var(--cap)" stroke-width="2.6" '
         'stroke-linecap="round" stroke-dasharray="2.5 3"/><rect x="12.5" y="13" width="7" height="6" rx="1.5" fill="var(--access)"/></svg>')
 SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+
+
+def ver(name):
+    # a content hash in the URL: Pages caches assets for 10 minutes, so a changed file gets a new URL
+    return f'{name}?v={hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:10]}'
 
 
 def shell(C, ctx, title, desc, current, body):
@@ -26,7 +32,7 @@ def shell(C, ctx, title, desc, current, body):
 <meta name="description" content="{C.esc(desc)}">
 <meta property="og:title" content="{C.esc(title)}"><meta property="og:description" content="{C.esc(desc)}">
 <script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('home-theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="{ver('home.css')}">
 </head>
 <body>
 {ctx.banner}
@@ -45,7 +51,7 @@ function eff(){{var a=r.getAttribute('data-theme');if(a)return a;return matchMed
 b.addEventListener('click',function(){{var n=eff()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{{localStorage.setItem('home-theme',n)}}catch(e){{}}}});}})();
 </script>
 {C.MAIL_JS}
-{'<script src="pubs.js"></script>' if current == 'publications.html' else ''}
+{f'<script src="{ver("pubs.js")}"></script>' if current == 'publications.html' else ''}
 </body>
 </html>
 '''
@@ -120,6 +126,7 @@ engineering, compilers, MPI and multithreading. At NUS I build compiler analyses
 
 <section class="wrap" id="teaching" aria-labelledby="teach-h">
 <h2 id="teach-h"><span class="n">02</span>Teaching</h2>
+<div class="features">
 <a class="feature" href="{C.TUTORIAL}">
 <div class="feature-text"><span class="kicker">Teaching artefact · 2026</span><h3>Memory safety in hardware</h3>
 <p>Nine short C programs with classic memory errors, run on a capability processor in QEMU and on an FPGA board, on
@@ -133,6 +140,7 @@ multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compile
 live WebGPU benches in the reader's browser and CUDA runs recorded on an RTX 2080 Ti; exercises and an instructors'
 page. In English and Russian.</p><span class="next">Open the course →</span></div>
 <div class="feature-fig">{warp_diagram(C)}</div></a>
+</div>
 <p class="courses">Courses taught: Parallel Programming · Computer Systems · Performance Engineering (Compiler Optimisation) ·
 Parallel Computing Technologies · Object-oriented Programming (C++). Supervision: more than 30 bachelor and master
 students, 3 PhD students.</p>
