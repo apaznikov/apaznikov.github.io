@@ -1,0 +1,6 @@
+
+/* preview/ only (appended by build.py): the banner that links the design variants */
+.preview-banner { background: #ffe9a8; color: #1b1b1b; padding: .5rem 1rem; font: 14px/1.4 sans-serif; text-align: center; }
+.preview-banner a { color: #1b1b1b; }
+.preview-banner a[aria-current] { font-weight: 700; text-decoration: none; }
+@media print { .preview-banner { display: none; } }
