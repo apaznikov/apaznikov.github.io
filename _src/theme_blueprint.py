@@ -128,13 +128,13 @@ engineering, compilers, MPI and multithreading. At NUS I build compiler analyses
 <h2 id="teach-h"><span class="n">02</span>Teaching</h2>
 <div class="features">
 <a class="feature" href="{C.TUTORIAL}">
-<div class="feature-text"><span class="kicker">Teaching artefact · 2026</span><h3>Memory safety in hardware</h3>
+<div class="feature-text"><span class="kicker">Interactive tutorial · 2026</span><h3>Memory safety in hardware</h3>
 <p>Nine short C programs with classic memory errors, run on a capability processor in QEMU and on an FPGA board, on
 x86-64 and under AddressSanitizer. Step-through replays, a fault-line decoder, exercises and a grader that runs in the
 browser.</p><span class="next">Open the tutorial →</span></div>
 <div class="feature-fig">{capability_diagram(C)}</div></a>
-<a class="feature" href="{C.GPU_COURSE}">
-<div class="feature-text"><span class="kicker">Teaching artefact · 2026</span><h3>GPU from the inside</h3>
+<a class="feature die" href="{C.GPU_COURSE}">
+<div class="feature-text"><span class="kicker">Interactive course · 2026</span><h3>GPU from the inside</h3>
 <p>How a GPU runs a program, in thirteen chapters: warps and divergence, coalescing, shared memory, reduction, matrix
 multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compiler backend and data races. Simulators,
 live WebGPU benches in the reader's browser and CUDA runs recorded on an RTX 2080 Ti; exercises and an instructors'

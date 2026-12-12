@@ -107,6 +107,16 @@ section > h2 .n { font: 700 .8rem/1 "JetBrains Mono", monospace; color: var(--ca
 .capdiag .ref { fill: var(--refuse-soft); stroke: var(--refuse); stroke-width: 2.4; }
 .capdiag .probe { stroke: var(--refuse); stroke-width: 2; } .capdiag .probe-head { fill: var(--refuse); }
 .features { display: grid; gap: 22px; }
+/* each course card wears its own site's palette: the GPU course is "die shot" (graphite or paper, copper, teal) */
+.feature.die { --ink: light-dark(#1b1d1f, #ece7dc); --ink-2: light-dark(#45484c, #b9b5ab); --cap: light-dark(#a3511b, #e08a4a);
+  --cap-soft: light-dark(rgba(163,81,27,.1), rgba(224,138,74,.14)); --te: light-dark(#0d6a70, #3fc1c4); --te-soft: light-dark(rgba(13,106,112,.12), rgba(63,193,196,.16));
+  --cell-line: light-dark(#a39d8e, #5a5f63); --refuse: light-dark(#b3261e, #ff7a70);
+  background: light-dark(#f6f4ef, #1e2123); border-color: var(--cap);
+  background-image: linear-gradient(light-dark(rgba(27,29,31,.045), rgba(236,231,220,.04)) 1px, transparent 1px),
+    linear-gradient(90deg, light-dark(rgba(27,29,31,.045), rgba(236,231,220,.04)) 1px, transparent 1px); background-size: 24px 24px; }
+.feature.die .kicker { color: var(--cap); } .feature.die .kicker::before { background: var(--cap); }
+.feature.die .warpdiag .lab { fill: var(--cap); } .feature.die .warpdiag .on { fill: var(--cap-soft); stroke: var(--cap); }
+.feature.die .warpdiag .on2 { fill: var(--te-soft); stroke: var(--te); }
 .warpdiag { width: 100%; height: auto; display: block; }
 .warpdiag .lab, .warpdiag .code { font: 400 11.5px "JetBrains Mono", monospace; fill: var(--cap); } .warpdiag .code { fill: var(--ink); }
 .warpdiag .on { fill: var(--access-soft); stroke: var(--access); } .warpdiag .on2 { fill: var(--cap-soft); stroke: var(--cap); }
