@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 TUTORIAL = 'https://apaznikov.github.io/memory-safety-in-hardware/'
 GPU_COURSE = 'https://apaznikov.github.io/gpu-from-the-inside/'
+NN_COURSE = 'https://apaznikov.github.io/compiling-neural-networks/'
 
 
 def esc(s):
@@ -190,6 +191,7 @@ WORK = [
     ('research', '2024–', 'Faster data-race detection', 'Static analyses in LLVM that remove ThreadSanitizer instrumentation from accesses that cannot race: up to 1.9× faster (ACM SIGOPS ATC 2026).', 'https://doi.org/10.1145/3828523.3857050', 'paper (DOI)'),
     ('code', '2025–', 'LLVM toolchain for Capstone', 'Instruction selection, Clang support and codegen passes for a RISC-V extension with hardware capabilities.', 'https://github.com/project-starch/llvm-capstone', 'github.com/project-starch/llvm-capstone'),
     ('code', '2026–', 'WTC: compiling concurrent queues', 'An MLIR dialect that proves how threads use each queue and lowers it to a specialised implementation.', 'https://github.com/focs-lab/wtc', 'github.com/focs-lab/wtc'),
+    ('tutorial', '2026', 'Compiling neural networks', 'Sixteen chapters from graph capture to Triton, with a toy compiler running on every page beside recorded MLIR, PyTorch and Triton runs.', NN_COURSE, 'open the course'),
     ('tutorial', '2026', 'GPU from the inside', 'Thirteen chapters from warps to FlashAttention: simulators, live WebGPU benches, runs recorded on an RTX 2080 Ti.', GPU_COURSE, 'open the course'),
     ('tutorial', '2026', 'Memory safety in hardware', 'Nine C bugs on four machines, every output recorded; exercises and a grader.', TUTORIAL, 'open the tutorial'),
     ('code', '2021–2023', 'Data layout optimisation in LLVM', 'Profile-guided structure splitting, peeling and field reordering.', None, None),
@@ -230,5 +232,5 @@ def load(site):
     grants = [re.sub(r'^Principal investigator, ', '', l) for l in section('Research Grants', ('Attended', 'Schools')) if len(l) > 20]
     assert len(P) > 40 and honors and comm and grants, (len(P), len(honors), len(comm), len(grants))
     return SimpleNamespace(PUBS=P, HONORS=honors, COMMITTEES=comm, GRANTS=grants, POSITIONS=POSITIONS, WORK=WORK,
-                           LINKS=LINKS, TUTORIAL=TUTORIAL, GPU_COURSE=GPU_COURSE, esc=esc, mark_self=mark_self,
+                           LINKS=LINKS, TUTORIAL=TUTORIAL, GPU_COURSE=GPU_COURSE, NN_COURSE=NN_COURSE, esc=esc, mark_self=mark_self,
                            MAIL=MAIL, MAIL_JS=MAIL_JS, link=link, pub_html=pub_html, title_html=title_html)
