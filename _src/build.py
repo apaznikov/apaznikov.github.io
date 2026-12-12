@@ -1,18 +1,76 @@
 #!/usr/bin/env python3
-"""build.py: regenerate index.html, publications.html, home.css and pubs.js in the site root.
+"""build.py: regenerate the homepage and its design variants.
 
     python3 _src/build.py
 
-Content: _src/content.py. Design: _src/theme_blueprint.py and _src/blueprint/. Jekyll does not publish _src/."""
+Content: _src/content.py (plus the text the variants share with the live page, in _src/homekit.py).
+Design: one theme_<key>.py per design, with its assets in _src/<key>/. Jekyll does not publish _src/.
+
+    index.html, publications.html, home.css, pubs.js   the live homepage, in the Blueprint design
+    preview/                                            every design variant, with a banner linking them all; Blueprint
+                                                        at preview/ itself, the others at preview/<key>/. noindex.
+"""
+import html
+import importlib
+import shutil
 import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import content  # noqa: E402
-import theme_blueprint  # noqa: E402
 
-C = content.load(HERE / 'previous-site')
-theme_blueprint.render(C, HERE.parent, SimpleNamespace(key='blueprint', banner='', up=''))
-print('built', len(C.PUBS), 'publications')
+LIVE = 'blueprint'
+# (key, label); the order of the banner. The first one lives at preview/ itself.
+VARIANTS = [('blueprint', 'Blueprint'), ('monograph', 'Monograph'), ('overprint', 'Overprint'),
+            ('floorplan', 'Floorplan'), ('prism', 'Prism')]
+NOINDEX = '<meta name="robots" content="noindex">'
+# files of the site root that pages link to relatively; a preview page sits one or two levels below
+ROOT_LINKS = ('href="Alexey-Paznikov-CV.pdf"', 'href="publications/')
+
+
+def banner(key, depth):
+    root = '../' * depth          # from this variant's directory back to preview/
+    links = ' '.join(f'<a href="{root}{"" if i == 0 else k + "/"}index.html"{" aria-current=\"page\"" if k == key else ""}>'
+                     f'{html.escape(label)}</a>' for i, (k, label) in enumerate(VARIANTS))
+    return (f'<div class="preview-banner" role="note"><span>Design variants of this homepage:</span> '
+            f'<span class="variants">{links}</span> <span>· <a href="{root}../index.html">live site</a></span></div>')
+
+
+def fix_preview(dest, up):
+    for f in dest.glob('*.html'):
+        t = f.read_text(encoding='utf-8')
+        assert t.count('<meta charset="utf-8">') == 1, f
+        t = t.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX)
+        for a in ROOT_LINKS:
+            t = t.replace(a, a.replace('href="', 'href="' + up))
+        f.write_text(t, encoding='utf-8')
+
+
+def main():
+    C = content.load(HERE / 'previous-site')
+    importlib.import_module('theme_' + LIVE).render(C, ROOT, SimpleNamespace(key=LIVE, banner='', up=''))
+    print(f'{LIVE:10s} -> site root (live)')
+    out = ROOT / 'preview'
+    if out.exists():
+        shutil.rmtree(out)
+    for i, (key, _) in enumerate(VARIANTS):
+        depth = 0 if i == 0 else 1
+        dest = out if i == 0 else out / key
+        dest.mkdir(parents=True, exist_ok=True)
+        up = '../' * (depth + 1)
+        if key == LIVE:  # the live theme expects fonts and the photo beside it, as in the site root
+            shutil.copytree(ROOT / 'fonts', dest / 'fonts')
+            shutil.copy2(ROOT / 'photo-480.webp', dest / 'photo-480.webp')
+        importlib.import_module('theme_' + key).render(C, dest, SimpleNamespace(key=key, banner=banner(key, depth), up=up))
+        if key == LIVE:
+            with open(dest / 'home.css', 'a', encoding='utf-8') as f:
+                f.write((HERE / LIVE / 'preview-banner.css').read_text(encoding='utf-8'))
+        fix_preview(dest, up)
+        print(f'{key:10s} -> preview/{"" if i == 0 else key + "/"}')
+    print(f'{len(C.PUBS)} publications, {len(C.GRANTS)} grants, {len(C.COMMITTEES)} committees, {len(C.HONORS)} honours')
+
+
+main()
