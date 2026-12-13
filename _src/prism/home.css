@@ -252,3 +252,6 @@ html:not(.js) .filters-wrap { display: none; }
 .feature + .feature { margin-top: 20px; }
 .feature.gpu::before { background: linear-gradient(90deg, #a3511b, #e08a4a, #3fc1c4, #0d6a70); }
 .k-preprint { color: var(--muted); }
+/* the compiler course: its own site's Bauhaus primaries as three hard blocks instead of the spectrum */
+.feature.nn::before { height: 6px; background: linear-gradient(90deg, #bd2618 0 33.33%, #1f4fa3 33.33% 66.66%, #f0bd1d 66.66%); }
+.feature.nn { border-radius: 0; }

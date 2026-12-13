@@ -84,11 +84,12 @@ ATC = 'https://doi.org/10.1145/3828523.3857050'
 def now_items(C, short=False):
     """(date, html) for the "Now" block, as on the live homepage; short=True for a narrow block."""
     if short:
-        return [('Dec 2026', f'<a href="{C.GPU_COURSE}">GPU from the inside</a>, an interactive course.'),
-                ('Dec 2026', f'<a href="{C.TUTORIAL}">Memory safety in hardware</a>, an interactive tutorial.'),
+        return [('Dec 2026', f'Interactive courses: <a href="{C.NN_COURSE}">Compiling neural networks</a>, '
+                             f'<a href="{C.GPU_COURSE}">GPU from the inside</a>, <a href="{C.TUTORIAL}">Memory safety in hardware</a>.'),
                 ('Nov 2026', f'<a href="{ATC}">Race-detection paper</a> at ACM SIGOPS ATC 2026.'),
                 ('2024–', 'Compilers and data-race detection at NUS.')]
     return [
+        ('Dec 2026', f'<a href="{C.NN_COURSE}">Compiling neural networks</a>: an interactive course on how compilers turn models into fast code, in English and Russian.'),
         ('Dec 2026', f'<a href="{C.GPU_COURSE}">GPU from the inside</a>: an interactive course on how GPUs run programs, in English and Russian.'),
         ('Dec 2026', f'<a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.'),
         ('Nov 2026', f'<a href="{ATC}">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.'),
@@ -103,11 +104,18 @@ GPU_BLURB = ('How a GPU runs a program, in thirteen chapters: warps and divergen
              'matrix multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compiler backend and data '
              'races. Simulators, live WebGPU benches in the reader\'s browser and CUDA runs recorded on an RTX 2080 Ti; '
              'exercises and an instructors\' page. In English and Russian.')
+NN_BLURB = ('How a model becomes fast code, in sixteen chapters: graph capture, a toy compiler built on the page, graph '
+            'passes, fusion, loop schedules, the polyhedral view, matmul on a CPU, MLIR, code generation, Triton on a GPU, '
+            'autotuning, dynamic shapes and quantisation, attention, and real compilers side by side. Live runs in the '
+            'reader\'s browser beside recorded CPU, MLIR, PyTorch and Triton runs; exercises and an instructors\' page. '
+            'In English and Russian.')
 
 
 def courses(C):
-    """(kicker, title, blurb, href, call to action, key) for the teaching cards, newest first as on the live page."""
-    return [('Interactive course · 2026', 'GPU from the inside', GPU_BLURB, C.GPU_COURSE, 'Open the course', 'gpu'),
+    """(kicker, title, blurb, href, call to action, key) for the teaching cards, newest first like Now and Selected work.
+    The live page has the same three cards, oldest first."""
+    return [('Interactive course · 2026', 'Compiling neural networks', NN_BLURB, C.NN_COURSE, 'Open the course', 'nn'),
+            ('Interactive course · 2026', 'GPU from the inside', GPU_BLURB, C.GPU_COURSE, 'Open the course', 'gpu'),
             ('Interactive tutorial · 2026', 'Memory safety in hardware', TUTORIAL_BLURB, C.TUTORIAL, 'Open the tutorial', 'mem')]
 
 

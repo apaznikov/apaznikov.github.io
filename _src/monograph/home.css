@@ -332,3 +332,21 @@ summary .ct { margin-left: 16px; }
 :root[data-theme="dark"] .plate.gpu .plate-k, :root[data-theme="dark"] .plate.gpu .plate-go { color: #a3511b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plate.gpu .plate-k, :root:not([data-theme="light"]) .plate.gpu .plate-go { color: #a3511b; } }
 @media print { .plate.gpu { --plate: #fff; --plate-ink: #000; } .plate.gpu .plate-k, .plate.gpu .plate-go { color: #000; } }
+/* 10. calmer (2026-12-13): the name, the folios, the plate titles and the address come down to reading sizes; the surname
+   gives the accent back to the page; the Now dot stops pulsing */
+.mast h1, .pubs-mast h1 { font-size: clamp(2.5rem, 5.6vw, 5rem); letter-spacing: -.01em; word-spacing: .12em;
+  border-bottom-width: 4px; padding-bottom: .16em; }
+.mast h1 span + span { color: inherit; }
+.label .folio { font-size: clamp(2rem, 3.4vw, 2.75rem); }
+.plate-t { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.mail { font-size: clamp(1.5rem, 3.4vw, 2.75rem); }
+.now h2::before { animation: none; }
+/* the compiler course: its own site's Bauhaus print, kept quiet here as an outlined plate on paper with a red kicker and
+   three primary shapes in place of the bracket mark */
+.plate.nn { --plate: var(--paper); --plate-ink: var(--ink); border: 3px solid var(--ink); }
+.plate.nn .plate-k, .plate.nn .plate-go { color: #bd2618; opacity: 1; }
+.plate.nn::after { content: ""; right: clamp(22px, 3.4vw, 40px); bottom: clamp(22px, 3.4vw, 40px); width: clamp(96px, 10vw, 140px);
+  aspect-ratio: 160 / 44; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 44'%3E%3Crect x='2' y='4' width='36' height='36' fill='%23bd2618'/%3E%3Ccircle cx='80' cy='22' r='18' fill='%231f4fa3'/%3E%3Cpath d='M120 40L139 4L158 40Z' fill='%23f0bd1d'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plate.nn .plate-k, :root:not([data-theme="light"]) .plate.nn .plate-go { color: #ff5a45; } }
+:root[data-theme="dark"] .plate.nn .plate-k, :root[data-theme="dark"] .plate.nn .plate-go { color: #ff5a45; }
+@media print { .plate.nn .plate-k, .plate.nn .plate-go { color: #000; } }

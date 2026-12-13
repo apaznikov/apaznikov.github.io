@@ -108,7 +108,8 @@ def home(C, ctx):
     recent = sorted(C.PUBS, key=lambda p: -p['year'])[:5]
     sel = ''.join(pub_li(C, p, year=True) for p in recent)
     now = ''.join(f'<li><span class="wy">{d}</span><p>{h}</p></li>' for d, h in K.now_items(C))
-    ital = {'mem': 'Memory safety <i>in hardware</i>', 'gpu': 'GPU <i>from the inside</i>'}
+    ital = {'mem': 'Memory safety <i>in hardware</i>', 'gpu': 'GPU <i>from the inside</i>',
+            'nn': 'Compiling <i>neural networks</i>'}
     features = ''.join(f'''<a class="feature {key}" href="{u}">
 <span class="f-k">{C.esc(k.replace(' · ', ', '))}</span>
 <span class="f-t">{ital[key]}</span>
