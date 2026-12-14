@@ -24,8 +24,8 @@ import content  # noqa: E402
 
 LIVE = 'blueprint'
 # (key, label); the order of the banner. The first one lives at preview/ itself.
-VARIANTS = [('blueprint', 'Blueprint'), ('monograph', 'Monograph'), ('overprint', 'Overprint'),
-            ('floorplan', 'Floorplan'), ('prism', 'Prism')]
+VARIANTS = [('blueprint', 'Blueprint'), ('monograph', 'Monograph'), ('proceedings', 'Proceedings'), ('dossier', 'Dossier'),
+            ('ledger', 'Ledger'), ('overprint', 'Overprint'), ('floorplan', 'Floorplan'), ('prism', 'Prism')]
 NOINDEX = '<meta name="robots" content="noindex">'
 # files of the site root that pages link to relatively; a preview page sits one or two levels below
 ROOT_LINKS = ('href="Alexey-Paznikov-CV.pdf"', 'href="publications/')

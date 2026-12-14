@@ -1,0 +1,284 @@
+/* Personal homepage, "Proceedings": typeset like the front matter of a paper. One reading column (39rem), Literata for
+   text and the name, Libre Franklin for section heads and labels, one oxblood ink accent for links and numbers.
+   Section numbers, dates, reference numbers and the photo hang in the left margin on wide screens, so every text line
+   starts on one edge; below 880px they come into the column. Light ("paper") by default, dark by system or toggle. */
+@font-face { font-family: "Literata"; font-weight: 200 900; font-display: swap; src: url(fonts/literata-var.woff2) format("woff2"); }
+@font-face { font-family: "Literata"; font-weight: 200 900; font-style: italic; font-display: swap; src: url(fonts/literata-italic-var.woff2) format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-weight: 100 900; font-display: swap; src: url(fonts/franklin-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --paper: #fdfcfa; --tint: #f4f2ee; --ink: #1c1a19; --ink-2: #3d3935; --muted: #66605a; --hair: #e2ddd5; --rule: #1c1a19;
+  --acc: #8c1d2c; --sel: #f1d9dc; --focus: #8c1d2c;
+  --mem: #00739e; --gpu: #a3511b; --gpu-ink: #1b1d1f; --nn: #1d7357;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --measure: 39rem; --hang: 5.5rem; --hgap: 1.25rem; --gut: 16px;
+  --fs: 17px; --fs-small: 15.5px; --fs-label: 13px;
+  --name: clamp(36px, 4.4vw, 46px); --photo-w: 112px; --cap: .255;
+}
+/* dark: the accent turns a low-chroma brick-rose (hue 352), well apart from the GPU course's copper (hue 26);
+   the memory-safety teal is calmed from the course site's #5ee0ff */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark; --paper: #151413; --tint: #1d1c1a; --ink: #ece8e1; --ink-2: #cfc9c0; --muted: #a39c92; --hair: #312e2b; --rule: #ece8e1;
+  --acc: #d9727f; --sel: #4a2a2e; --focus: #d9727f;
+  --mem: #5bbcd9; --gpu: #e08a4a; --gpu-ink: #ece7dc; --nn: #7fd6b0; } }
+:root[data-theme="dark"] {
+  color-scheme: dark; --paper: #151413; --tint: #1d1c1a; --ink: #ece8e1; --ink-2: #cfc9c0; --muted: #a39c92; --hair: #312e2b; --rule: #ece8e1;
+  --acc: #d9727f; --sel: #4a2a2e; --focus: #d9727f;
+  --mem: #5bbcd9; --gpu: #e08a4a; --gpu-ink: #ece7dc; --nn: #7fd6b0; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--fs)/1.6 var(--serif); font-optical-sizing: auto;
+  font-kerning: normal; font-variant-numeric: oldstyle-nums proportional-nums; text-rendering: optimizeLegibility; }
+::selection { background: var(--sel); }
+a { color: var(--acc); text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 1px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 50; font: 600 14px/1.2 var(--sans); }
+.skip:focus { left: 8px; top: 8px; }
+p { margin: 0 0 .8em; }
+h1, h2, h3 { margin: 0; }
+h3 { font-family: var(--serif); font-weight: 600; font-size: inherit; line-height: inherit; }
+
+/* the one column */
+.col { max-width: calc(var(--measure) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
+
+/* preview banner: neutral, so it does not bias the comparison: a step off the paper, a hairline, 13px, the current
+   variant bold and underlined; the same in both schemes apart from the tokens */
+.preview-banner { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .2rem .6rem; padding: .45rem var(--gut);
+  background: var(--tint); border-bottom: 1px solid var(--hair); color: var(--muted); font: 400 13px/1.5 var(--sans); text-align: center; }
+.preview-banner a { color: var(--ink); text-decoration: none; }
+.preview-banner a:hover { text-decoration: underline; }
+.preview-banner .variants { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .1rem .7rem; }
+.preview-banner .variants a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+
+/* running head */
+.runhead { border-bottom: 1px solid var(--hair); }
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.4rem; padding-top: 18px; padding-bottom: 12px;
+  font: 500 var(--fs-label)/1.4 var(--sans); letter-spacing: .01em; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 700; }
+.bar nav { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-left: auto; }
+.bar nav a { color: var(--ink-2); text-decoration: none; }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--acc); }
+.bar nav a[aria-current] { font-weight: 700; }
+.mode { font: inherit; letter-spacing: inherit; color: var(--ink-2); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: .25em; }
+.mode:hover { color: var(--acc); text-decoration-color: currentColor; }
+.mode .mode-l { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mode .mode-l { display: inline; } :root:not([data-theme="light"]) .mode .mode-d { display: none; } }
+:root[data-theme="dark"] .mode .mode-l { display: inline; } :root[data-theme="dark"] .mode .mode-d { display: none; }
+
+/* title block: name, role and affiliation, profiles, set on the text edge like the head of a paper; the photo beside it,
+   its top on the name's cap height (Literata's caps start about .255em below the top of a 1.1 line box; measured) */
+.titleblock { position: relative; padding-top: clamp(36px, 5vw, 60px); }
+.photo { display: block; width: var(--photo-w); height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .photo { filter: brightness(.88); } }
+:root[data-theme="dark"] .photo { filter: brightness(.88); }
+/* the name at a mid optical size: the 72 cut is too fine-boned at this size, especially light on dark */
+h1 { font: 650 var(--name)/1.1 var(--serif); font-variation-settings: "opsz" 36; letter-spacing: -.012em; color: var(--ink); }
+.aff { margin: 10px 0 0; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+.aff span { display: block; }
+.profiles { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 16px 0 0; font: 500 14px/1.5 var(--sans); }
+.profiles a { white-space: nowrap; color: var(--ink-2); text-decoration-color: var(--hair); }
+.profiles a:hover { color: var(--acc); text-decoration-color: currentColor; }
+.lede { margin: 30px 0 0; font-size: 18.5px; line-height: 1.6; color: var(--ink); }
+
+/* sections: numbered like a paper, in a small firm sans */
+.sec { margin-top: 56px; }
+/* section heads are the top level: 20px with a rule above that runs out under the hanging number */
+.sec h2 { position: relative; font: 700 20px/1.3 var(--sans); letter-spacing: -.003em; color: var(--ink); margin: 0 0 16px; padding-top: 14px; }
+.sec h2::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--hair); }
+.sec h2 .no { color: var(--acc); font-variant-numeric: lining-nums tabular-nums; display: inline-block; min-width: 1.4em; }
+.now { margin-top: 40px; }
+
+/* hanging lists: dates and reference numbers in the margin, text on the column edge */
+.dated, .bib { list-style: none; margin: 0; padding: 0; }
+.dated li, .bib li { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); column-gap: var(--hgap); align-items: baseline; }
+.dated li + li { margin-top: 12px; }
+/* the filters hide entries with [hidden]; the grid display above would otherwise override it */
+.dated li[hidden], .bib li[hidden] { display: none; }
+.when, .bib .no { font: 500 var(--fs-label)/1.4 var(--sans); color: var(--muted); text-align: right; white-space: nowrap; }
+.dated h3 { display: inline; }
+.dated .d { color: var(--ink-2); }
+.dated .go { font: 500 14px/1.4 var(--sans); overflow-wrap: break-word; }
+.go .seg { white-space: nowrap; }
+.work h3::after { content: "."; }
+.now-list li + li { margin-top: 8px; }
+.cv li + li { margin-top: 16px; }
+.cv .org { color: var(--ink); }
+.cv p.d { margin: 3px 0 0; font-size: var(--fs-small); line-height: 1.55; }
+.cv + .runin { margin-top: 22px; }
+
+/* research areas: run-in heads */
+.area + .area { margin-top: 10px; }
+.area h3 { display: inline; font-weight: 650; }
+.area h3::after { content: "."; }
+.area p { display: inline; color: var(--ink-2); }
+
+/* teaching: each course a subsection of 3; its own site's accent as a short hanging rule beside the title, in its
+   call to action and in its diagram */
+.course { --c: var(--acc); margin: 0 0 34px; }
+.course.mem { --c: var(--mem); }
+.course.gpu { --c: var(--gpu); }
+.course.nn { --c: var(--nn); }
+.ch { position: relative; margin-bottom: 8px; }
+.ch::before { content: ""; position: absolute; left: calc(-1 * var(--hgap)); top: .3em; bottom: .15em; width: 3px; background: var(--c); }
+.course h3 { font: 700 17px/1.35 var(--serif); font-variation-settings: "opsz" 36; margin: 0; }
+.course h3 a { color: var(--ink); text-decoration: none; }
+.course h3 a:hover { text-decoration: underline; text-decoration-color: var(--c); }
+.kicker { font: 500 var(--fs-label)/1.4 var(--sans); color: var(--muted); margin: 2px 0 0; letter-spacing: .01em; }
+.course p { color: var(--ink-2); }
+.cta { font: 600 14px/1.4 var(--sans); margin: 0; }
+.cta a { color: var(--c); }
+.fig { margin: 8px 0 14px; max-width: 386px; }
+.runin { color: var(--ink-2); }
+.runin b { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--ink); margin-right: .2em; }
+
+/* the course diagrams: code and labels in a monospace at 13 units, so at the narrowest column (328px) they still
+   render at 11px or more; ink plus the course's one accent */
+.dg { display: block; width: 100%; height: auto; overflow: visible; }
+.dg text { font-family: var(--mono); font-size: 13px; font-weight: 400; }
+.dg .code { fill: var(--ink); }
+.dg .lab { fill: var(--c); }
+.capdiag .br { fill: none; stroke: var(--c); stroke-width: 2; }
+.capdiag .in { fill: color-mix(in srgb, var(--c) 14%, transparent); stroke: var(--c); stroke-width: 1.2; }
+.capdiag .out { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; }
+.capdiag .ref { fill: none; stroke: var(--ink); stroke-width: 2; }
+.capdiag .probe { stroke: var(--ink); stroke-width: 1.6; }
+.capdiag .probe-head { fill: var(--ink); }
+.warpdiag .on { fill: color-mix(in srgb, var(--c) 22%, transparent); stroke: var(--c); stroke-width: 1.2; }
+.warpdiag .on2 { fill: color-mix(in srgb, var(--gpu-ink) 7%, transparent); stroke: var(--gpu-ink); stroke-width: 1.2; }
+.warpdiag .idle { fill: none; stroke: var(--muted); stroke-dasharray: 2 2; }
+.warpdiag .cut { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.nndiag .e { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+.nndiag .in { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+.nndiag .int { fill: var(--ink-2); text-anchor: middle; }
+.nndiag .op { fill: color-mix(in srgb, var(--c) 14%, transparent); stroke: var(--c); stroke-width: 1.3; }
+.nndiag .opt { fill: var(--c); text-anchor: middle; font-weight: 700; }
+.nndiag .k { fill: none; stroke: var(--c); stroke-width: 1.3; stroke-dasharray: 5 4; }
+
+/* bibliography: hanging reference numbers */
+.bib li + li { margin-top: 10px; }
+.bib .ref { font-size: var(--fs-small); line-height: 1.55; color: var(--ink-2); overflow-wrap: break-word; }
+.bib .ref b { font-weight: 650; color: var(--ink); }
+/* the kind sits in the margin under the reference number; on a phone it follows the entry */
+.bib .no { grid-column: 1; grid-row: 1; }
+.bib .ref { grid-column: 2; grid-row: 1 / span 2; }
+.kind { grid-column: 1; grid-row: 2; justify-self: end; align-self: start; margin-top: 3px; font: 500 11.5px/1.3 var(--sans); color: var(--muted);
+  letter-spacing: .03em; white-space: nowrap; }
+.kind.preprint { color: var(--acc); font-weight: 600; border: 1px solid currentColor; padding: 1px 5px; border-radius: 2px; }
+.more { margin: 18px 0 0; font: 600 14px/1.4 var(--sans); }
+
+/* funding and service: the +/− hangs where the numbers do */
+details { border-top: 1px solid var(--hair); }
+details:last-of-type { border-bottom: 1px solid var(--hair); }
+summary { position: relative; cursor: pointer; list-style: none; display: flex; gap: 1rem; align-items: baseline; padding: 11px 0;
+  font: 600 15px/1.4 var(--sans); }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; width: 1em; flex: none; color: var(--acc); font-weight: 700; }
+details[open] summary::before { content: "−"; }
+summary span:first-of-type { flex: 1; }
+summary .ct { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+summary:hover { color: var(--acc); }
+.plain { margin: 0 0 14px; padding: 0 0 0 calc(1em + 1rem); list-style: none; }
+.plain li { font-size: var(--fs-small); line-height: 1.55; color: var(--ink-2); }
+.plain li + li { margin-top: 8px; }
+
+/* contact */
+.mail { font: 600 21px/1.3 var(--serif); margin: 0 0 6px; }
+.contact { display: flex; flex-wrap: wrap; gap: 2px 18px; font: 500 14px/1.7 var(--sans); }
+.contact a { white-space: nowrap; }
+
+.colophon { margin-top: 80px; }
+.colophon .col { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-top: 0; padding-bottom: 40px;
+  font: 400 12.5px/1.5 var(--sans); color: var(--muted); }
+.colophon .col::before { content: ""; flex-basis: 100%; border-top: 1px solid var(--hair); margin-bottom: 10px; }
+.colophon p { margin: 0; }
+
+/* publications page */
+.pubs-title { padding-top: clamp(32px, 4.5vw, 52px); }
+.pubs-title + .lede { margin-top: 18px; padding-top: 0; border-top: 0; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 26px 0 6px; padding: 14px 0 12px;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--hair); font: 500 13px/1 var(--sans); }
+.filters input[type="search"] { flex: 1 1 100%; min-width: 0; font: 400 16px/1.3 var(--serif); color: var(--ink); background: transparent;
+  border: 1px solid var(--muted); padding: 9px 11px; border-radius: 2px; }
+.filters input[type="search"]::placeholder { color: var(--muted); }
+.filters input[type="search"]:focus-visible { outline-offset: 1px; border-color: var(--focus); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; }
+.seg button { font: 600 13px/1 var(--sans); padding: 6px 0 5px; border: 0; border-bottom: 2px solid transparent; background: none;
+  color: var(--ink-2); cursor: pointer; }
+.seg button:hover { color: var(--acc); }
+.seg button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--acc); }
+.ck { display: inline-flex; gap: 7px; align-items: center; cursor: pointer; color: var(--ink-2); font-weight: 600; }
+.ck input { accent-color: var(--acc); width: 15px; height: 15px; margin: 0; }
+#count { margin-left: auto; color: var(--muted); font-variant-numeric: lining-nums; }
+html:not(.js) .filters { display: none; }
+.none { margin: 22px 0 0; color: var(--muted); font: 500 14px/1.5 var(--sans); }
+.year { margin-top: 26px; }
+.year h2 { font: 700 15px/1.3 var(--sans); margin: 0 0 10px; color: var(--ink); font-variant-numeric: lining-nums; }
+
+/* wide screens: hang the numbers, dates, +/− and the photo into the left margin */
+@media (min-width: 880px) {
+  .dated, .bib { margin-left: calc(-1 * (var(--hang) + var(--hgap))); }
+  .sec h2 .no { position: absolute; width: var(--hang); margin-left: calc(-1 * (var(--hang) + var(--hgap))); text-align: right; }
+  .sec h2::before { left: calc(-1 * (var(--hang) + var(--hgap))); }
+  .year h2 { display: grid; grid-template-columns: var(--hang); justify-items: end; margin-left: calc(-1 * (var(--hang) + var(--hgap))); }
+  summary { margin-left: calc(-1 * (var(--hang) + var(--hgap))); }
+  summary::before { width: var(--hang); margin-right: calc(var(--hgap) - 1rem); text-align: right; }
+  .plain { padding-left: 0; }
+}
+/* the photo needs 136px of margin to hang: from 1000px up */
+@media (min-width: 1000px) {
+  .photo { position: absolute; left: calc(-1 * (var(--photo-w) + var(--hgap)));
+    top: calc(clamp(36px, 5vw, 60px) + var(--cap) * var(--name)); }
+}
+@media (max-width: 999px) {
+  .titleblock:not(.pubs-title) { display: grid; grid-template-columns: var(--photo-w) minmax(0, 1fr); column-gap: 22px; align-items: start; }
+  .photo { margin-top: calc(var(--cap) * var(--name)); }
+}
+/* narrow: everything inside the column; the photo beside the name */
+@media (max-width: 879px) {
+  :root { --hang: 4.6rem; --hgap: .9rem; }
+  .ch::before { left: calc(-1 * var(--gut) + 5px); }
+}
+@media (max-width: 560px) {
+  :root { --fs: 16.5px; --fs-small: 15px; --name: 34px; --photo-w: 88px; }
+  .bar { padding-top: 12px; padding-bottom: 10px; gap: .35rem 1rem; }
+  .bar nav { margin-left: 0; order: 3; width: 100%; gap: .2rem 1rem; }
+  .mode { margin-left: auto; }
+  .titleblock { padding-top: 28px; }
+  .titleblock:not(.pubs-title) { column-gap: 16px; }
+  .tb { display: contents; }
+  .photo { grid-column: 1; grid-row: 1 / span 2; }
+  h1, .aff { grid-column: 2; }
+  .aff { font-size: 16px; margin-top: 6px; }
+  .profiles { grid-column: 1 / -1; margin-top: 18px; gap: 4px 16px; }
+  .lede { font-size: 17px; margin-top: 22px; }
+  .sec { margin-top: 44px; }
+  .dated li { grid-template-columns: minmax(0, 1fr); }
+  .when { text-align: left; }
+  .dated li + li { margin-top: 14px; }
+  .bib li { grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: .6rem; }
+  .bib .ref { grid-row: 1; }
+  .kind { grid-column: 2; grid-row: 2; justify-self: start; margin-top: 4px; }
+  .seg { gap: 2px 12px; }
+  #count { margin-left: 0; flex-basis: 100%; }
+}
+/* below a 328px column the diagram text would drop under 11px: leave the figures out rather than shrink them */
+@media (max-width: 359px) { .fig { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print {
+  .preview-banner, .runhead, .filters, .skip, .mode, .none { display: none !important; }
+  /* :root:root outranks :root[data-theme="dark"], so a toggled-dark page still prints dark ink on white */
+  :root:root { color-scheme: light; --paper: #fff; --ink: #000; --ink-2: #222; --muted: #555; --acc: #000; --hair: #bbb; --rule: #000;
+    --mem: #00739e; --gpu: #a3511b; --gpu-ink: #1b1d1f; --nn: #1d7357; }
+  .photo { filter: none !important; }
+  body { font-size: 10.5pt; }
+  a { color: #000; text-decoration: none; }
+  .sec { margin-top: 20pt; }
+  .dated li, .bib li, .course, .titleblock { break-inside: avoid; }
+}
