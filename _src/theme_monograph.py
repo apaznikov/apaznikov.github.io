@@ -96,11 +96,11 @@ def home(C, ctx):
 </a>''' for k, t, b, u, go, key in K.courses(C))
     body = f'''
 <section class="wrap mast" aria-labelledby="name">
-<h1 id="name"><span>Alexey</span> <span>Paznikov</span></h1>
 <div class="intro">
 <figure class="portrait"><img src="photo-480.webp" width="240" height="320" alt="Alexey Paznikov"></figure>
 <div class="who">
-<p class="role">Senior Research Fellow<br>National University of Singapore</p>
+<div class="ident"><h1 id="name"><span>Alexey</span> <span>Paznikov</span></h1>
+<p class="role">Senior Research Fellow<br>National University of Singapore</p></div>
 <p class="lede">I work on making parallel programs <em>fast</em> and <em>correct</em> on the machines they actually run
 on: performance engineering, compilers, MPI and multithreading. {K.LEDE_TAIL}</p>
 <nav class="links" aria-label="Profiles">{links}</nav>
