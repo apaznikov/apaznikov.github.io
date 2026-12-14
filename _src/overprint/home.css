@@ -299,16 +299,10 @@ html:not(.js) .filters-wrap { display: none; }
 :root[data-theme="dark"] .feature.gpu { background: #2c3037; }
 .t-preprint { color: var(--muted); }
 @media print { .feature.gpu { background: none; } }
-/* the compiler course wears its own site's "Bauhaus print": paper, a heavy black frame, a red offset plate, yellow on hover */
-.feature.nn { --bh-paper: #f4f1ea; --bh-ink: #111111; --bh-red: #bd2618; --bh-yel: #f0bd1d;
-  background: var(--bh-paper); color: var(--bh-ink); border: 3px solid var(--bh-ink); }
-.feature.nn { box-shadow: 8px 8px 0 var(--bh-red); transition: box-shadow .35s cubic-bezier(.2, .7, .2, 1); }
-.feature.nn::after { display: none; }
-.feature.nn:hover { box-shadow: 5px 5px 0 var(--bh-yel); }
-.feature.nn:hover { color: var(--bh-ink); }
-.feature.nn .f-k { color: var(--bh-red); opacity: 1; } .feature.nn .f-t { font-weight: 800; } .feature.nn .f-d { color: var(--bh-ink); }
-.feature.nn .f-go { border: 2px solid var(--bh-ink); color: var(--bh-ink); }
-.feature.nn:hover .f-go { background: var(--bh-ink); color: var(--bh-paper); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .feature.nn { --bh-paper: #161616; --bh-ink: #f2efe8; --bh-red: #ff5a45; --bh-yel: #ffd34d; } }
-:root[data-theme="dark"] .feature.nn { --bh-paper: #161616; --bh-ink: #f2efe8; --bh-red: #ff5a45; --bh-yel: #ffd34d; }
-@media print { .feature.nn { border: 0; box-shadow: none; } }
+/* the compiler course wears its own site's "SSA notebook": deep green in either scheme, a mint offset frame */
+.feature.nn { background: #0f1c1a; }
+.feature.nn::after { border-color: #7fd6b0; }
+.feature.nn .f-k { color: #7fd6b0; opacity: 1; } .feature.nn .f-d { color: #b4c7bf; }
+.feature.nn .f-go { border-color: #7fd6b0; color: #7fd6b0; }
+.feature.nn:hover .f-go { background: #7fd6b0; color: #0f1c1a; }
+@media print { .feature.nn { background: none; } }

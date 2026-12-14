@@ -340,15 +340,11 @@ summary .ct { margin-left: 16px; }
 .plate-t { font-size: clamp(1.6rem, 3vw, 2.5rem); }
 .mail { font-size: clamp(1.5rem, 3.4vw, 2.75rem); }
 .now h2::before { animation: none; }
-/* the compiler course: its own site's Bauhaus print, kept quiet here as an outlined plate on paper with a red kicker and
-   three primary shapes in place of the bracket mark */
-.plate.nn { --plate: var(--paper); --plate-ink: var(--ink); border: 3px solid var(--ink); }
-.plate.nn .plate-k, .plate.nn .plate-go { color: #bd2618; opacity: 1; }
-.plate.nn::after { content: ""; right: clamp(22px, 3.4vw, 40px); bottom: clamp(22px, 3.4vw, 40px); width: clamp(96px, 10vw, 140px);
-  aspect-ratio: 160 / 44; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 44'%3E%3Crect x='2' y='4' width='36' height='36' fill='%23bd2618'/%3E%3Ccircle cx='80' cy='22' r='18' fill='%231f4fa3'/%3E%3Cpath d='M120 40L139 4L158 40Z' fill='%23f0bd1d'/%3E%3C/svg%3E") center / contain no-repeat; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plate.nn .plate-k, :root:not([data-theme="light"]) .plate.nn .plate-go { color: #ff5a45; } }
-:root[data-theme="dark"] .plate.nn .plate-k, :root[data-theme="dark"] .plate.nn .plate-go { color: #ff5a45; }
-@media print { .plate.nn .plate-k, .plate.nn .plate-go { color: #000; } }
+/* the compiler course wears its own site's "SSA notebook": deep green in either scheme, mint labels, an SSA name as the mark */
+.plate.nn { --plate: #0f1c1a; --plate-ink: #e4eee8; }
+.plate.nn .plate-k, .plate.nn .plate-go { color: #7fd6b0; opacity: 1; }
+.plate.nn::after { content: "%0"; font-size: clamp(5rem, 11vw, 9rem); color: color-mix(in srgb, #7fd6b0 16%, transparent); }
+@media print { .plate.nn { --plate: #fff; --plate-ink: #000; } .plate.nn .plate-k, .plate.nn .plate-go { color: #000; } }
 /* 11. the name sits beside the portrait, above the role, at the size of a heading rather than a poster; the surname
    keeps the blue accent */
 .mast .who h1 { font-size: clamp(2.3rem, 3.9vw, 3.6rem); line-height: .9; border-bottom: 0; padding: 0; margin: 0 0 12px; }
