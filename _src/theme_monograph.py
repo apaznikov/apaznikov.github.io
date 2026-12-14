@@ -21,7 +21,7 @@ def shell(C, ctx, title, desc, current, body, extra_js=''):
                   for t, h in (('Research', 'index.html#research'), ('Teaching', 'index.html#teaching'),
                                ('Publications', 'publications.html'), ('CV', K.CV), ('Contact', 'index.html#contact')))
     return f'''<!doctype html>
-<html lang="en">
+<html lang="en" data-v="{ctx.key}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -88,11 +88,17 @@ def home(C, ctx):
     hon = ''.join(f'<li>{esc(h)}</li>' for h in C.HONORS)
     recent = ''.join(pub_item(C, n, p, tags=False) for n, p in numbered(C)[:5])
     now = ''.join(f'<dt>{d}</dt><dd>{h}</dd>' for d, h in K.now_items(C))
+    def fig(key):   # variant C: each plate carries the live page's diagram of its course, drawn in the plate's inks
+        if ctx.key != 'monograph-c':
+            return ''
+        import theme_blueprint as B
+        d = {'mem': B.capability_diagram, 'gpu': B.warp_diagram, 'nn': B.fusion_diagram}[key](C)
+        return f'\n<span class="plate-fig" aria-hidden="true">{d}</span>'
     plates = ''.join(f'''<a class="plate {key}" href="{u}">
 <span class="plate-k">{esc(k)}</span>
 <span class="plate-t">{esc(t)}</span>
 <span class="plate-p">{esc(b)}</span>
-<span class="plate-go">{esc(go)} <span aria-hidden="true">→</span></span>
+<span class="plate-go">{esc(go)} <span aria-hidden="true">→</span></span>{fig(key)}
 </a>''' for k, t, b, u, go, key in K.courses(C))
     name = '<h1 id="name"><span>Alexey</span> <span>Paznikov</span></h1>'
     role = '<p class="role">Senior Research Fellow<br>National University of Singapore</p>'

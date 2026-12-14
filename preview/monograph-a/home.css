@@ -363,3 +363,65 @@ summary .ct { margin-left: 16px; }
 .biblio li[hidden], .year[hidden] { display: none; }
 /* 12. variant A (preview key monograph-a): the name across the page above the portrait, as before 11 */
 .mast.name-top { padding-top: clamp(28px, 5vw, 64px); }
+/* 13. variant C (preview key monograph-c): B, with the live page's course diagrams in the plates (drawn in each plate's
+   inks), plates that stay dark in the dark scheme, the whole navigation on phones, and a publications title no larger
+   than the name on the home page */
+:root[data-v="monograph-c"] .plate { grid-template-columns: minmax(0, 1fr) minmax(280px, 40%); align-items: center;
+  --d-ink: var(--plate-ink); --d-line: color-mix(in srgb, var(--plate-ink) 45%, transparent);
+  --d-a: #ffffff; --d-a-soft: rgba(255, 255, 255, .2); --d-b: #ffffff; --d-b-soft: rgba(255, 255, 255, .2);
+  --d-bad: #ffb27a; --d-bad-soft: rgba(255, 178, 122, .28); }
+:root[data-v="monograph-c"] .plate.gpu { --d-a: #e08a4a; --d-a-soft: rgba(224, 138, 74, .26); --d-b: #ece7dc;
+  --d-b-soft: rgba(236, 231, 220, .14); --d-bad: #ece7dc; }
+:root[data-v="monograph-c"] .plate.nn { --d-a: #7fd6b0; --d-a-soft: rgba(127, 214, 176, .16); }
+:root[data-v="monograph-c"] .plate::after { content: none; }
+:root[data-v="monograph-c"] .plate > span:not(.plate-fig) { grid-column: 1; }
+:root[data-v="monograph-c"] .plate-fig { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+.plate-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plate-fig text { font: 400 13.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.plate-fig .code, .plate-fig .int { fill: var(--d-ink); }
+.plate-fig .int, .plate-fig .opt { text-anchor: middle; }
+.plate-fig .lab { fill: var(--d-a); }
+.plate-fig .capdiag .br { fill: none; stroke: var(--d-a); stroke-width: 2.4; }
+.plate-fig .capdiag .in { fill: var(--d-a-soft); stroke: var(--d-a); }
+.plate-fig .out, .plate-fig .idle { fill: none; stroke: var(--d-line); stroke-dasharray: 3 3; }
+.plate-fig .ref { fill: var(--d-bad-soft); stroke: var(--d-bad); stroke-width: 2.4; }
+.plate-fig .probe { stroke: var(--d-bad); stroke-width: 2; } .plate-fig .probe-head { fill: var(--d-bad); }
+.plate-fig .warpdiag .on { fill: var(--d-a-soft); stroke: var(--d-a); }
+.plate-fig .warpdiag .on2 { fill: var(--d-b-soft); stroke: var(--d-b); }
+.plate-fig .warpdiag .lab { fill: var(--d-b); }
+.plate-fig .cut { stroke: var(--d-ink); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.plate-fig .e, .plate-fig .nndiag .in { fill: none; stroke: var(--d-line); stroke-width: 1.5; }
+.plate-fig .op { fill: var(--d-a-soft); stroke: var(--d-a); stroke-width: 1.5; }
+.plate-fig .opt { fill: var(--d-a); font-weight: 700; }
+.plate-fig .k { fill: none; stroke: var(--d-a); stroke-width: 1.5; stroke-dasharray: 5 4; }
+@media (max-width: 899px) {
+  :root[data-v="monograph-c"] .plate { grid-template-columns: minmax(0, 1fr); }
+  :root[data-v="monograph-c"] .plate-fig { grid-column: 1; grid-row: auto; max-width: 420px; margin: 6px 0 4px; order: 1; }
+  :root[data-v="monograph-c"] .plate-go { order: 2; }
+}
+/* dark: every plate stays a dark plate; only the accent differs */
+@media (prefers-color-scheme: dark) {
+  :root[data-v="monograph-c"]:not([data-theme="light"]) { --plate: #1a2aa8; --plate-ink: #ffffff; }
+  :root[data-v="monograph-c"]:not([data-theme="light"]) .plate.gpu { --plate: #1b1d1f; --plate-ink: #ece7dc; }
+  :root[data-v="monograph-c"]:not([data-theme="light"]) .plate.gpu .plate-k,
+  :root[data-v="monograph-c"]:not([data-theme="light"]) .plate.gpu .plate-go { color: #e08a4a; }
+  :root[data-v="monograph-c"]:not([data-theme="light"]) .plate { box-shadow: inset 0 0 0 1px #34343c; }
+}
+:root[data-v="monograph-c"][data-theme="dark"] { --plate: #1a2aa8; --plate-ink: #ffffff; }
+:root[data-v="monograph-c"][data-theme="dark"] .plate.gpu { --plate: #1b1d1f; --plate-ink: #ece7dc; }
+:root[data-v="monograph-c"][data-theme="dark"] .plate.gpu .plate-k,
+:root[data-v="monograph-c"][data-theme="dark"] .plate.gpu .plate-go { color: #e08a4a; }
+:root[data-v="monograph-c"][data-theme="dark"] .plate { box-shadow: inset 0 0 0 1px #34343c; }
+/* phones: the navigation takes its own row under the name and keeps all five entries */
+@media (max-width: 679px) {
+  :root[data-v="monograph-c"] { scroll-padding-top: 104px; }
+  :root[data-v="monograph-c"] .bar { flex-wrap: wrap; row-gap: 0; }
+  :root[data-v="monograph-c"] .mode { margin-left: auto; }
+  :root[data-v="monograph-c"] .bar nav { order: 3; flex: 1 0 100%; margin: 0; padding: 7px 0 8px; gap: .5rem;
+    flex-wrap: nowrap; justify-content: space-between; border-top: 1px solid var(--hair); }
+  :root[data-v="monograph-c"] .bar nav a[href] { display: inline; }
+}
+@media print { :root[data-v="monograph-c"] .plate-fig { display: none; } }
+/* the publications title at the size of the name, not above it */
+:root[data-v="monograph-c"] .pubs-mast h1 { font-size: clamp(2.3rem, 3.9vw, 3.6rem); }
+:root[data-v="monograph-c"] .year .label h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
