@@ -24,7 +24,8 @@ import content  # noqa: E402
 
 LIVE = 'blueprint'
 # (key, label); the order of the banner. The first one lives at preview/ itself.
-VARIANTS = [('blueprint', 'Blueprint'), ('monograph-a', 'Monograph A'), ('monograph', 'Monograph B')]
+VARIANTS = [('blueprint', 'Blueprint'), ('monograph-a', 'Monograph A'), ('monograph', 'Monograph B'), ('trace', 'Trace'),
+            ('addrspace', 'Address space'), ('mosaic', 'Mosaic'), ('feature', 'Feature')]
 # a variant rendered by another variant's theme module (the theme reads ctx.key)
 MODULES = {'monograph-a': 'monograph'}
 NOINDEX = '<meta name="robots" content="noindex">'
