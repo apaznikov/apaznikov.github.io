@@ -359,3 +359,5 @@ summary .ct { margin-left: 16px; }
 @media print { .mast .who h1 { font-size: 30pt; } }
 /* the 349 px breakpoint above was too low: the bar ran 16 px past the screen up to 375 px */
 @media (max-width: 379px) { .bar nav a[href="index.html#research"] { display: none; } }
+/* the filters hide entries and years with the hidden attribute; the grid display above must not override it */
+.biblio li[hidden], .year[hidden] { display: none; }
