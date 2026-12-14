@@ -79,20 +79,18 @@ def warp_diagram(C):
 
 
 def fusion_diagram(C):
-    # relu(x @ W + b): inputs on top, three operations framed as one fused kernel
-    def op(y, lab, cls):
-        return (f'<rect x="168" y="{y + 4}" width="96" height="26" class="sh"/>'
-                f'<rect x="164" y="{y}" width="96" height="26" class="{cls}"/>'
-                f'<text x="212" y="{y + 18}" class="ol">{lab}</text>')
-    return ('<svg viewBox="0 0 420 176" class="nndiag" role="img" aria-label="relu(x @ W + b) as a graph: three operations fused into one kernel">'
-            '<text x="12" y="20" class="code">relu(x @ W + b)</text>'
-            '<path d="M92 56L212 70M212 56V70M332 56L240 104M212 96V104M212 130V138" class="e"/>'
-            '<circle cx="92" cy="46" r="13" class="in"/><text x="92" y="51" class="il">x</text>'
-            '<rect x="199" y="33" width="26" height="26" class="in"/><text x="212" y="51" class="il">W</text>'
-            '<rect x="319" y="33" width="26" height="26" class="in"/><text x="332" y="51" class="il">b</text>'
-            + op(70, '@', 'r') + op(104, '+', 'b') + op(138, 'relu', 'r')
-            + '<rect x="152" y="63" width="122" height="106" class="k"/>'
-            '<text x="282" y="160" class="lab">one kernel</text></svg>')
+    # relu(x @ W + b) in the course's SSA notebook look: grey input pills, three operation pills of
+    # one kernel's hue, and the kernel's dashed frame
+    def pill(x, y, w, lab, cls):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="12" class="{cls}"/>'
+                f'<text x="{x + w / 2:g}" y="{y + 16}" class="{cls}t">{lab}</text>')
+    return ('<svg viewBox="30 4 380 166" class="nndiag" role="img" aria-label="relu(x @ W + b) as a graph: three operations fused into one kernel">'
+            '<text x="40" y="18" class="code">%5 = relu(x @ W + b)</text>'
+            '<path d="M84 56H196M84 98C140 98 150 62 196 60M84 140C140 140 150 104 196 102M248 68V86M248 110V128" class="e"/>'
+            + pill(40, 44, 44, 'x', 'in') + pill(40, 86, 44, 'W', 'in') + pill(40, 128, 44, 'b', 'in')
+            + pill(196, 44, 104, '%3 @', 'op') + pill(196, 86, 104, '%4 +', 'op') + pill(196, 128, 104, '%5 relu', 'op')
+            + '<rect x="182" y="32" width="132" height="132" rx="12" class="k"/>'
+            '<text x="326" y="102" class="lab">one kernel</text></svg>')
 
 
 def home(C, ctx):
@@ -158,7 +156,7 @@ multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compile
 live WebGPU benches in the reader's browser and CUDA runs recorded on an RTX 2080 Ti; exercises and an instructors'
 page. In English and Russian.</p><span class="next">Open the course →</span></div>
 <div class="feature-fig">{warp_diagram(C)}</div></a>
-<a class="feature bauhaus" href="{C.NN_COURSE}">
+<a class="feature notebook" href="{C.NN_COURSE}">
 <div class="feature-text"><span class="kicker">Interactive course · 2026</span><h3>Compiling neural networks</h3>
 <p>How a model becomes fast code, in sixteen chapters: graph capture, a toy compiler built on the page, graph passes,
 fusion, loop schedules, the polyhedral view, matmul on a CPU, MLIR, code generation, Triton on a GPU, autotuning,
