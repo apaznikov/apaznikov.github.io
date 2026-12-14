@@ -94,13 +94,17 @@ def home(C, ctx):
 <span class="plate-p">{esc(b)}</span>
 <span class="plate-go">{esc(go)} <span aria-hidden="true">→</span></span>
 </a>''' for k, t, b, u, go, key in K.courses(C))
+    name = '<h1 id="name"><span>Alexey</span> <span>Paznikov</span></h1>'
+    role = '<p class="role">Senior Research Fellow<br>National University of Singapore</p>'
+    photo = '<figure class="portrait"><img src="photo-480.webp" width="240" height="320" alt="Alexey Paznikov"></figure>'
+    if ctx.key == 'monograph-a':   # variant A: the name across the page above the portrait, under its heavy rule
+        mast_open = (f'<section class="wrap mast name-top" aria-labelledby="name">\n{name}\n<div class="intro">\n{photo}\n'
+                     f'<div class="who">\n{role}')
+    else:                          # variant B: the name beside the portrait, above the role
+        mast_open = (f'<section class="wrap mast" aria-labelledby="name">\n<div class="intro">\n{photo}\n'
+                     f'<div class="who">\n<div class="ident">{name}\n{role}</div>')
     body = f'''
-<section class="wrap mast" aria-labelledby="name">
-<div class="intro">
-<figure class="portrait"><img src="photo-480.webp" width="240" height="320" alt="Alexey Paznikov"></figure>
-<div class="who">
-<div class="ident"><h1 id="name"><span>Alexey</span> <span>Paznikov</span></h1>
-<p class="role">Senior Research Fellow<br>National University of Singapore</p></div>
+{mast_open}
 <p class="lede">I work on making parallel programs <em>fast</em> and <em>correct</em> on the machines they actually run
 on: performance engineering, compilers, MPI and multithreading. {K.LEDE_TAIL}</p>
 <nav class="links" aria-label="Profiles">{links}</nav>

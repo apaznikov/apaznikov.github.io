@@ -361,3 +361,5 @@ summary .ct { margin-left: 16px; }
 @media (max-width: 379px) { .bar nav a[href="index.html#research"] { display: none; } }
 /* the filters hide entries and years with the hidden attribute; the grid display above must not override it */
 .biblio li[hidden], .year[hidden] { display: none; }
+/* 12. variant A (preview key monograph-a): the name across the page above the portrait, as before 11 */
+.mast.name-top { padding-top: clamp(28px, 5vw, 64px); }

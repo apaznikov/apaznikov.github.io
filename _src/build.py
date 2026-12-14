@@ -24,8 +24,9 @@ import content  # noqa: E402
 
 LIVE = 'blueprint'
 # (key, label); the order of the banner. The first one lives at preview/ itself.
-VARIANTS = [('blueprint', 'Blueprint'), ('monograph', 'Monograph'), ('proceedings', 'Proceedings'), ('dossier', 'Dossier'),
-            ('ledger', 'Ledger'), ('overprint', 'Overprint'), ('floorplan', 'Floorplan'), ('prism', 'Prism')]
+VARIANTS = [('blueprint', 'Blueprint'), ('monograph-a', 'Monograph A'), ('monograph', 'Monograph B')]
+# a variant rendered by another variant's theme module (the theme reads ctx.key)
+MODULES = {'monograph-a': 'monograph'}
 NOINDEX = '<meta name="robots" content="noindex">'
 # files of the site root that pages link to relatively; a preview page sits one or two levels below
 ROOT_LINKS = ('href="Alexey-Paznikov-CV.pdf"', 'href="publications/')
@@ -64,7 +65,7 @@ def main():
         if key == LIVE:  # the live theme expects fonts and the photo beside it, as in the site root
             shutil.copytree(ROOT / 'fonts', dest / 'fonts')
             shutil.copy2(ROOT / 'photo-480.webp', dest / 'photo-480.webp')
-        importlib.import_module('theme_' + key).render(C, dest, SimpleNamespace(key=key, banner=banner(key, depth), up=up))
+        importlib.import_module('theme_' + MODULES.get(key, key)).render(C, dest, SimpleNamespace(key=key, banner=banner(key, depth), up=up))
         if key == LIVE:
             with open(dest / 'home.css', 'a', encoding='utf-8') as f:
                 f.write((HERE / LIVE / 'preview-banner.css').read_text(encoding='utf-8'))
