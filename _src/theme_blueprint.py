@@ -124,7 +124,7 @@ engineering, compilers, MPI and multithreading. At NUS I build compiler analyses
 <ul class="dated">
 <li><span class="yr">Dec 2026</span><span><a href="{C.NN_COURSE}">Compiling neural networks</a>: an interactive course on how compilers turn models into fast code, in English and Russian.</span></li>
 <li><span class="yr">Dec 2026</span><span><a href="{C.GPU_COURSE}">GPU from the inside</a>: an interactive course on how GPUs run programs, in English and Russian.</span></li>
-<li><span class="yr">Dec 2026</span><span><a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.</span></li>
+<li><span class="yr">Dec 2026</span><span><a href="{C.TUTORIAL}">Memory Safety with Hardware Capabilities</a>: an interactive tutorial with exercises and an auto-grader.</span></li>
 <li><span class="yr">Nov 2026</span><span><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.</span></li>
 <li><span class="yr">2024–</span><span>Compilers and data-race detection at NUS.</span></li>
 </ul>
@@ -144,7 +144,7 @@ engineering, compilers, MPI and multithreading. At NUS I build compiler analyses
 <h2 id="teach-h"><span class="n">02</span>Teaching</h2>
 <div class="features">
 <a class="feature" href="{C.TUTORIAL}">
-<div class="feature-text"><span class="kicker">Interactive tutorial · 2026</span><h3>Memory safety in hardware</h3>
+<div class="feature-text"><span class="kicker">Interactive tutorial · 2026</span><h3>Memory Safety with Hardware Capabilities</h3>
 <p>Nine short C programs with classic memory errors, run on a capability processor in QEMU and on an FPGA board, on
 x86-64 and under AddressSanitizer. Step-through replays, a fault-line decoder, exercises and a grader that runs in the
 browser.</p><span class="next">Open the tutorial →</span></div>

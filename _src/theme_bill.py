@@ -29,7 +29,7 @@ ASSETS = HERE / 'bill'
 # the capability / race-detection thread the lede names, described in phrases taken from the positions and the work list
 AREAS = [
     ('safe', 'Memory safety and race detection', 'LLVM analyses that make ThreadSanitizer up to 1.9× faster; the LLVM '
-     'toolchain for Capstone, a RISC-V capability extension; the interactive tutorial Memory safety in hardware.'),
+     'toolchain for Capstone, a RISC-V capability extension; the interactive tutorial Memory Safety with Hardware Capabilities.'),
     ('perf', 'Performance engineering', 'Microarchitecture-aware optimisation, data and code layout, vectorisation, LLVM '
      'and Clang transformations, profiling and instrumentation.'),
     ('mpi', 'HPC and MPI', 'Task mapping, collective operations, one-sided communication (MPI RMA), hybrid models, '
@@ -52,7 +52,7 @@ ENTRY = {
     # the courses print in the ink of the area they teach (their cards name the course kind, not an area)
     'Compiling neural networks': ('perf', 'graph'),
     'GPU from the inside': ('mpi', 'warp'),
-    'Memory safety in hardware': ('safe', 'bounds'),
+    'Memory Safety with Hardware Capabilities': ('safe', 'bounds'),
 }
 KIND = {'journal': 'Journal', 'conference': 'Conference', 'preprint': 'Preprint'}
 

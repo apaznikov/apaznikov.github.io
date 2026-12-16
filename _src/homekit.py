@@ -85,21 +85,22 @@ def now_items(C, short=False):
     """(date, html) for the "Now" block, as on the live homepage; short=True for a narrow block."""
     if short:
         return [('Dec 2026', f'Interactive courses: <a href="{C.NN_COURSE}">Compiling neural networks</a>, '
-                             f'<a href="{C.GPU_COURSE}">GPU from the inside</a>, <a href="{C.TUTORIAL}">Memory safety in hardware</a>.'),
+                             f'<a href="{C.GPU_COURSE}">GPU from the inside</a>, <a href="{C.TUTORIAL}">Memory Safety with Hardware Capabilities</a>.'),
                 ('Nov 2026', f'<a href="{ATC}">Race-detection paper</a> at ACM SIGOPS ATC 2026.'),
                 ('2024–', 'Compilers and data-race detection at NUS.')]
     return [
         ('Dec 2026', f'<a href="{C.NN_COURSE}">Compiling neural networks</a>: an interactive course on how compilers turn models into fast code, in English and Russian.'),
         ('Dec 2026', f'<a href="{C.GPU_COURSE}">GPU from the inside</a>: an interactive course on how GPUs run programs, in English and Russian.'),
-        ('Dec 2026', f'<a href="{C.TUTORIAL}">Memory safety in hardware</a>: an interactive tutorial with exercises and an auto-grader.'),
+        ('Dec 2026', f'<a href="{C.TUTORIAL}">Memory Safety with Hardware Capabilities</a>: an interactive tutorial with exercises and an auto-grader.'),
         ('Nov 2026', f'<a href="{ATC}">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.'),
         ('2024–', 'Compilers and data-race detection at NUS.'),
     ]
 
 
-TUTORIAL_BLURB = ('Nine short C programs with classic memory errors, run on a capability processor in QEMU and on an '
-                  'FPGA board, on x86-64 and under AddressSanitizer. Step-through replays, a fault-line decoder, exercises '
-                  'and a grader that runs in the browser.')
+TUTORIAL_BLURB = ('How a capability processor enforces memory safety in hardware, in six chapters: buffer overflows, use '
+                  'after free and pointers made from integers, recorded on an FPGA board and in QEMU and compared with '
+                  'x86-64 and AddressSanitizer. Predict-first exercises, memory scenes, an in-browser emulator and labs. '
+                  'In English and Russian.')
 GPU_BLURB = ('How a GPU runs a program, in thirteen chapters: warps and divergence, coalescing, shared memory, reduction, '
              'matrix multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compiler backend and data '
              'races. Simulators, live WebGPU benches in the reader\'s browser and CUDA runs recorded on an RTX 2080 Ti; '
@@ -116,7 +117,7 @@ def courses(C):
     The live page has the same three cards, oldest first."""
     return [('Interactive course · 2026', 'Compiling neural networks', NN_BLURB, C.NN_COURSE, 'Open the course', 'nn'),
             ('Interactive course · 2026', 'GPU from the inside', GPU_BLURB, C.GPU_COURSE, 'Open the course', 'gpu'),
-            ('Interactive tutorial · 2026', 'Memory safety in hardware', TUTORIAL_BLURB, C.TUTORIAL, 'Open the tutorial', 'mem')]
+            ('Interactive tutorial · 2026', 'Memory Safety with Hardware Capabilities', TUTORIAL_BLURB, C.TUTORIAL, 'Open the tutorial', 'mem')]
 
 
 SUPERVISION = 'More than 30 bachelor and master students, 3 PhD students.'

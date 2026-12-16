@@ -37,7 +37,7 @@ LAYERS_OF = {
     'WTC: compiling concurrent queues': ('par', 'rt', 'cc'),
     'Compiling neural networks': ('nn', 'cc', 'hw'),
     'GPU from the inside': ('par', 'cc', 'hw'),
-    'Memory safety in hardware': ('rt', 'cc', 'hw'),
+    'Memory Safety with Hardware Capabilities': ('rt', 'cc', 'hw'),
     'Data layout optimisation in LLVM': ('cc', 'hw'),
     'Collectives for MPI RMA': ('par', 'rt'),
     'Relaxed distributed data structures': ('par', 'rt'),

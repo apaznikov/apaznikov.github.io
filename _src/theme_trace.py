@@ -41,7 +41,7 @@ SHORT = {'Faster data-race detection': 'Race detection', 'LLVM toolchain for Cap
          'WTC: compiling concurrent queues': 'WTC', 'Data layout optimisation in LLVM': 'Data layout',
          'Collectives for MPI RMA': 'RMA collectives', 'Relaxed distributed data structures': 'Relaxed structures',
          'Delegation-based locks': 'Delegation locks', 'Compiling neural networks': 'Neural networks',
-         'GPU from the inside': 'GPU', 'Memory safety in hardware': 'Memory safety',
+         'GPU from the inside': 'GPU', 'Memory Safety with Hardware Capabilities': 'Memory safety',
          'M.S. in Computer Science': 'M.S.', 'Ph.D. in Computer Science': 'Ph.D.',
          'Parallel computing, distributed systems, C++': 'Parallel computing',
          'Parallel programming, computer systems and performance engineering': 'Parallel programming',

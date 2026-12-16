@@ -79,7 +79,7 @@ WORK_LINE = {
     'Faster data-race detection': 'perf', 'LLVM toolchain for Capstone': 'safe', 'WTC: compiling concurrent queues': 'mt',
     'Data layout optimisation in LLVM': 'perf', 'Collectives for MPI RMA': 'hpc', 'Relaxed distributed data structures': 'hpc',
     'Delegation-based locks': 'mt', 'Compiling neural networks': 'perf', 'GPU from the inside': 'hpc',
-    'Memory safety in hardware': 'safe',
+    'Memory Safety with Hardware Capabilities': 'safe',
 }
 # the live page's three research areas, word for word, for the matching lines
 AREAS = {
@@ -250,7 +250,7 @@ def m_warp(e):
 
 
 def m_cap(e):
-    """Memory safety in hardware: a capability over a 16-byte buffer; the access one past the end is refused."""
+    """Memory Safety with Hardware Capabilities: a capability over a 16-byte buffer; the access one past the end is refused."""
     out = ['<path class="s" d="M42 112V84H330V112" stroke-width="3"/>']
     for k in range(19):
         x = 42 + k * 18
@@ -282,14 +282,14 @@ WHAT = {
     'Delegation-based locks': 'One server core runs every critical section; the other cores send it requests.',
     'Compiling neural networks': 'Three operations of relu(x @ W + b) fused into one kernel.',
     'GPU from the inside': 'One warp of 32 lanes runs both sides of a branch, one pass after the other.',
-    'Memory safety in hardware': 'A capability over a 16-byte buffer: the access one past its end is refused.',
+    'Memory Safety with Hardware Capabilities': 'A capability over a 16-byte buffer: the access one past its end is refused.',
 }
 SPAN = 'The bar marks the years of the work.'
 
 MOTIF = {'Faster data-race detection': m_race, 'LLVM toolchain for Capstone': m_code, 'WTC: compiling concurrent queues': m_queue,
          'Data layout optimisation in LLVM': m_layout, 'Collectives for MPI RMA': m_tree,
          'Relaxed distributed data structures': m_relaxed, 'Delegation-based locks': m_locks,
-         'Compiling neural networks': m_fusion, 'GPU from the inside': m_warp, 'Memory safety in hardware': m_cap}
+         'Compiling neural networks': m_fusion, 'GPU from the inside': m_warp, 'Memory Safety with Hardware Capabilities': m_cap}
 
 
 def m_papers(papers):

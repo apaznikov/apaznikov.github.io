@@ -259,7 +259,7 @@ WORK = [
     ('code', '2026–', 'WTC: compiling concurrent queues', 'An MLIR dialect that proves how threads use each queue and lowers it to a specialised implementation.', 'https://github.com/focs-lab/wtc', 'github.com/focs-lab/wtc'),
     ('tutorial', '2026', 'Compiling neural networks', 'Sixteen chapters from graph capture to Triton, with a toy compiler running on every page beside recorded MLIR, PyTorch and Triton runs.', NN_COURSE, 'open the course'),
     ('tutorial', '2026', 'GPU from the inside', 'Thirteen chapters from warps to FlashAttention: simulators, live WebGPU benches, runs recorded on an RTX 2080 Ti.', GPU_COURSE, 'open the course'),
-    ('tutorial', '2026', 'Memory safety in hardware', 'Nine C bugs on four machines, every output recorded; exercises and a grader.', TUTORIAL, 'open the tutorial'),
+    ('tutorial', '2026', 'Memory Safety with Hardware Capabilities', 'Ten C programs on four machines, every output recorded; predict-first exercises, labs and an in-browser emulator.', TUTORIAL, 'open the tutorial'),
     ('code', '2021–2023', 'Data layout optimisation in LLVM', 'Profile-guided structure splitting, peeling and field reordering.', None, None),
     ('code', '2022–2024', 'Collectives for MPI RMA', 'Collective operations in the one-sided communication model.', 'https://github.com/apaznikov/rmacoll', 'github.com/apaznikov/rmacoll'),
     ('code', '2018–2024', 'Relaxed distributed data structures', 'Queues and pools over MPI remote memory access.', 'https://github.com/apaznikov/mpi-relaxed', 'github.com/apaznikov/mpi-relaxed'),
