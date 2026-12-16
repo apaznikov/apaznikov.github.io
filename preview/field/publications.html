@@ -11,17 +11,20 @@
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('home-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preload" href="fonts/field-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/field-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=ede0127a2c">
+<link rel="stylesheet" href="home.css?v=863d7beaa7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="preview-banner" role="note"><span>Design variants of this homepage:</span> <span class="variants"><a href="../index.html">Blueprint</a> <a href="../monograph-a/index.html">Monograph A</a> <a href="../monograph/index.html">Monograph B</a> <a href="../monograph-c/index.html">Monograph C</a> <a href="../monograph-c2/index.html">Monograph C2</a> <a href="../field/index.html" aria-current="page">Field</a> <a href="../folio/index.html">Folio</a> <a href="../axis/index.html">Axis</a> <a href="../monograph-d/index.html">Monograph D</a> <a href="../raisonne/index.html">Raisonné</a> <a href="../bill/index.html">Bill</a> <a href="../stack/index.html">Stack</a> <a href="../trace/index.html">Trace</a> <a href="../addrspace/index.html">Address space</a> <a href="../mosaic/index.html">Mosaic</a> <a href="../feature/index.html">Feature</a></span> <span>· <a href="../../index.html">live site</a></span></div>
-<header class="cover">
+<header class="topbar">
 <div class="wrap bar">
 <a class="brand" href="index.html">Alexey Paznikov</a>
 <nav aria-label="Site"><ul><li><a href="index.html#research">Research</a></li><li><a href="index.html#teaching">Teaching</a></li><li><a href="publications.html" aria-current="page">Publications</a></li><li><a href="../../Alexey-Paznikov-CV.pdf">CV</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav>
 <div class="mode" role="group" aria-label="Colour theme"><button type="button" data-mode="auto" aria-pressed="true">Auto</button><button type="button" data-mode="light" aria-pressed="false">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div>
 </div>
+</header>
+<main id="main">
+<div class="cover">
 <div class="wrap mast slim">
 <div class="who">
 <h1 id="pt">Publications</h1>
@@ -29,8 +32,7 @@
 A title links to the paper where a DOI or a PDF exists.</p>
 </div>
 </div>
-</header>
-<main id="main">
+</div>
 
 <div class="wrap sec filters-row">
 <h2 class="sr-only" id="flt-h">Filter</h2>
@@ -48,17 +50,18 @@ A title links to the paper where a DOI or a PDF exists.</p>
 <button type="button" id="clear">Show all 54</button></div></div>
 <div class="sec"><span></span><p class="main note">The 2020 online-first entry of the Journal of Supercomputing paper is folded into its 2021 volume.</p></div>
 </div>
-<section class="back" aria-label="Contact">
+
+</main>
+<footer class="back" id="contact" aria-labelledby="ct-h">
 <div class="wrap sec">
-<span></span>
+<h2 id="ct-h">Contact</h2>
 <div class="main">
 <p class="mail"><a href="index.html#contact" data-mail="apaznikov [at] gmail.com">apaznikov [at] gmail.com</a></p>
-<ul class="links"><li><a href="index.html">Home</a></li><li><a href="../../Alexey-Paznikov-CV.pdf">CV (PDF)</a></li><li><a href="https://scholar.google.com/citations?user=eRU91YoAAAAJ">Google Scholar</a></li><li><a href="https://dblp.org/pid/296/1351.html">DBLP</a></li><li><a href="https://orcid.org/0000-0002-3735-6882">ORCID</a></li></ul>
+<ul class="links"><li><a href="index.html">Home</a></li><li><a href="https://github.com/apaznikov">GitHub</a></li><li><a href="https://www.linkedin.com/in/apaznikov/">LinkedIn</a></li><li><a href="https://scholar.google.com/citations?user=eRU91YoAAAAJ">Google Scholar</a></li><li><a href="https://dblp.org/pid/296/1351.html">DBLP</a></li><li><a href="https://dblp.org/pid/272/7356.html">DBLP (second profile)</a></li><li><a href="https://orcid.org/0000-0002-3735-6882">ORCID</a></li><li><a href="https://t.me/sysproghub">Telegram blog (in Russian)</a></li><li><a href="../../Alexey-Paznikov-CV.pdf">CV (PDF)</a></li></ul>
 <p class="colophon">Set in Piazzolla. Last updated December 2026.</p>
 </div>
 </div>
-</section>
-</main>
+</footer>
 <script>
 (function(){var r=document.documentElement,bs=[].slice.call(document.querySelectorAll('.mode button'));
 function cur(){var a=r.getAttribute('data-theme');return a==='light'||a==='dark'?a:'auto'}
@@ -66,6 +69,11 @@ function show(){var c=cur();bs.forEach(function(b){b.setAttribute('aria-pressed'
 bs.forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-mode');
 if(m==='auto'){r.removeAttribute('data-theme');try{localStorage.removeItem('home-theme')}catch(e){}}
 else{r.setAttribute('data-theme',m);try{localStorage.setItem('home-theme',m)}catch(e){}}show()})});show();
+/* on a narrow screen the bar has two rows: only the navigation row stays at the top */
+var tb=document.querySelector('.topbar'),nv=tb&&tb.querySelector('nav'),md=tb&&tb.querySelector('.mode');
+function stick(){if(!nv)return;var two=nv.offsetTop>md.offsetTop+md.offsetHeight/2;tb.style.top=two?(-nv.offsetTop)+'px':'';
+r.style.scrollPaddingTop=(tb.offsetHeight-(two?nv.offsetTop:0)+16)+'px'}
+addEventListener('resize',stick);stick();
 addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.setAttribute('data-was',d.open?'1':'0');d.open=true})});
 addEventListener('afterprint',function(){document.querySelectorAll('details[data-was]').forEach(function(d){d.open=d.getAttribute('data-was')==='1'})});
 })();

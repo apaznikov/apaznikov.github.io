@@ -177,7 +177,8 @@ def home(C, ctx, out):
         for k, y, t, d, u, lab in C.WORK if k != 'tutorial')
     courses = ''.join(f'''<li><p class="ck">{esc(k)}</p>
 <h3><a href="{u}">{esc(t)}</a></h3>
-<p>{esc(b)}</p></li>''' for k, t, b, u, go, key in K.courses(C))
+<p>{esc(b)}</p>
+<p class="go"><a href="{u}" aria-label="{esc(go)}: {esc(t)}">{esc(go)}<span aria-hidden="true">&nbsp;→</span></a></p></li>''' for k, t, b, u, go, key in K.courses(C))
     pos = ''.join(f'<li><b>{esc(r)}</b>, {esc(o)}<span class="yr">, {esc(y)}.</span> {nobr(esc(d))}</li>'
                   for y, r, o, d in C.POSITIONS)
     grants = ''.join(f'<li>{esc(g)}</li>' for g in C.GRANTS)

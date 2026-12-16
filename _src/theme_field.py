@@ -2,8 +2,8 @@
 
 The page opens on a field of deep viridian holding the name, the role, the one-sentence research statement and the
 links, and it closes on the same field holding the contact. Between the two covers is plain paper: one dark ink, the
-same viridian as the second ink (section names, dates, links), and nothing else. One family, Piazzolla, in four
-static instances (text, semibold, italic, display); a strict scale of five sizes; real small caps for the quiet level.
+same viridian as the second ink (section names, dates, links), and nothing else. One family, Piazzolla, in three
+static instances (text, semibold, display), autohinted; a strict scale of five sizes; real small caps for the quiet level.
 No pictures but the portrait, no rules but hairlines, no devices. render(C, out, ctx) writes the variant."""
 import hashlib
 import shutil
@@ -26,6 +26,21 @@ def ver(out, name):
 def by_year(C):
     """Publications newest first (a stable sort, so the order within a year is the list's own)."""
     return sorted(C.PUBS, key=lambda p: -p['year'])
+
+
+def back(C, current):
+    """The closing cover, the page's footer: the address, the profiles, the CV."""
+    home = '' if current == 'index.html' else '<li><a href="index.html">Home</a></li>'
+    return f'''<footer class="back" id="contact" aria-labelledby="ct-h">
+<div class="wrap sec">
+<h2 id="ct-h">Contact</h2>
+<div class="main">
+<p class="mail"><a href="index.html#contact" data-mail="{C.MAIL}">{C.MAIL}</a></p>
+<ul class="links">{home}{''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in K.CONTACT)}<li><a href="{K.CV}">CV (PDF)</a></li></ul>
+<p class="colophon">Set in Piazzolla. Last updated December 2026.</p>
+</div>
+</div>
+</footer>'''
 
 
 def shell(C, ctx, out, title, desc, current, cover, body, extra_js=''):
@@ -53,17 +68,20 @@ def shell(C, ctx, out, title, desc, current, cover, body, extra_js=''):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {ctx.banner}
-<header class="cover">
+<header class="topbar">
 <div class="wrap bar">
 {brand}
 <nav aria-label="Site"><ul>{nav}</ul></nav>
 <div class="mode" role="group" aria-label="Colour theme">{mode}</div>
 </div>
-{cover}
 </header>
 <main id="main">
+<div class="cover">
+{cover}
+</div>
 {body}
 </main>
+{back(C, current)}
 <script>
 (function(){{var r=document.documentElement,bs=[].slice.call(document.querySelectorAll('.mode button'));
 function cur(){{var a=r.getAttribute('data-theme');return a==='light'||a==='dark'?a:'auto'}}
@@ -71,6 +89,11 @@ function show(){{var c=cur();bs.forEach(function(b){{b.setAttribute('aria-presse
 bs.forEach(function(b){{b.addEventListener('click',function(){{var m=b.getAttribute('data-mode');
 if(m==='auto'){{r.removeAttribute('data-theme');try{{localStorage.removeItem('home-theme')}}catch(e){{}}}}
 else{{r.setAttribute('data-theme',m);try{{localStorage.setItem('home-theme',m)}}catch(e){{}}}}show()}})}});show();
+/* on a narrow screen the bar has two rows: only the navigation row stays at the top */
+var tb=document.querySelector('.topbar'),nv=tb&&tb.querySelector('nav'),md=tb&&tb.querySelector('.mode');
+function stick(){{if(!nv)return;var two=nv.offsetTop>md.offsetTop+md.offsetHeight/2;tb.style.top=two?(-nv.offsetTop)+'px':'';
+r.style.scrollPaddingTop=(tb.offsetHeight-(two?nv.offsetTop:0)+16)+'px'}}
+addEventListener('resize',stick);stick();
 addEventListener('beforeprint',function(){{document.querySelectorAll('details').forEach(function(d){{d.setAttribute('data-was',d.open?'1':'0');d.open=true}})}});
 addEventListener('afterprint',function(){{document.querySelectorAll('details[data-was]').forEach(function(d){{d.open=d.getAttribute('data-was')==='1'}})}});
 }})();
@@ -167,17 +190,6 @@ Siberian State University of Telecommunications and Information Sciences, Novosi
         sec('svc-h', 'Funding and service', det('Research grants, as principal investigator', C.GRANTS, True)
             + det('Program committees and editorial boards', C.COMMITTEES) + det('Honours and awards', C.HONORS)),
     ])
-    body += f'''
-<section class="back" id="contact" aria-labelledby="ct-h">
-<div class="wrap sec">
-<h2 id="ct-h">Contact</h2>
-<div class="main">
-<p class="mail"><a href="index.html#contact" data-mail="{C.MAIL}">{C.MAIL}</a></p>
-<ul class="links">{''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in K.CONTACT)}<li><a href="{K.CV}">CV (PDF)</a></li></ul>
-<p class="colophon">Set in Piazzolla. Last updated December 2026.</p>
-</div>
-</div>
-</section>'''
     return shell(C, ctx, out, 'Alexey Paznikov', 'Senior Research Fellow at NUS: performance engineering, compilers and '
                  'parallel systems; data-race detection.', 'index.html', cover, body)
 
@@ -220,16 +232,7 @@ A title links to the paper where a DOI or a PDF exists.</p>
 <button type="button" id="clear">Show all {len(C.PUBS)}</button></div></div>
 <div class="sec"><span></span><p class="main note">The 2020 online-first entry of the Journal of Supercomputing paper is folded into its 2021 volume.</p></div>
 </div>
-<section class="back" aria-label="Contact">
-<div class="wrap sec">
-<span></span>
-<div class="main">
-<p class="mail"><a href="index.html#contact" data-mail="{C.MAIL}">{C.MAIL}</a></p>
-<ul class="links"><li><a href="index.html">Home</a></li><li><a href="{K.CV}">CV (PDF)</a></li>{''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in K.CONTACT if t in ('Google Scholar', 'DBLP', 'ORCID'))}</ul>
-<p class="colophon">Set in Piazzolla. Last updated December 2026.</p>
-</div>
-</div>
-</section>'''
+'''
     return shell(C, ctx, out, 'Publications · Alexey Paznikov', f'All {len(C.PUBS)} publications, with search and filters.',
                  'publications.html', cover, body, f'<script src="{ver(out, "pubs.js")}"></script>')
 
