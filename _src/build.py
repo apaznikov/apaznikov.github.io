@@ -6,7 +6,7 @@
 Content: _src/content.py (plus the text the variants share with the live page, in _src/homekit.py).
 Design: one theme_<key>.py per design, with its assets in _src/<key>/. Jekyll does not publish _src/.
 
-    index.html, publications.html, home.css, pubs.js   the live homepage, in the Blueprint design
+    index.html, publications.html, home.css, pubs.js   the live homepage, in the Monograph C design (since 2026-12-16)
     preview/                                            every design variant, with a banner linking them all; Blueprint
                                                         at preview/ itself, the others at preview/<key>/. noindex.
 """
@@ -22,7 +22,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import content  # noqa: E402
 
-LIVE = 'blueprint'
+LIVE = 'monograph-c'  # Blueprint was live until 2026-12-16; it stays at preview/
 # (key, label); the order of the banner. The first one lives at preview/ itself.
 VARIANTS = [('blueprint', 'Blueprint'), ('monograph-a', 'Monograph A'), ('monograph', 'Monograph B'), ('monograph-c', 'Monograph C'), ('monograph-d', 'Monograph D'), ('raisonne', 'Raisonné'), ('bill', 'Bill'), ('stack', 'Stack'), ('trace', 'Trace'),
             ('addrspace', 'Address space'), ('mosaic', 'Mosaic'), ('feature', 'Feature')]
@@ -53,7 +53,7 @@ def fix_preview(dest, up):
 
 def main():
     C = content.load(HERE / 'previous-site')
-    importlib.import_module('theme_' + LIVE).render(C, ROOT, SimpleNamespace(key=LIVE, banner='', up=''))
+    importlib.import_module('theme_' + MODULES.get(LIVE, LIVE)).render(C, ROOT, SimpleNamespace(key=LIVE, banner='', up=''))
     print(f'{LIVE:10s} -> site root (live)')
     out = ROOT / 'preview'
     if out.exists():
@@ -63,13 +63,13 @@ def main():
         dest = out if i == 0 else out / key
         dest.mkdir(parents=True, exist_ok=True)
         up = '../' * (depth + 1)
-        if key == LIVE:  # the live theme expects fonts and the photo beside it, as in the site root
-            shutil.copytree(ROOT / 'fonts', dest / 'fonts')
+        if key == 'blueprint':  # Blueprint expects its fonts and the photo beside it
+            shutil.copytree(HERE / 'blueprint' / 'fonts', dest / 'fonts')
             shutil.copy2(ROOT / 'photo-480.webp', dest / 'photo-480.webp')
         importlib.import_module('theme_' + MODULES.get(key, key)).render(C, dest, SimpleNamespace(key=key, banner=banner(key, depth), up=up))
-        if key == LIVE:
+        if key == 'blueprint':
             with open(dest / 'home.css', 'a', encoding='utf-8') as f:
-                f.write((HERE / LIVE / 'preview-banner.css').read_text(encoding='utf-8'))
+                f.write((HERE / 'blueprint' / 'preview-banner.css').read_text(encoding='utf-8'))
         fix_preview(dest, up)
         print(f'{key:10s} -> preview/{"" if i == 0 else key + "/"}')
     print(f'{len(C.PUBS)} publications, {len(C.GRANTS)} grants, {len(C.COMMITTEES)} committees, {len(C.HONORS)} honours')

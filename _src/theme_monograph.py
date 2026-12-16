@@ -222,6 +222,7 @@ def render(C, out, ctx):
         shutil.copy2(f, out / 'fonts' / f.name)
     for n in ('home.css', 'pubs.js'):
         shutil.copy2(ASSETS / n, out / n)
-    shutil.copy2(HERE.parent / 'photo-480.webp', out / 'photo-480.webp')
+    if out.resolve() != HERE.parent.resolve():  # the site root already holds the photo
+        shutil.copy2(HERE.parent / 'photo-480.webp', out / 'photo-480.webp')
     (out / 'index.html').write_text(home(C, ctx), encoding='utf-8')
     (out / 'publications.html').write_text(publications(C, ctx), encoding='utf-8')
