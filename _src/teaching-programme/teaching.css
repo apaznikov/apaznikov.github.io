@@ -80,32 +80,47 @@ button { font: inherit; color: inherit; }
 .theme-btn[aria-pressed="true"] { background: var(--band-ink); color: #111a8c; border-color: var(--band-ink); position: relative; }
 .theme-btn:hover { border-color: var(--band-ink); }
 
-.cover { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: clamp(4px, 1.4vh, 18px) 0 clamp(18px, 2.6vh, 30px); }
-.title { margin: 0; font: 400 clamp(52px, 6.4vw, 112px)/.9 var(--display); letter-spacing: -1px; }
+.cover { padding: clamp(4px, 1.2vh, 14px) 0 clamp(18px, 2.6vh, 28px); }
+.title { margin: 0; font: 400 clamp(52px, 6.2vw, 108px)/.9 var(--display); letter-spacing: -1px; }
 /* the condensed cuts set a narrow word space; whole-pixel word-spacing opens it */
 .title, .name, .no { word-spacing: 4px; }
-.top, .kicker, .who-name, .meta-label, .h-label, .h-inline, .t-years, .preview-banner, .foot-back { word-spacing: 2px; }
-.who { margin: 0; font: 400 18px/1.4 var(--text); color: var(--band-ink-2); }
+.top, .kicker, .who-name, .meta-label, .h-label, .t-years, .preview-banner, .foot-back, .more summary { word-spacing: 2px; }
+.who { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font: 400 18px/1.4 var(--text); color: var(--band-ink-2); }
 .who-name { font: 700 15px/1.4 var(--ui); letter-spacing: 1px; text-transform: uppercase; color: var(--band-ink); }
 
 /* ------------------------------------------------------------ the courses */
-.courses { max-width: var(--wide); margin: 0 auto; padding: clamp(22px, 3.2vh, 40px) var(--gut) clamp(36px, 6vh, 72px); }
+.courses { max-width: var(--wide); margin: 0 auto; padding: clamp(22px, 3.2vh, 40px) var(--gut) clamp(36px, 6vh, 64px); }
 .courses:focus { outline: none; }
+/* three columns on one grid: poster, kicker and title, lead, links share their rows, so every column's
+   title, text and "Read in" line start at the same height */
 .entries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 clamp(24px, 2.6vw, 48px); }
+  grid-auto-rows: auto; column-gap: clamp(24px, 2.6vw, 48px); }
 .entry { --pf: hsl(var(--h) var(--pf-s) var(--pf-l)); --pi: hsl(var(--h) var(--pi-s) var(--pi-l)); --pp: hsl(var(--h) var(--pp-s) var(--pp-l));
-  min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "poster poster" "no text";
-  column-gap: 14px; align-content: start; }
-.no { grid-area: no; margin: 14px 0 0; font: 400 52px/.8 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
-.poster { grid-area: poster; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--pf); }
+  min-width: 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.poster { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--pf); }
 .poster-svg { display: block; width: 100%; height: 100%; }
-.text { grid-area: text; min-width: 0; padding-top: 14px; }
+.no { position: absolute; left: 0; top: 0; padding: 7px 10px 6px; font: 400 26px/1 var(--display); color: var(--pp);
+  background: var(--pi); font-variant-numeric: tabular-nums; }
+.head { min-width: 0; padding-top: 16px; }
 .kicker { margin: 0 0 6px; font: 700 13px/1.3 var(--ui); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 .name { margin: 0 0 10px; font: 400 clamp(28px, 2.3vw, 40px)/1 var(--display); overflow-wrap: break-word; }
 .name a { text-decoration: none; padding: 7px 0; } /* a taller target; inline padding leaves the lines in place */
 .name a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; text-decoration-color: var(--pf); }
-.about { margin: 0 0 12px; color: var(--ink-2); font-size: 16.5px; line-height: 1.5; overflow-wrap: break-word; }
-.langs { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.about { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.about .more { margin-top: auto; padding-top: 4px; } /* "More" sits on one line across the three columns */
+.lead { margin: 0; color: var(--ink); font-size: 17px; line-height: 1.5; overflow-wrap: break-word; }
+.lead .list { color: var(--muted); font-size: 16px; }
+.more { margin: 2px 0 0; }
+.more summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
+  font: 700 13px/1 var(--ui); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1.5px solid var(--line);
+  font: 700 14px/1 var(--ui); letter-spacing: 0; }
+.more[open] summary::before { content: "\2212"; }
+.more summary:hover { color: var(--ink); }
+.more p { margin: 0 0 8px; color: var(--muted); font-size: 16px; line-height: 1.5; overflow-wrap: break-word; }
+.langs { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; align-self: start;
+  border-top: 1px solid var(--hair); }
 .meta-label { font: 700 12px/1 var(--ui); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
 .lang { display: inline-flex; align-items: center; min-height: 44px; font: 400 17px/1.2 var(--text);
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--line); }
@@ -117,48 +132,56 @@ button { font: inherit; color: inherit; }
 .p-paper { fill: var(--pp); }
 .p-ink-stroke { stroke: var(--pi); }
 .p-mark { fill: var(--pp); }
+/* A poster plays once when the pointer enters its course, the keyboard reaches it, or (touch) its first tap: the
+   motif draws in and the mark lifts. Every animation is finite, about 0.4-0.7 s; without motion nothing moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .poster-svg rect, .poster-svg path { transform-box: fill-box; transform-origin: center; }
+  .p-mark { transition: transform .32s cubic-bezier(.2, .7, .2, 1); }
+  :is(.entry:hover, .entry:focus-within, .entry.is-playing) .p-mark { transform: translateY(-5px); }
+  :is(.entry:hover, .entry:focus-within, .entry.is-playing) .mv-slide { animation: tp-slide .46s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 32ms); }
+  :is(.entry:hover, .entry:focus-within, .entry.is-playing) .mv-pop { animation: tp-pop .34s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 18ms); }
+  :is(.entry:hover, .entry:focus-within, .entry.is-playing) .mv-draw { stroke-dasharray: 1; animation: tp-draw .5s ease-out backwards; animation-delay: calc(var(--i) * 22ms); }
+}
+@keyframes tp-slide { from { transform: translateX(-30px); opacity: 0; } }
+@keyframes tp-pop { from { transform: scale(0); } }
+@keyframes tp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-/* ------------------------------------------------------------ courses taught: quiet */
+/* ------------------------------------------------------------ courses taught: quiet, two columns */
 .history { border-top: 3px solid var(--ink); }
-.history-in { max-width: var(--wide); margin: 0 auto; padding: 28px var(--gut) 56px; display: grid;
-  grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr); gap: 16px clamp(24px, 4vw, 64px); }
-.h-label { margin: 6px 0 0; font: 700 13px/1.3 var(--ui); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-.taught-list { list-style: none; margin: 0; padding: 0; grid-column: 2; }
-.taught { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.25fr); gap: 4px 28px; padding: 14px 0 16px;
-  border-bottom: 1px solid var(--hair); }
-.taught:first-child { padding-top: 4px; }
-.t-years { margin: 2px 0 0; font: 600 16px/1.3 var(--ui); font-variant-numeric: tabular-nums; color: var(--ink-2); }
-.t-org { margin: 0; font-size: 17px; line-height: 1.35; }
+.history-in { max-width: var(--wide); margin: 0 auto; padding: 22px var(--gut) 44px; }
+.h-label { margin: 0 0 14px; font: 700 13px/1.3 var(--ui); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.taught-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(24px, 2.6vw, 48px); }
+.taught { min-width: 0; border-top: 1px solid var(--hair); padding-top: 12px; }
+.t-years { margin: 0 0 4px; font: 600 15px/1.3 var(--ui); font-variant-numeric: tabular-nums; color: var(--muted); }
+.t-org { margin: 0; font: 400 19px/1.3 var(--text); }
 .t-role { margin: 2px 0 0; font-style: italic; color: var(--muted); font-size: 16px; }
-.t-courses { list-style: none; margin: 0; padding: 0; font-size: 17px; line-height: 1.45; }
-.t-courses li { margin: 0 0 4px; }
-.supervision { grid-column: 2; margin: 4px 0 0; font-size: 17px; color: var(--ink-2); }
-.h-inline { font: 700 13px/1 var(--ui); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.t-courses { list-style: none; margin: 10px 0 0; padding: 0; font-size: 17px; line-height: 1.45; }
+.t-courses li { margin: 0 0 3px; }
+.supervision { margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 17px; color: var(--ink-2); }
+.supervision .h-inline { font: 700 13px/1 var(--ui); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-right: 8px; word-spacing: 2px; }
 
-/* ------------------------------------------------------------ footer */
-.foot { background: var(--foot); color: var(--foot-ink); }
-.foot-in { max-width: var(--wide); margin: 0 auto; padding: 24px var(--gut) 32px; display: flex; flex-wrap: wrap;
-  align-items: baseline; justify-content: space-between; gap: 8px 32px; font-size: 15px; }
+/* ------------------------------------------------------------ footer: quiet */
+.foot { border-top: 1px solid var(--hair); }
+.foot-in { max-width: var(--wide); margin: 0 auto; padding: 8px var(--gut) 24px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 0 32px; font-size: 15px; color: var(--muted); }
 .foot p { margin: 0; }
-.foot-back a { display: inline-flex; align-items: center; min-height: 44px; font: 700 15px/1.2 var(--ui); text-underline-offset: 4px; }
-.foot-col { color: var(--foot-ink-2); max-width: 70ch; }
+.foot-back a { display: inline-flex; align-items: center; min-height: 44px; font: 700 15px/1.2 var(--ui); color: var(--ink); text-underline-offset: 4px; }
 .foot-col a { text-underline-offset: 3px; display: inline-block; padding: 11px 0; margin: -11px 0; }
-.foot :focus-visible { outline-color: var(--band-focus); }
 
 /* ------------------------------------------------------------ medium: one course per row */
 @media (max-width: 1099px) {
   .entries { grid-template-columns: minmax(0, 1fr); }
-  .entry { grid-template-columns: 56px minmax(220px, 38%) minmax(0, 1fr); grid-template-areas: "no poster text";
-    column-gap: clamp(16px, 2.4vw, 32px); padding: 20px 0 22px; border-top: 2px solid var(--hair); }
+  .entry { grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(220px, 40%) minmax(0, 1fr);
+    grid-template-areas: "poster head" "poster about" "poster langs" "poster ."; column-gap: clamp(18px, 2.6vw, 32px);
+    padding: 22px 0 24px; border-top: 2px solid var(--hair); }
   .entry:first-child { border-top: 0; padding-top: 0; }
-  .no { margin: 0; font-size: 46px; }
-  .text { padding-top: 0; }
-  .history-in { grid-template-columns: minmax(0, 1fr); }
-  .taught-list, .supervision { grid-column: 1; }
+  .poster { grid-area: poster; align-self: start; }
+  .head { grid-area: head; padding-top: 0; }
+  .about { grid-area: about; }
+  .langs { grid-area: langs; }
 }
-@media (max-width: 760px) {
-  .taught { grid-template-columns: 96px minmax(0, 1fr); }
-  .t-courses { grid-column: 2; }
+@media (max-width: 700px) {
+  .taught-list { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ------------------------------------------------------------ phones */
@@ -170,20 +193,16 @@ button { font: inherit; color: inherit; }
   .theme { margin-left: auto; }
   .theme-label { display: none; }
   .theme-btn { min-height: 44px; padding: 0 10px; }
-  .cover { display: block; padding: 2px 0 18px; }
-  .title { font-size: clamp(48px, 15vw, 72px); margin-bottom: 8px; }
-  .who { font-size: 16px; }
-  .who .sep { display: none; }
+  .cover { padding: 2px 0 18px; }
+  .title { font-size: clamp(48px, 15vw, 72px); }
+  .who { display: block; margin-top: 8px; font-size: 16px; }
   .who-name { display: block; font-size: 13px; }
-  .entry { grid-template-columns: minmax(0, 1fr); grid-template-areas: "poster" "text"; row-gap: 14px; padding: 20px 0 24px; }
-  .no { grid-area: poster; z-index: 1; align-self: start; justify-self: end; margin: 8px 8px 0 0; padding: 5px 7px;
-    font: 700 15px/1 var(--ui); color: var(--pp); background: color-mix(in srgb, var(--pi) 80%, transparent); }
+  .entry { grid-template-columns: minmax(0, 1fr); grid-template-areas: "poster" "head" "about" "langs"; padding: 20px 0 22px; }
+  .head { padding-top: 14px; }
+  .no { font-size: 20px; padding: 6px 8px 5px; }
   .name { font-size: 30px; }
-  .about { font-size: 16px; }
-  .taught { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .t-courses { grid-column: 1; margin-top: 8px; }
-  .foot-in { display: block; }
-  .foot-col { margin-top: 8px !important; }
+  .lead { font-size: 16.5px; }
+  .foot-in { display: block; padding-bottom: 20px; }
 }
 @media (max-width: 359.98px) {
   .home span:last-child { font-size: 12px; }

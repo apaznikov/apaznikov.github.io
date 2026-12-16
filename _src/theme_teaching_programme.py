@@ -29,13 +29,13 @@ LABELS = {
     'theme': 'Theme', 'auto': 'Auto', 'light': 'Light', 'dark': 'Dark', 'auto_title': 'Follow the system setting',
     'courses_h': 'Interactive courses and tutorial',
     'read_in': 'Read in',
+    'more': 'More',
     'english': 'English', 'russian': 'Русский',
     'taught_h': 'Courses taught',
     'supervision': 'Supervision',
     'back': 'Back to the homepage',
     'skip': 'Skip to the courses',
     'fonts': 'Set in Archivo and Source Serif 4 under the SIL Open Font License.',
-    'posters': 'Each poster is drawn from its course: a mark, a motif and a colour.',
     'desc': 'Interactive courses and a tutorial by Alexey Paznikov, in English and Russian, and the university courses he has taught.',
 }
 # Poster of each course (key from homekit.courses): motif and hue. The hues follow Monograph C's plates:
@@ -75,19 +75,19 @@ def motif_stack(r, hmax):                        # layers: graphs lowered throug
         x = W - w - 10 + (r() - .5) * 16
         if y + 11 > hmax:
             break
-        s += f'<rect class="p-{"paper" if k % 3 == 1 else "ink"}" x="{f1(x)}" y="{y}" width="{f1(w)}" height="11"/>'
+        s += f'<rect class="p-{"paper" if k % 3 == 1 else "ink"} mv-slide" style="--i:{k}" x="{f1(x)}" y="{y}" width="{f1(w)}" height="11"/>'
     return s
 
 
 def motif_grid(r, hmax):                         # threads in a grid: warps, tiles, memory
-    s = ''
+    s, n = '', 0
     for j in range(7):
         if 8 + j * 18 + 15 > hmax:
             break
         for i in range(17):
             x, y, v = 10 + i * 18, 8 + j * 18, r()
             if v < .24:
-                s += f'<rect class="p-{"paper" if v < .05 else "ink"}" x="{x}" y="{y}" width="15" height="15"/>'
+                s += f'<rect class="p-{"paper" if v < .05 else "ink"} mv-pop" style="--i:{i}" x="{x}" y="{y}" width="15" height="15"/>'
             else:
                 s += f'<rect class="p-ink" x="{x + 6}" y="{y + 6}" width="3" height="3"/>'
     return s
@@ -107,8 +107,8 @@ def motif_circuit(r, hmax):                      # traces and pads: hardware
                 y = max(lo, min(hi, y + (-1 if r() < .5 else 1) * 12))
                 x += 15
                 d += f' L{f1(x)} {f1(y)}'
-        s += f'<path class="p-ink-stroke" d="{d}" stroke-width="3" fill="none"/>'
-        s += f'<rect class="p-{"ink" if k % 3 else "paper"}" x="{f1(x - 4)}" y="{f1(y - 4)}" width="8" height="8"/>'
+        s += f'<path class="p-ink-stroke mv-draw" style="--i:{k}" d="{d}" pathLength="1" stroke-width="3" fill="none"/>'
+        s += f'<rect class="p-{"ink" if k % 3 else "paper"} mv-pop" style="--i:{k + 4}" x="{f1(x - 4)}" y="{f1(y - 4)}" width="8" height="8"/>'
     return s
 
 
@@ -158,21 +158,26 @@ def page(C, ctx, marks):
     entries = []
     for n, (kicker, title, blurb, url, go, key) in enumerate(cs, 1):
         hue = POSTER[key][1]
+        # The blurb's first sentence stays visible: its lead (up to the colon) in the text colour, the list after it
+        # quieter. The rest of the blurb (what the course offers, its languages) folds under "More".
+        m = re.match(r'(.+?\.)\s+(.+)$', blurb, flags=re.S)
+        first, rest = (m.group(1), m.group(2)) if m else (blurb, '')
+        assert (first + ' ' + rest).strip() == blurb.strip()
+        k = first.find(': ')
+        lead = (f'{esc(first[:k + 1])} <span class="list">{esc(first[k + 2:])}</span>' if k > 0 else esc(first))
+        more = (f'<details class="more"><summary>{LABELS["more"]}</summary><p>{esc(rest)}</p></details>' if rest else '')
         entries.append(f'''<li class="entry" style="--h:{hue}">
-<p class="no" aria-hidden="true">{n:02d}</p>
-<a class="poster" href="{url}" tabindex="-1" aria-hidden="true">{poster(key, url, marks)}</a>
-<div class="text">
-<p class="kicker">{esc(kicker)}</p>
-<h3 class="name"><a href="{url}">{esc(title)}</a></h3>
-<p class="about">{esc(blurb)}</p>
+<a class="poster" href="{url}" tabindex="-1" aria-hidden="true">{poster(key, url, marks)}<span class="no">{n:02d}</span></a>
+<div class="head"><p class="kicker">{esc(kicker)}</p>
+<h3 class="name"><a href="{url}">{esc(title)}</a></h3></div>
+<div class="about"><p class="lead">{lead}</p>{more}</div>
 <p class="langs"><span class="meta-label">{LABELS["read_in"]}</span>
 <a class="lang" href="{url}" hreflang="en">{LABELS["english"]}</a>
 <a class="lang" href="{url}ru/" hreflang="ru" lang="ru">{LABELS["russian"]}</a></p>
-</div>
 </li>''')
     rows = ''.join(f'''<li class="taught">
 <p class="t-years">{esc(y)}</p>
-<div class="t-where"><p class="t-org">{esc(o)}</p><p class="t-role">{esc(r)}</p></div>
+<div class="t-where"><h3 class="t-org">{esc(o)}</h3><p class="t-role">{esc(r)}</p></div>
 <ul class="t-courses">{"".join(f"<li>{esc(c)}</li>" for c in courses)}</ul>
 </li>''' for y, r, o, courses in taught(C))
     return f'''<!doctype html>
@@ -200,7 +205,7 @@ def page(C, ctx, marks):
 </div>
 <div class="cover">
 <h1 class="title">{LABELS["title"]}</h1>
-<p class="who"><span class="who-name">{LABELS["name"]}</span><span class="sep" aria-hidden="true"> · </span><span class="who-role">{esc(who_role)}, {esc(who_org)}</span></p>
+<p class="who"><span class="who-name">{LABELS["name"]}</span> <span class="who-role">{esc(who_role)}, {esc(who_org)}</span></p>
 </div>
 </div>
 </header>
@@ -221,7 +226,7 @@ def page(C, ctx, marks):
 </main>
 <footer class="foot"><div class="foot-in">
 <p class="foot-back"><a href="{up}index.html"><span aria-hidden="true">← </span>{LABELS["back"]}</a></p>
-<p class="foot-col">{LABELS["posters"]} {LABELS["fonts"].replace("SIL Open Font License", '<a href="fonts/OFL-archivo.txt">SIL Open Font License</a>')}</p>
+<p class="foot-col">{LABELS["fonts"].replace("SIL Open Font License", '<a href="fonts/OFL-archivo.txt">SIL Open Font License</a>')}</p>
 </div></footer>
 <script>
 (function(){{var r=document.documentElement,bs=[].slice.call(document.querySelectorAll('.theme-btn'));
@@ -229,7 +234,14 @@ function cur(){{return r.getAttribute('data-theme')||'auto'}}
 function sync(){{bs.forEach(function(b){{b.setAttribute('aria-pressed',String(b.value===cur()))}})}}
 bs.forEach(function(b){{b.addEventListener('click',function(){{var v=b.value;
 if(v==='auto'){{r.removeAttribute('data-theme');try{{localStorage.removeItem('home-theme')}}catch(e){{}}}}
-else{{r.setAttribute('data-theme',v);try{{localStorage.setItem('home-theme',v)}}catch(e){{}}}}sync()}})}});sync();}})();
+else{{r.setAttribute('data-theme',v);try{{localStorage.setItem('home-theme',v)}}catch(e){{}}}}sync()}})}});sync();
+// Hover and keyboard focus play a poster in CSS. On a touch screen, where nothing hovers, the first tap on a
+// poster plays it and the next one opens the course (the title and language links open it at once).
+var touch=matchMedia('(hover: none)').matches,still=matchMedia('(prefers-reduced-motion: reduce)');
+[].forEach.call(document.querySelectorAll('.entry'),function(li){{var p=li.querySelector('.poster'),played=false;
+p.addEventListener('click',function(e){{if(!touch||played||still.matches)return;e.preventDefault();played=true;
+li.classList.remove('is-playing');void li.offsetWidth;li.classList.add('is-playing');
+setTimeout(function(){{li.classList.remove('is-playing')}},1200)}})}});}})();
 </script>
 </body>
 </html>
