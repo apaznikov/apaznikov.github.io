@@ -7,6 +7,7 @@ Content: _src/content.py (plus the text the variants share with the live page, i
 Design: one theme_<key>.py per design, with its assets in _src/<key>/. Jekyll does not publish _src/.
 
     index.html, publications.html, home.css, pubs.js   the live homepage, in the Monograph C2 design (since 2026-12-16)
+    teaching/                                           the live Teaching page, in the Teaching (index) design
     preview/                                            every design variant, with a banner linking them all; Blueprint
                                                         at preview/ itself, the others at preview/<key>/. noindex.
 """
@@ -55,6 +56,13 @@ def main():
     C = content.load(HERE / 'previous-site')
     importlib.import_module('theme_' + MODULES.get(LIVE, LIVE)).render(C, ROOT, SimpleNamespace(key=LIVE, banner='', up=''))
     print(f'{LIVE:10s} -> site root (live)')
+    # the Teaching sub-site, live at /teaching/ in the "index" design (the owner's choice, 2026-12-16)
+    teach = ROOT / 'teaching'
+    if teach.exists():
+        shutil.rmtree(teach)
+    teach.mkdir()
+    importlib.import_module('theme_teaching_index').render(C, teach, SimpleNamespace(key='teaching', banner='', up='../'))
+    print('teaching   -> teaching/ (live)')
     out = ROOT / 'preview'
     if out.exists():
         shutil.rmtree(out)

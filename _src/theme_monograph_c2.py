@@ -33,7 +33,7 @@ addEventListener('afterprint',function(){document.querySelectorAll('details[data
 
 def shell(C, ctx, title, desc, current, body, extra_js=''):
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>'
-                  for t, h in (('Research', 'index.html#research'), ('Teaching', 'index.html#teaching'),
+                  for t, h in (('Research', 'index.html#research'), ('Teaching', 'teaching/'),
                                ('Publications', 'publications.html'), ('CV', K.CV), ('Contact', 'index.html#contact')))
     theme = ''.join(f'<button type="button" data-t="{v}" aria-pressed="false">{t}</button>'
                     for v, t in (('auto', 'Auto'), ('light', 'Light'), ('dark', 'Dark')))
