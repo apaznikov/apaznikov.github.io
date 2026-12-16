@@ -134,6 +134,19 @@ def _field(h):
     return f'hsl({h} 50% {_f(44 + 7 * math.cos((h - 75) * math.pi / 180))}%)'
 
 
+# The motif assembles once when its plate is shown (see teach.css, "assembly"): every piece gets a start delay
+# --d by its order in the drawing, so bars rise from the bottom, cells sweep left to right and triangles fill row by
+# row, over about 0.6 s. Without script or under reduced motion the plate is simply drawn.
+SPREAD_MS = 600
+
+
+def assembly(m):
+    parts = re.findall(r'<[^>]+/>', m)
+    assert ''.join(parts) == m
+    n = max(1, len(parts) - 1)
+    return ''.join(p[:-2] + f' style="--d:{round(SPREAD_MS * i / n)}ms"/>' for i, p in enumerate(parts))
+
+
 def plate_svg(key, wide=False):
     mark, motif, h = PLATES[key]
     r = random.Random('teaching-' + key)
@@ -141,8 +154,9 @@ def plate_svg(key, wide=False):
     w, ht = (800, 360) if wide else (400, 500)
     slot = 380 if wide else 332
     size = _f(min(210 if wide else 172, slot / (max(1.6, len(mark)) * 0.62)))
-    m = MOTIFS[motif](r, PAPER, ink)
-    g = f'<g class="motif"><g transform="translate(392 -12) scale(1.08)">{m}</g></g>' if wide else f'<g class="motif">{m}</g>'
+    m = assembly(MOTIFS[motif](r, PAPER, ink))
+    g = (f'<g class="motif m-{motif}"><g transform="translate(392 -12) scale(1.08)">{m}</g></g>' if wide
+         else f'<g class="motif m-{motif}">{m}</g>')
     return (f'<svg class="plate-art" viewBox="0 0 {w} {ht}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
             + _el('rect', width=w, height=ht, fill=_field(h)) + g
             + _el('rect', x=14.5, y=14.5, width=w - 29, height=ht - 29, fill='none', stroke=PAPER, stroke_opacity=0.55, stroke_width=1)
@@ -250,10 +264,23 @@ if(v==='auto'){{r.removeAttribute('data-theme');try{{localStorage.removeItem(K)}
 else{{r.setAttribute('data-theme',v);try{{localStorage.setItem(K,v)}}catch(e){{}}}}mark()}})}});mark();
 // the large plate follows the pointer (mouse only) and the keyboard
 var link=document.querySelector('.plate-link'),no=document.querySelector('.cap-no'),nm=document.querySelector('.cap-name'),sz=document.querySelector('.cap-size');
-function show(li){{if(!link)return;var k=li.getAttribute('data-key');
-[].forEach.call(document.querySelectorAll('.stage .layer'),function(l){{l.classList.toggle('in',l.getAttribute('data-key')===k)}});
+// The motif of a plate assembles once: put it in its start state without transitions, then let it go.
+var still=matchMedia('(prefers-reduced-motion: reduce)');
+function assemble(svg){{if(still.matches||!svg)return;svg.classList.add('prep');svg.getBoundingClientRect();
+requestAnimationFrame(function(){{requestAnimationFrame(function(){{svg.classList.remove('prep')}})}})}}
+var shown=null;
+function show(li){{if(!link)return;var k=li.getAttribute('data-key');if(k===shown)return;shown=k;
+[].forEach.call(document.querySelectorAll('.stage .layer'),function(l){{var on=l.getAttribute('data-key')===k;
+if(on&&!l.classList.contains('in'))assemble(l.querySelector('svg'));l.classList.toggle('in',on)}});
 [].forEach.call(document.querySelectorAll('.entry'),function(e){{e.classList.toggle('is-plate',e===li)}});
 link.href=li.getAttribute('data-href');no.textContent='{LABELS["no"]} '+li.getAttribute('data-no');nm.textContent=li.getAttribute('data-title');sz.textContent=li.getAttribute('data-size')}}
+shown=(document.querySelector('.stage .layer.in')||{{getAttribute:function(){{return null}}}}).getAttribute('data-key');
+// the plate in each entry (touch screens, narrow windows) assembles once, when it comes into view
+if(!still.matches&&window.IntersectionObserver){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{
+if(e.isIntersecting){{e.target.classList.remove('wait');assemble(e.target);io.unobserve(e.target)}}}})}},{{threshold:0.35}});
+[].forEach.call(document.querySelectorAll('.thumb svg,.band svg'),function(s){{if(s.getBoundingClientRect().width){{s.classList.add('wait');io.observe(s)}}}})}}
+// and the large plate's first motif assembles once on arrival
+if(link&&getComputedStyle(document.querySelector('.plates')).display!=='none')assemble(document.querySelector('.stage .layer.in svg'));
 [].forEach.call(document.querySelectorAll('.entry'),function(li){{
 li.addEventListener('pointerenter',function(e){{if(e.pointerType==='mouse')show(li)}});li.addEventListener('focusin',function(){{show(li)}})}});
 // a mark wider than its slot is set smaller once the display face has loaded
