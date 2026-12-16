@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-v="folio">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexey Paznikov</title>
+<meta name="description" content="Senior Research Fellow at NUS: performance engineering, compilers and parallel systems; data-race detection.">
+<meta property="og:title" content="Alexey Paznikov"><meta property="og:description" content="Senior Research Fellow at NUS: performance engineering, compilers and parallel systems; data-race detection.">
+<meta name="color-scheme" content="light dark">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('home-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preload" href="fonts/folio-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css?v=c33fb78f07">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note"><span>Design variants of this homepage:</span> <span class="variants"><a href="../index.html">Blueprint</a> <a href="../monograph-a/index.html">Monograph A</a> <a href="../monograph/index.html">Monograph B</a> <a href="../monograph-c/index.html">Monograph C</a> <a href="../monograph-c2/index.html">Monograph C2</a> <a href="../field/index.html">Field</a> <a href="../folio/index.html" aria-current="page">Folio</a> <a href="../axis/index.html">Axis</a> <a href="../monograph-d/index.html">Monograph D</a> <a href="../raisonne/index.html">Raisonné</a> <a href="../bill/index.html">Bill</a> <a href="../stack/index.html">Stack</a> <a href="../trace/index.html">Trace</a> <a href="../addrspace/index.html">Address space</a> <a href="../mosaic/index.html">Mosaic</a> <a href="../feature/index.html">Feature</a></span> <span>· <a href="../../index.html">live site</a></span></div>
+<header class="top" id="top"><div class="bar">
+<a class="brand" href="index.html"><span class="fn">Alexey </span>Paznikov</a>
+<nav aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#teaching">Teaching</a><a href="publications.html">Publications</a><a href="../../Alexey-Paznikov-CV.pdf" class="cv">CV</a><a href="index.html#contact">Contact</a></nav>
+<div class="mode" role="group" aria-label="Colour theme"><button type="button" data-mode="auto" aria-pressed="true">Auto</button><button type="button" data-mode="light" aria-pressed="false">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div>
+</div></header>
+<main id="main">
+<section class="page mast" aria-labelledby="name">
+<figure class="portrait"><img src="photo-480.webp" width="480" height="640" alt="Alexey Paznikov"></figure>
+<div class="text">
+<h1 id="name">Alexey Paznikov</h1>
+<p class="role"><span>Senior Research Fellow</span><span class="sep">, </span><span>National University of Singapore</span></p>
+<p class="lede">I work on making parallel programs <em>fast</em> and <em>correct</em> on the machines they actually run
+on: performance engineering, compilers, MPI and multithreading. At NUS I build compiler analyses for fast data-race detection and the LLVM toolchain for a capability-based <span class="nw">RISC-V</span> processor.</p>
+<ul class="links" aria-label="Contact and profiles"><li><a href="index.html#contact" data-mail="apaznikov [at] gmail.com">Email</a></li><li><a href="../../Alexey-Paznikov-CV.pdf">CV (PDF)</a></li><li><a href="https://github.com/apaznikov">GitHub</a></li><li><a href="https://www.linkedin.com/in/apaznikov/">LinkedIn</a></li><li><a href="https://scholar.google.com/citations?user=eRU91YoAAAAJ">Google Scholar</a></li><li><a href="https://dblp.org/pid/296/1351.html">DBLP</a></li><li><a href="https://orcid.org/0000-0002-3735-6882">ORCID</a></li><li><a href="https://t.me/sysproghub">Telegram blog</a></li></ul>
+</div>
+</section>
+
+<section class="page sec now-sec" aria-labelledby="now-h">
+<h2 class="mh" id="now-h">Now</h2>
+<div class="text">
+<ul class="now"><li><span class="d">Dec 2026</span> <span>Interactive courses: <a href="https://apaznikov.github.io/compiling-neural-networks/">Compiling neural networks</a>, <a href="https://apaznikov.github.io/gpu-from-the-inside/">GPU from the inside</a>, <a href="https://apaznikov.github.io/memory-safety-in-hardware/">Memory safety in hardware</a>.</span></li><li><span class="d">Nov 2026</span> <span><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.</span></li><li><span class="d">2024–</span> <span>Compilers and data-race detection at NUS.</span></li></ul>
+</div>
+</section>
+
+<section class="page sec" id="research" aria-labelledby="research-h">
+<h2 class="mh" id="research-h">Research</h2>
+<div class="text">
+<p class="run"><b>Performance engineering.</b> Microarchitecture-aware optimisation, data and code layout, vectorisation, LLVM and Clang transformations, profiling and instrumentation.</p><p class="run"><b>HPC and MPI.</b> Task mapping, collective operations, one-sided communication (MPI RMA), hybrid models, distributed data structures.</p><p class="run"><b>Multithreading.</b> Scalable locks, lock-free, relaxed and persistent concurrent data structures, transactional and non-volatile memory, OpenMP.</p>
+</div>
+</section>
+
+<section class="page sec" id="work" aria-labelledby="work-h">
+<h2 class="mh" id="work-h">Selected work</h2>
+<div class="text">
+<ul class="list"><li><b>Faster data-race detection</b><span class="yr">, 2024–.</span> Static analyses in LLVM that remove ThreadSanitizer instrumentation from accesses that cannot race: up to 1.9× faster (ACM SIGOPS ATC 2026). <a href="https://doi.org/10.1145/3828523.3857050">paper (DOI)</a></li><li><b>LLVM toolchain for Capstone</b><span class="yr">, 2025–.</span> Instruction selection, Clang support and codegen passes for a <span class="nw">RISC-V</span> extension with hardware capabilities. <a href="https://github.com/project-starch/llvm-capstone">github.com/project-starch/llvm-capstone</a></li><li><b>WTC: compiling concurrent queues</b><span class="yr">, 2026–.</span> An MLIR dialect that proves how threads use each queue and lowers it to a specialised implementation. <a href="https://github.com/focs-lab/wtc">github.com/focs-lab/wtc</a></li><li><b>Data layout optimisation in LLVM</b><span class="yr">, 2021–2023.</span> Profile-guided structure splitting, peeling and field reordering.</li><li><b>Collectives for MPI RMA</b><span class="yr">, 2022–2024.</span> Collective operations in the one-sided communication model. <a href="https://github.com/apaznikov/rmacoll">github.com/apaznikov/rmacoll</a></li><li><b>Relaxed distributed data structures</b><span class="yr">, 2018–2024.</span> Queues and pools over MPI remote memory access. <a href="https://github.com/apaznikov/mpi-relaxed">github.com/apaznikov/mpi-relaxed</a></li><li><b>Delegation-based locks</b><span class="yr">, 2017–2021.</span> Remote core locking and its NUMA-aware variants.</li></ul>
+</div>
+</section>
+
+<section class="page sec" id="teaching" aria-labelledby="teaching-h">
+<h2 class="mh" id="teaching-h">Teaching</h2>
+<div class="text">
+<ul class="courses"><li><p class="ck">Interactive course · 2026</p>
+<h3><a href="https://apaznikov.github.io/compiling-neural-networks/">Compiling neural networks</a></h3>
+<p>How a model becomes fast code, in sixteen chapters: graph capture, a toy compiler built on the page, graph passes, fusion, loop schedules, the polyhedral view, matmul on a CPU, MLIR, code generation, Triton on a GPU, autotuning, dynamic shapes and quantisation, attention, and real compilers side by side. Live runs in the reader&#x27;s browser beside recorded CPU, MLIR, PyTorch and Triton runs; exercises and an instructors&#x27; page. In English and Russian.</p></li><li><p class="ck">Interactive course · 2026</p>
+<h3><a href="https://apaznikov.github.io/gpu-from-the-inside/">GPU from the inside</a></h3>
+<p>How a GPU runs a program, in thirteen chapters: warps and divergence, coalescing, shared memory, reduction, matrix multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compiler backend and data races. Simulators, live WebGPU benches in the reader&#x27;s browser and CUDA runs recorded on an RTX 2080 Ti; exercises and an instructors&#x27; page. In English and Russian.</p></li><li><p class="ck">Interactive tutorial · 2026</p>
+<h3><a href="https://apaznikov.github.io/memory-safety-in-hardware/">Memory safety in hardware</a></h3>
+<p>Nine short C programs with classic memory errors, run on a capability processor in QEMU and on an FPGA board, on x86-64 and under AddressSanitizer. Step-through replays, a fault-line decoder, exercises and a grader that runs in the browser.</p></li></ul>
+<p class="run"><b>Courses taught.</b> Parallel Programming · Computer Systems · Performance Engineering (Compiler Optimisation) · Parallel Computing Technologies · Object-oriented Programming (C++).</p>
+<p class="run"><b>Supervision.</b> More than 30 bachelor and master students, 3 PhD students.</p>
+</div>
+</section>
+
+<section class="page sec" id="publications" aria-labelledby="pubs-h">
+<h2 class="mh" id="pubs-h">Publications</h2>
+<div class="text">
+<ol class="biblio"><li id="p54" data-kind="conference" data-ru="0" data-year="2026"><span class="no">54</span><span class="ti"><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a></span> <span class="au"><b>Paznikov A.</b>, Schwarz M., Kogutenko A., Osipov Y., Mathur U.</span> <span class="ve"><i>Proceedings of the 2026 ACM SIGOPS Annual Technical Conference (ATC)</i>. – 2026. – P. 223-238. DOI: 10.1145/3828523.3857050.</span> <span class="tail"><span class="kd">conference</span> <a class="get" href="https://doi.org/10.1145/3828523.3857050" aria-label="DOI: Instrumentation Optimization for Practical Dynamic Race Detection">doi</a></span></li><li id="p53" data-kind="preprint" data-ru="0" data-year="2025"><span class="no">53</span><span class="ti"><a href="../../publications/paznikov2024-rma-collective.pdf">Towards Efficient Collectives for MPI Remote Memory Access</a></span> <span class="au"><b>Paznikov, A.A.</b>, 2025.</span> <span class="ve">(preprint).</span> <span class="tail"><span class="kd">preprint</span> <a class="get" href="../../publications/paznikov2024-rma-collective.pdf" aria-label="PDF: Towards Efficient Collectives for MPI Remote Memory Access">pdf</a></span></li><li id="p52" data-kind="journal" data-ru="1" data-year="2024"><span class="no">52</span><span class="ti"><a href="https://doi.org/10.17223/19988605/66/10">Binomial Tree Broadcast in Remote Memory Access Model</a></span> <span class="au"><b>Paznikov A.A.</b></span> <span class="ve"><i>Tomsk state university journal of control and computer science</i>, 2024. – N. 66 – pp. 97-107 (in Russian).</span> <span class="tail"><span class="kd">journal · in Russian</span> <a class="get" href="https://doi.org/10.17223/19988605/66/10" aria-label="DOI: Binomial Tree Broadcast in Remote Memory Access Model">doi</a></span></li><li id="p51" data-kind="conference" data-ru="0" data-year="2024"><span class="no">51</span><span class="ti"><a href="https://doi.org/10.1051/e3sconf/202454803006">MPI task mapping for multi-cluster HPC systems</a></span> <span class="au"><b>Paznikov, A.A.</b> and Kurnosov, M.G., 2024.</span> <span class="ve">In <i>E3S Web of Conferences</i> (Vol. 548, p. 03006). EDP Sciences.</span> <span class="tail"><span class="kd">conference</span> <a class="get" href="https://doi.org/10.1051/e3sconf/202454803006" aria-label="DOI: MPI task mapping for multi-cluster HPC systems">doi</a></span></li><li id="p50" data-kind="conference" data-ru="0" data-year="2024"><span class="no">50</span><span class="ti"><a href="https://doi.org/10.1051/e3sconf/202454803007">Decentralized lock-free distributed queue in MPI remote memory access model</a></span> <span class="au"><b>Paznikov, A.A.</b>, Burachenko, A.V. and Abuelsoud, M.M., 2024.</span> <span class="ve">In <i>E3S Web of Conferences</i> (Vol. 548, p. 03007). EDP Sciences.</span> <span class="tail"><span class="kd">conference</span> <a class="get" href="https://doi.org/10.1051/e3sconf/202454803007" aria-label="DOI: Decentralized lock-free distributed queue in MPI remote memory access model">doi</a></span></li></ol>
+<p class="more"><a href="publications.html">All 54 publications, with search and filters<span aria-hidden="true">&nbsp;→</span></a></p>
+</div>
+</section>
+
+<section class="page sec" id="experience" aria-labelledby="exp-h">
+<h2 class="mh" id="exp-h">Experience</h2>
+<div class="text">
+<ul class="list"><li><b>Senior Research Fellow</b>, National University of Singapore<span class="yr">, 2024–.</span> LLVM analyses that make ThreadSanitizer up to 1.9× faster (ACM SIGOPS ATC 2026), parts under review upstream; the LLVM toolchain for Capstone, a <span class="nw">RISC-V</span> capability extension; WTC, an MLIR compiler for multithreading.</li><li><b>Associate Professor &amp; Senior Researcher</b>, Saint Petersburg Electrotechnical University “LETI”<span class="yr">, 2016–2024.</span> Parallel programming, computer systems and performance engineering; LLVM data-layout passes; MPI RMA collectives and relaxed distributed data structures; scalable locks. Supervised more than 30 bachelor and master students and 3 PhD students.</li><li><b>Senior Research Engineer (part-time consultant)</b>, Huawei<span class="yr">, 2021.</span> Data layout optimisation; LLVM-based static analysis.</li><li><b>Research Scientist</b>, Rzhanov Institute of Semiconductor Physics SB RAS<span class="yr">, 2011–2018.</span> Mapping MPI programs to distributed systems; decentralised scheduling for multiclusters and grids; collectives and profiling for Chapel.</li><li><b>Associate Professor</b>, Siberian State University of Telecommunications and Information Sciences<span class="yr">, 2009–2016.</span> Parallel computing, distributed systems, C++; designed and administered computer clusters.</li><li><b>Software Engineer (intern)</b>, Intel<span class="yr">, 2011.</span> Interoperability of Intel ArBB, Cilk Plus and TBB.</li></ul>
+<p class="run"><b>Education.</b> Ph.D. in Computer Science (2010–2013) and M.S. in Computer Science (2005–2010),
+Siberian State University of Telecommunications and Information Sciences, Novosibirsk.
+<a href="../../publications/Paznikov-Thesis-2013.pdf">Thesis (PDF)</a>.</p>
+</div>
+</section>
+
+<section class="page sec" id="service" aria-labelledby="svc-h">
+<h2 class="mh" id="svc-h">Funding and service</h2>
+<div class="text">
+<details open><summary><span class="st">Research grants, as principal investigator</span> <span class="ct">8</span></summary><ul class="plain"><li>Adaptive data layout optimization algorithms and software, Huawei Technologies (2021-2023)</li><li>Grant 22-21-00686. Algorithms and software for optimizing parallel program execution in remote memory access model, Russian Science Foundation (2022-2023)</li><li>Grant of the Vladimir Potanin Foundation for Master’s Degree Teachers, The Vladimir Potanin Foundation (2020-2021)</li><li>Grant 19-07-00784. Design of methods, algorithms, and software for scalable synchronization for multiprocessor computer systems, Russian Foundation for Basic Research (2019-2021)</li><li>Project SP-4971.2018.5. Development of Scalable Tools for Synchronization in Distributed Computer Systems, Russian Federation President Council on Grants for governmental support for young Russian scientists (2018-2020)</li><li>1) Tools for optimization of communications in MPI-programs, 2) Scalable tools for thread synchronization on multiarchitectural hierarchical computer systems, Government of Saint Petersburg (2017, 2018)</li><li>Grant 12-07-31016. Algorithms and Software for Optimizing of Parallel Programs’ Execution in Exascale Grid Systems, Russian Foundation for Basic Research (2012-2013)</li><li>Award on Youth Science and Innovation Competition U.M.N.I.K., The Foundation for Assistance to Small Innovative Enterprises in Science and Technology, Russia (2012-2014)</li></ul></details>
+<details><summary><span class="st">Program committees and editorial boards</span> <span class="ct">5</span></summary><ul class="plain"><li>Guest Editor, MDPI ”Symmetry”. Special Issue ”Symmetry in Distributed Algorithms and Parallel Algorithms and Their Applications” (2021-2023, Basel, Switzerland)</li><li>Program Committee Member, The XIII Majorov International Conference on Software Engineering (2021, Russia)</li><li>Invited Expert, The Third Summer School on Practice and Theory of Distributed Computing (2020, Russia)</li><li>Program Committee Member, The Majorov International Conference on Software Engineering and Computer Systems (2020, Russia)</li><li>Organizer and Committee Member, 13th International Symposium ”Intelligent Systems – 2018” (2018, Russia)</li></ul></details>
+<details><summary><span class="st">Honours and awards</span> <span class="ct">8</span></summary><ul class="plain"><li>Best Section Oral Presentation Award, The XIII Majorov International Conference on Software Engineering and Computer Systems, 2021</li><li>Best Paper Award, V Russian Conference ”Supercomputer Technologies”, 2018</li><li>Best young researcher in higher education, 2014 (Novosibirsk)</li><li>Finalist, Novosibirsk City Hall Research Grant, 2014</li><li>Finalist, Award on Youth Science and Innovation Competition U.M.N.I.K., 2012</li><li>Best Paper Award, II Russian Conference ”Supercomputer Technologies”, 2011</li><li>II Award, XLIX International Scientific Student Conference NSU, Novosibirsk, 2011</li><li>III Award, XLVI International Scientific Student Conference NSU, Novosibirsk, 2008</li></ul></details>
+</div>
+</section>
+
+<section class="page sec" id="contact" aria-labelledby="ct-h">
+<h2 class="mh" id="ct-h">Contact</h2>
+<div class="text">
+<p class="mail"><a href="#contact" data-mail="apaznikov [at] gmail.com">apaznikov [at] gmail.com</a></p>
+<ul class="links"><li><a href="https://github.com/apaznikov">GitHub</a></li><li><a href="https://www.linkedin.com/in/apaznikov/">LinkedIn</a></li><li><a href="https://scholar.google.com/citations?user=eRU91YoAAAAJ">Google Scholar</a></li><li><a href="https://dblp.org/pid/296/1351.html">DBLP</a></li><li><a href="https://dblp.org/pid/272/7356.html">DBLP (second profile)</a></li><li><a href="https://orcid.org/0000-0002-3735-6882">ORCID</a></li><li><a href="https://t.me/sysproghub">Telegram blog (in Russian)</a></li><li><a href="../../Alexey-Paznikov-CV.pdf">CV (PDF)</a></li></ul>
+</div>
+</section>
+</main>
+<footer class="colophon"><div class="page"><div class="text">
+<p>Set in Alegreya. Last updated December 2026. <a href="https://github.com/apaznikov">github.com/apaznikov</a></p>
+</div></div></footer>
+<script>
+(function(){var r=document.documentElement,bs=[].slice.call(document.querySelectorAll('.mode button'));
+function cur(){var a=r.getAttribute('data-theme');return a==='light'||a==='dark'?a:'auto'}
+function show(){var c=cur();bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mode')===c?'true':'false')})}
+bs.forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-mode');
+if(m==='auto'){r.removeAttribute('data-theme');try{localStorage.removeItem('home-theme')}catch(e){}}
+else{r.setAttribute('data-theme',m);try{localStorage.setItem('home-theme',m)}catch(e){}}show()})});show();
+var top=document.getElementById('top');addEventListener('scroll',function(){top.classList.toggle('stuck',scrollY>8)},{passive:true});
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.setAttribute('data-was',d.open?'1':'0');d.open=true})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was]').forEach(function(d){d.open=d.getAttribute('data-was')==='1'})});
+})();
+</script>
+<script>document.querySelectorAll('a[data-mail]').forEach(function(a){a.href='mailto:'+a.getAttribute('data-mail').replace(' [at] ','\x40')})</script>
+
+</body>
+</html>
