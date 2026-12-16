@@ -474,19 +474,13 @@ def entry(C, no, e):
 
 
 def pub_title(p):
-    s = K.split(p['text'])
-    return p.get('title') or (s[1].strip().rstrip('.') if s else p['text'][:90])
+    return p.get('title') or p['bib']['title']
 
 
 def pub_parts(C, p):
-    """(title html, authors html, venue html) or None when the citation's shape is not recognised."""
-    s = K.split(p['text'])
-    if not s:
-        return None
-    a, t, v = s
-    t = t.strip()
-    _, v = K.venue_clean(v)
-    return C.title_html(p, t.rstrip('.')), C.mark_self(a.strip().rstrip(',')), C.esc(v.strip())
+    """(title html, authors html, venue html), IEEE style from the paper's record in _src/pubs.py."""
+    a, t, v = C.pub_parts(p)
+    return t, a, v
 
 
 def shown_title(C, p):
@@ -500,7 +494,7 @@ def pub_item(C, n, p, meta=True):
     parts = pub_parts(C, p)
     if parts:
         t, a, v = parts
-        v = '' if v.strip('(). ') == 'preprint' else v   # the Preprint tag below says it
+        v = '' if p['bib']['type'] == 'preprint' else v   # the Preprint tag below says it
         body = f'<p class="pt">{t}</p><p class="pa">{a}</p>' + (f'<p class="pv">{v}</p>' if v else '')
     else:
         body = f'<p class="pt pfull">{C.pub_html(p)}</p>'

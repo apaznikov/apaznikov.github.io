@@ -101,17 +101,12 @@ def label(n, title, hid):
 
 
 def parts(C, p):
-    """(authors html, title html, venue text) of an entry; the title is linked when the paper has a link."""
-    s = K.split(p['text'])
-    if not s:
-        return None
-    a, t, v = s
-    return C.mark_self(a.strip()), C.title_html(p, t.strip()), K.venue_clean(v)[1].strip()
+    """(authors html, title html, venue html) of an entry; the title is linked when the paper has a link."""
+    return C.pub_parts(p)   # IEEE style, from the paper's record in _src/pubs.py; the venue is HTML
 
 
 def title_text(p):
-    s = K.split(p['text'])
-    return s[1].strip() if s else p['text']
+    return p['bib']['title']
 
 
 def get_link(C, p, title):
@@ -132,7 +127,7 @@ def tags(p):
 def entry(C, n, p, year_attr=True):
     """One paper, title first: number, title, authors (own name marked), venue, kind; the DOI/PDF at the right."""
     pr = parts(C, p)
-    body = (f'<p class="ti">{pr[1]}</p><p class="au">{pr[0]}</p><p class="ve">{C.esc(pr[2])} {tags(p)}</p>' if pr
+    body = (f'<p class="ti">{pr[1]}</p><p class="au">{pr[0]}</p><p class="ve">{pr[2]} {tags(p)}</p>' if pr
             else f'<p class="ve">{C.pub_html(p)} {tags(p)}</p>')
     ya = f' data-year="{p["year"]}"' if year_attr else ''
     return (f'<li id="p{n}" data-n="{n}" data-kind="{p["kind"]}" data-ru="{int(p["ru"])}"{ya}>'
@@ -181,7 +176,7 @@ def record_home(C, nums):
         meta = f'<span class="rc-no">{n}</span><span>{p["year"]}</span><span>{LABELS["kinds"][p["kind"]]}</span>' + \
                ('<span>In Russian</span>' if p['ru'] else '')
         if pr:
-            body = f'<p class="rc-t">{pr[1]}</p><p class="rc-a">{pr[0]}</p><p class="rc-v">{C.esc(pr[2])}</p>'
+            body = f'<p class="rc-t">{pr[1]}</p><p class="rc-a">{pr[0]}</p><p class="rc-v">{pr[2]}</p>'
         else:
             body = f'<p class="rc-v">{C.pub_html(p)}</p>'
         cards.append(f'<li data-n="{n}"{" class=\"on\"" if n == nums[0][0] else ""}><p class="rc-m">{meta}</p>{body}</li>')

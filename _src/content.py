@@ -1,10 +1,13 @@
 """content.py: the homepage's content. The long lists (publications, honours, committees, grants) are read from
 _src/previous-site/index.html, a frozen copy of the old homepage, so nothing in them is retyped; the tables below hold
-the rest. Add new publications to EXTRA_PUBS."""
+the rest. Add new publications to EXTRA_PUBS, with a structured record in _src/pubs.py: the citations are rendered from
+those records in IEEE style (pub_html, pub_parts), not from the old lines."""
 import html
 import re
 from pathlib import Path
 from types import SimpleNamespace
+
+import pubs as bibdata   # the structured records, one per paper (not "pubs": content.pubs() is the parser below)
 
 TUTORIAL = 'https://apaznikov.github.io/memory-safety-in-hardware/'
 GPU_COURSE = 'https://apaznikov.github.io/gpu-from-the-inside/'
@@ -141,30 +144,93 @@ PUB_LINKS = [
      'publications/paznikov2024-rma-collective.pdf', 'Towards Efficient Collectives for MPI Remote Memory Access'),
 ]
 
-AUTH_TITLE = re.compile(r'^(.*?\b[A-Z][a-z]*\.(?: ?[A-Z]\.)?)\s+(?=[A-Z][a-z])(.+?)\s*//')
+# ---- IEEE reference style. Each paper's structured record (_src/pubs.py) is attached as p['bib']; the citation is
+# rendered from it, never from the old line. Journal:  A. B. Author, C. Author, and D. Author, "Title," Journal, vol. X,
+# no. Y, pp. a–b, Year, doi: ... .  Conference:  ..., "Title," in Proc. Conference, Year, pp. a–b, doi: ... .
+DASH = '\u2013'
+NOWRAP = '<span style="white-space:nowrap">{}</span>'
 
 
-def _title_span(text, title):
-    words = re.findall(r'[A-Za-z0-9]+', title)
-    m = re.search(r'\W+'.join(map(re.escape, words)), text, flags=re.I) if words else None
-    if m:
-        return m.span()
-    m = AUTH_TITLE.match(text)
-    return m.span(2) if m else None
+def _names(names, wrap):
+    xs = [wrap(n) for n in names]
+    if len(xs) <= 2:
+        return ' and '.join(xs)
+    return ', '.join(xs[:-1]) + ', and ' + xs[-1]
+
+
+def _venue(r):
+    """[(text, italic)] segments of everything after the title, joined by ', ' (the DOI and the full stop excluded)."""
+    pages = None
+    if 'pages' in r:
+        pages = f'pp. {r["pages"].replace("-", DASH)}' if '-' in r['pages'] else f'p. {r["pages"]}'
+    elif 'article' in r:
+        pages = f'Art. no. {r["article"]}'
+    vol = [f'vol. {r["volume"]}'] if 'volume' in r else []
+    vol += [f'pt. {r["part"]}'] if 'part' in r else []
+    if r['type'] == 'journal':
+        segs = [(r['container'], True)] + [(s, False) for s in vol + ([f'no. {r["number"]}'] if 'number' in r else [])
+                                           + ([pages] if pages else []) + [str(r['year'])]]
+    elif r['type'] == 'conference':
+        name = r['container'] if r.get('proc') is False else 'Proc. ' + r['container']
+        segs = [(name, True)] + [(s, False) for s in ([r['series']] if 'series' in r else []) + vol
+                                 + ([r['publisher']] if 'publisher' in r else []) + [str(r['year'])] + ([pages] if pages else [])]
+    else:  # preprint
+        segs = [('preprint', False), (str(r['year']), False)]
+    if 'status' in r:
+        segs.append((r['status'], False))
+    if r.get('ru'):
+        segs[-1] = (segs[-1][0] + ' (in Russian)', segs[-1][1])
+    return segs
+
+
+def _venue_text(r, italic=lambda s: s, e=lambda s: s):
+    lead = 'in ' if r['type'] == 'conference' else ''
+    v = lead + ', '.join(italic(e(s)) if it else e(s) for s, it in _venue(r))
+    return v + (f', doi: {e(r["doi"])}.' if 'doi' in r else '.')
+
+
+def cite_text(r):
+    """The whole IEEE citation as plain text (search, review, data attributes)."""
+    return f'{_names(r["authors"], str)}, \u201c{r["title"]},\u201d {_venue_text(r)}'
+
+
+def pub_parts(p):
+    """(authors html, title html, venue html) for the layouts that set the title first: the owner's name in bold, the
+    title linked when the paper has a link (no quotes), the venue with the journal or proceedings name in italics."""
+    r = p['bib']
+    v = _venue_text(r, italic=lambda s: f'<i>{s}</i>', e=esc)
+    # keep "vol. 9", "pp. 7–11" and a name's initials with its surname on one line; a style, not a no-break space, so
+    # the text (search, copy) keeps ordinary spaces
+    v = re.sub(r'\b((?:pp|p|vol|no|pt)\. \d+(?:' + DASH + r'\d+)?)', NOWRAP.format(r'\1'), v)
+    return _names(r['authors'], lambda n: NOWRAP.format(mark_self(n))), title_html(p, r['title']), v
 
 
 def pub_html(p):
-    """The entry with its own name in bold and its title linked to the paper."""
-    t = p['text']
-    s = _title_span(t, p['title']) if p.get('url') else None
-    if not s:
-        return mark_self(t)
-    return f'{mark_self(t[:s[0]])}<a href="{esc(p["url"])}">{esc(t[s[0]:s[1]])}</a>{mark_self(t[s[1]:])}'
+    """The whole citation in IEEE style: the owner's name in bold, the title linked to the paper when it has a link."""
+    a, t, v = pub_parts(p)
+    return f'{a}, \u201c{t},\u201d {v}'
 
 
 def title_html(p, title):
     """A title shown on its own (the split layouts), linked when the paper has a link."""
     return f'<a href="{esc(p["url"])}">{esc(title)}</a>' if p.get('url') else esc(title)
+
+
+def attach_bib(P):
+    """Give every paper its record from pubs.py (matched by the original line, exactly one each) and its citation."""
+    recs = {}
+    for r in bibdata.PUBS:
+        assert r['src'] not in recs, 'two records for one line: ' + r['src'][:80]
+        recs[r['src']] = r
+    for p in P:
+        r = recs.pop(p['text'], None)
+        assert r is not None, 'no record in _src/pubs.py for: ' + p['text'][:90]
+        u = p.get('url') or ''
+        doi = u[len('https://doi.org/'):] if u.startswith('https://doi.org/') else None
+        assert r.get('doi') == doi, ('the record\'s DOI differs from the link', r.get('doi'), doi, r['src'][:60])
+        p['bib'], p['cite'] = r, cite_text(r)
+        p['cite_authors'], p['cite_venue'] = _names(r['authors'], str), _venue_text(r)
+    assert not recs, 'records in _src/pubs.py match no paper: ' + '; '.join(k[:60] for k in recs)
 
 
 EXTRA_PUBS = [
@@ -221,16 +287,18 @@ def link(text, href, cls=''):
 
 def mark_self(t):
     e = esc(t)
-    return re.sub(r'(Paznikov,? ?A\.?(?: ?A\.)?|Paznikov A\.A\.|PaznikovA\.)', r'<b>\1</b>', e)
+    return re.sub(r'(A\. (?:A\. )?Paznikov|Paznikov,? ?A\.?(?: ?A\.)?|Paznikov A\.A\.|PaznikovA\.)', r'<b>\1</b>', e)
 
 
 def load(site):
     L[:] = text_lines((Path(site) / 'index.html').read_text(encoding='utf-8'))
     P = pubs()
+    attach_bib(P)
     honors = [l for l in section('Honors & Awards', ('Selected Publications', 'Journal Articles')) if len(l) > 20]
     comm = [l for l in section('Program Committees & Journal Editorial Boards', ('Research Grants',)) if len(l) > 20]
     grants = [re.sub(r'^Principal investigator, ', '', l) for l in section('Research Grants', ('Attended', 'Schools')) if len(l) > 20]
     assert len(P) > 40 and honors and comm and grants, (len(P), len(honors), len(comm), len(grants))
     return SimpleNamespace(PUBS=P, HONORS=honors, COMMITTEES=comm, GRANTS=grants, POSITIONS=POSITIONS, WORK=WORK,
                            LINKS=LINKS, TUTORIAL=TUTORIAL, GPU_COURSE=GPU_COURSE, NN_COURSE=NN_COURSE, esc=esc, mark_self=mark_self,
-                           MAIL=MAIL, MAIL_JS=MAIL_JS, link=link, pub_html=pub_html, title_html=title_html)
+                           MAIL=MAIL, MAIL_JS=MAIL_JS, link=link, pub_html=pub_html, pub_parts=pub_parts,
+                           title_html=title_html, cite_text=cite_text)

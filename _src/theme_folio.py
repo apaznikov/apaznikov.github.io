@@ -111,53 +111,18 @@ def sect(name, hid, inner, sid=None, cls=''):
 
 # ---- the bibliography
 
-_SEP = re.compile(r'\s[–-]\s|,\s(?=(?:19|20)\d\d)|\.\s(?=(?:19|20)\d\d)|\s\((?=Vol\.)')
-
-
-def venue_html(C, v):
-    """The venue with only the journal or conference name in italic; the rest (year, volume, pages) stays roman.
-    A separator inside a quoted conference name does not end the name."""
-    esc = C.esc
-    lead = ''
-    m = re.match(r'In\s', v)
-    if m:
-        lead, v = v[:m.end()], v[m.end():]
-    if v.startswith('('):
-        return esc(lead + v)
-    cut = None
-    for s in _SEP.finditer(v):
-        pre = v[:s.start()]
-        if (pre.count('“') + pre.count('”')) % 2 == 0 and pre.count('(') == pre.count(')'):
-            cut = s.start()
-            break
-    if cut is None:
-        cut = len(v)
-    name, rest = v[:cut], v[cut:]
-    if name.endswith('.'):
-        name, rest = name[:-1], '.' + rest
-    if not name.strip():
-        return esc(lead + v)
-    return f'{esc(lead)}<i>{esc(name)}</i>{esc(rest)}'
-
-
 def entry(C, n, p, tag='li'):
     """One paper, title first: hanging number, title (linked), authors in small caps, venue, kind, DOI or PDF."""
     esc = C.esc
-    s = K.split(p['text'])
     u = p.get('url')
-    if s:
-        a, t, v = s
-        title = t.strip().rstrip('.')
-        ti = f'<a href="{esc(u)}">{esc(title)}</a>' if u else esc(title)
-        body = (f'<span class="ti">{ti}</span> <span class="au">{C.mark_self(a.strip().rstrip(","))}</span> '
-                f'<span class="ve">{venue_html(C, K.venue_clean(v)[1].strip())}</span>')
-    else:
-        body = f'<span class="ve">{C.pub_html(p)}</span>'
+    a, ti, ve = C.pub_parts(p)   # IEEE style, from the paper's record in _src/pubs.py; the venue name already in italics
+    title = p['bib']['title']
+    body = f'<span class="ti">{ti}</span> <span class="au">{a}</span> <span class="ve">{ve}</span>'
     meta = LABELS['kinds'][p['kind']] + (f' · {LABELS["ru"]}' if p['ru'] else '')
     get = ''
     if u:
         lab = 'pdf' if u.endswith('.pdf') else 'doi'
-        get = f' <a class="get" href="{esc(u)}" aria-label="{lab.upper()}: {esc(title if s else "paper")}">{lab}</a>'
+        get = f' <a class="get" href="{esc(u)}" aria-label="{lab.upper()}: {esc(title)}">{lab}</a>'
     return (f'<{tag} id="p{n}" data-kind="{p["kind"]}" data-ru="{int(p["ru"])}" data-year="{p["year"]}">'
             f'<span class="no">{n}</span>{body} <span class="tail"><span class="kd">{meta}</span>{get}</span></{tag}>')
 

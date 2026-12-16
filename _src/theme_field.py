@@ -112,9 +112,9 @@ def sec(hid, title, inner, anchor=''):
 
 
 def parts(C, p):
-    """(title html, authors html, venue text): the title as the citation words it, linked when the paper has a link."""
-    a, t, v = K.split(p['text'])
-    return C.title_html(p, t.strip()), C.mark_self(a.strip().rstrip(',')), K.venue_clean(v)[1].strip()
+    """(title html, authors html, venue html), IEEE style from the paper's record; the title linked when it has a link."""
+    a, t, v = C.pub_parts(p)
+    return t, a, v
 
 
 def get(C, p):
@@ -131,7 +131,7 @@ def paper(C, p, tags=True):
     if tags:
         t = f' <span class="kind">{KIND[p["kind"]]}</span>' + (' <span class="kind">in Russian</span>' if p['ru'] else '')
     return (f'<li data-kind="{p["kind"]}" data-ru="{int(p["ru"])}" data-year="{p["year"]}">'
-            f'<p class="ti">{ti}</p><p class="au">{au}</p><p class="ve">{C.esc(ve)}{get(C, p)}{t}</p></li>')
+            f'<p class="ti">{ti}</p><p class="au">{au}</p><p class="ve">{ve}{get(C, p)}{t}</p></li>')
 
 
 def home(C, ctx, out):

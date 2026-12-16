@@ -115,16 +115,8 @@ addEventListener('afterprint',function(){{document.querySelectorAll('details[dat
 def pub_row(C, n, p, home=False):
     """A paper on the axis: number, kind and its link at the left; title, authors and venue at the right."""
     esc = C.esc
-    parts = K.split(p['text'])
-    if parts:
-        authors, title, venue = parts
-        sep, venue = K.venue_clean(venue)
-        title = title.strip().rstrip('.')
-        t = f'<a href="{esc(p["url"])}">{esc(title)}</a>' if p.get('url') else esc(title)
-        text = (f'<p class="ti">{t}</p><p class="au">{C.mark_self(authors.strip())}</p>'
-                f'<p class="ve">{esc(venue.strip())}</p>')
-    else:
-        text = f'<p class="au">{C.pub_html(p)}</p>'
+    authors, t, venue = C.pub_parts(p)   # IEEE style, from the paper's record in _src/pubs.py
+    text = f'<p class="ti">{t}</p><p class="au">{authors}</p><p class="ve">{venue}</p>'
     kind = LABELS['kinds'][p['kind']]
     meta = [f'<span class="no">[{n}]</span>']
     if home:
@@ -134,7 +126,7 @@ def pub_row(C, n, p, home=False):
         meta.append('<span>in Russian</span>')
     if p.get('url'):
         lab = 'PDF' if p['url'].endswith('.pdf') else 'DOI'
-        meta.append(f'<a class="get" href="{esc(p["url"])}" aria-label="{lab}: {esc(parts[1].strip().rstrip(".") if parts else str(n))}">'
+        meta.append(f'<a class="get" href="{esc(p["url"])}" aria-label="{lab}: {esc(p["bib"]["title"])}">'
                     f'{lab}{NE}</a>')
     attrs = '' if home else f' data-kind="{p["kind"]}" data-ru="{int(p["ru"])}"'
     return row(''.join(meta), text, 'pub', 'li', attrs)

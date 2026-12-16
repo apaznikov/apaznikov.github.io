@@ -111,12 +111,10 @@ def classify(C):
         hits = [a for frag, a in TOPIC_OF if frag.lower() in hay(p)]
         assert len(hits) == 1, (len(hits), p['text'][:90])
         p['area'] = hits[0]
-        s = K.split(p['text'])
-        if not p['title']:
-            assert s, p['text'][:90]
-        p['dtitle'] = (p['title'] or s[1]).strip().rstrip('.')
-        p['venue'] = re.sub(r'\s*DOI:.*$', '', K.venue_clean(s[2])[1].strip()) if s else ''
-        p['authors'] = re.sub(r'[,.]?\s*\d{4}\.?$', '', s[0].strip()).rstrip(',.') + '.' if s else ''
+        p['dtitle'] = (p['title'] or p['bib']['title']).strip().rstrip('.')
+        # IEEE style, from the paper's record in _src/pubs.py; the DOI has its own link in the readout
+        p['venue'] = re.sub(r', doi: \S+\.$', '.', p['cite_venue'])
+        p['authors'] = p['cite_authors']
     assert all(sum(f.lower() in hay(p) for p in C.PUBS) == 1 for f, _ in TOPIC_OF), 'a fragment is ambiguous'
     order = sorted(C.PUBS, key=lambda p: -p['year'])
     for i, p in enumerate(order):

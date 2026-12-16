@@ -76,13 +76,8 @@ def shell(C, ctx, title, desc, current, body, extra_js=''):
 def entry(C, n, p, kind=True):
     """One paper, title first: number, title (linked when the paper has a link), authors with the owner's name marked,
     venue, and on the publications page its kind; the DOI or PDF named as a visible target."""
-    s = K.split(p['text'])
-    if s:
-        a, t, v = s
-        venue = C.esc(K.venue_clean(v)[1].strip())
-        body = f'<p class="ti">{C.title_html(p, t.strip())}</p><p class="au">{C.mark_self(a.strip())}</p>'
-    else:   # every current entry splits; an unrecognised shape falls back to the full citation
-        venue, body = '', f'<p class="ti">{C.pub_html(p)}</p>'
+    a, t, venue = C.pub_parts(p)   # IEEE style, from the paper's record in _src/pubs.py
+    body = f'<p class="ti">{t}</p><p class="au">{a}</p>'
     meta = []
     if kind:
         meta.append(KIND.get(p['kind'], p['kind']))
