@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pubs as bibdata   # the structured records, one per paper (not "pubs": content.pubs() is the parser below)
 
-TUTORIAL = 'https://apaznikov.github.io/memory-safety-in-hardware/'
+TUTORIAL = 'https://edu.kisp-lab.org/memory-safety-in-hardware/'
 GPU_COURSE = 'https://apaznikov.github.io/gpu-from-the-inside/'
 NN_COURSE = 'https://apaznikov.github.io/compiling-neural-networks/'
 

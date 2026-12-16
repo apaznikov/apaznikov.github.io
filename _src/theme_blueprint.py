@@ -122,8 +122,8 @@ engineering, compilers, MPI and multithreading. At NUS I build compiler analyses
 <section class="wrap now" aria-labelledby="now-h">
 <h2 id="now-h"><span class="n">00</span>Now</h2>
 <ul class="dated">
-<li><span class="yr">Dec 2026</span><span><a href="{C.NN_COURSE}">Compiling neural networks</a>: an interactive course on how compilers turn models into fast code, in English and Russian.</span></li>
-<li><span class="yr">Dec 2026</span><span><a href="{C.GPU_COURSE}">GPU from the inside</a>: an interactive course on how GPUs run programs, in English and Russian.</span></li>
+<li><span class="yr">Dec 2026</span><span><a href="{C.NN_COURSE}">Compiling neural networks</a>: an interactive course on how compilers turn models into fast code.</span></li>
+<li><span class="yr">Dec 2026</span><span><a href="{C.GPU_COURSE}">GPU from the inside</a>: an interactive course on how GPUs run programs.</span></li>
 <li><span class="yr">Dec 2026</span><span><a href="{C.TUTORIAL}">Memory Safety with Hardware Capabilities</a>: an interactive tutorial with exercises and an auto-grader.</span></li>
 <li><span class="yr">Nov 2026</span><span><a href="https://doi.org/10.1145/3828523.3857050">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.</span></li>
 <li><span class="yr">2024–</span><span>Compilers and data-race detection at NUS.</span></li>
@@ -154,14 +154,14 @@ browser.</p><span class="next">Open the tutorial →</span></div>
 <p>How a GPU runs a program, in thirteen chapters: warps and divergence, coalescing, shared memory, reduction, matrix
 multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compiler backend and data races. Simulators,
 live WebGPU benches in the reader's browser and CUDA runs recorded on an RTX 2080 Ti; exercises and an instructors'
-page. In English and Russian.</p><span class="next">Open the course →</span></div>
+page.</p><span class="next">Open the course →</span></div>
 <div class="feature-fig">{warp_diagram(C)}</div></a>
 <a class="feature notebook" href="{C.NN_COURSE}">
 <div class="feature-text"><span class="kicker">Interactive course · 2026</span><h3>Compiling neural networks</h3>
 <p>How a model becomes fast code, in sixteen chapters: graph capture, a toy compiler built on the page, graph passes,
 fusion, loop schedules, the polyhedral view, matmul on a CPU, MLIR, code generation, Triton on a GPU, autotuning,
 dynamic shapes and quantisation, attention, and real compilers side by side. Live runs in the reader's browser beside
-recorded CPU, MLIR, PyTorch and Triton runs; exercises and an instructors' page. In English and Russian.</p><span class="next">Open the course →</span></div>
+recorded CPU, MLIR, PyTorch and Triton runs; exercises and an instructors' page.</p><span class="next">Open the course →</span></div>
 <div class="feature-fig">{fusion_diagram(C)}</div></a>
 </div>
 <p class="courses">Courses taught: Parallel Programming · Computer Systems · Performance Engineering (Compiler Optimisation) ·

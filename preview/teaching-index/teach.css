@@ -251,3 +251,19 @@ figcaption { padding: 12px 0 14px; border-bottom: 1px solid var(--rule); }
   .preview-banner, .theme, .skip, .plates, .band, .thumb { display: none !important; }
   .body { grid-template-columns: 1fr; }
 }
+
+/* Each course: an explicit link to its own site, with the host shown */
+.entry .open { margin: 10px 0 0; }
+.entry .open a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 560; }
+.entry .open .host { color: var(--dim); font-weight: 400; text-decoration: none; font-size: .92em; }
+
+.entry { grid-template-rows: auto auto auto 1fr; }
+.margin { grid-row: 1 / span 4; }
+.entry .open { grid-column: a; grid-row: 4; }
+@media (min-width: 600px) and (max-width: 1099px), (min-width: 600px) and (hover: none) {
+  .entry .open { grid-column: a / end; grid-row: 4; }
+}
+@media (max-width: 599px) {
+  .entry .open { grid-column: 1; grid-row: auto; }
+}

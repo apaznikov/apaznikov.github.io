@@ -184,6 +184,7 @@ def entry(c):
 <h3 class="name"><a class="go" href="{esc(c["href"])}">{esc(c["title"])}</a></h3>
 <p class="meta">{meta}</p>
 <p class="about">{esc(c["blurb"])}</p>
+<p class="open"><a href="{esc(c["href"])}">{esc(c["cta"])}<span aria-hidden="true"> →</span> <span class="host">{esc(c["href"].split("/")[2])}</span></a></p>
 <div class="band" aria-hidden="true">{plate_svg(c["key"], wide=True)}</div>
 </li>'''
 

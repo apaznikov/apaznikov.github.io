@@ -36,7 +36,7 @@ LABELS = {
     'back': 'Back to the homepage',
     'skip': 'Skip to the courses',
     'fonts': 'Set in Archivo and Source Serif 4 under the SIL Open Font License.',
-    'desc': 'Interactive courses and a tutorial by Alexey Paznikov, in English and Russian, and the university courses he has taught.',
+    'desc': 'Interactive courses and a tutorial by Alexey Paznikov, and the university courses he has taught.',
 }
 # Poster of each course (key from homekit.courses): motif and hue. The hues follow Monograph C's plates:
 # memory safety in the homepage's blue, the GPU course in its warm orange, the compiler course in its green.

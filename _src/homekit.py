@@ -89,8 +89,8 @@ def now_items(C, short=False):
                 ('Nov 2026', f'<a href="{ATC}">Race-detection paper</a> at ACM SIGOPS ATC 2026.'),
                 ('2024–', 'Compilers and data-race detection at NUS.')]
     return [
-        ('Dec 2026', f'<a href="{C.NN_COURSE}">Compiling neural networks</a>: an interactive course on how compilers turn models into fast code, in English and Russian.'),
-        ('Dec 2026', f'<a href="{C.GPU_COURSE}">GPU from the inside</a>: an interactive course on how GPUs run programs, in English and Russian.'),
+        ('Dec 2026', f'<a href="{C.NN_COURSE}">Compiling neural networks</a>: an interactive course on how compilers turn models into fast code.'),
+        ('Dec 2026', f'<a href="{C.GPU_COURSE}">GPU from the inside</a>: an interactive course on how GPUs run programs.'),
         ('Dec 2026', f'<a href="{C.TUTORIAL}">Memory Safety with Hardware Capabilities</a>: an interactive tutorial with exercises and an auto-grader.'),
         ('Nov 2026', f'<a href="{ATC}">Instrumentation Optimization for Practical Dynamic Race Detection</a>, published in the proceedings of ACM SIGOPS ATC 2026.'),
         ('2024–', 'Compilers and data-race detection at NUS.'),
@@ -99,17 +99,15 @@ def now_items(C, short=False):
 
 TUTORIAL_BLURB = ('How a capability processor enforces memory safety in hardware, in six chapters: buffer overflows, use '
                   'after free and pointers made from integers, recorded on an FPGA board and in QEMU and compared with '
-                  'x86-64 and AddressSanitizer. Predict-first exercises, memory scenes, an in-browser emulator and labs. '
-                  'In English and Russian.')
+                  'x86-64 and AddressSanitizer. Predict-first exercises, memory scenes, an in-browser emulator and labs.')
 GPU_BLURB = ('How a GPU runs a program, in thirteen chapters: warps and divergence, coalescing, shared memory, reduction, '
              'matrix multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compiler backend and data '
              'races. Simulators, live WebGPU benches in the reader\'s browser and CUDA runs recorded on an RTX 2080 Ti; '
-             'exercises and an instructors\' page. In English and Russian.')
+             'exercises and an instructors\' page.')
 NN_BLURB = ('How a model becomes fast code, in sixteen chapters: graph capture, a toy compiler built on the page, graph '
             'passes, fusion, loop schedules, the polyhedral view, matmul on a CPU, MLIR, code generation, Triton on a GPU, '
             'autotuning, dynamic shapes and quantisation, attention, and real compilers side by side. Live runs in the '
-            'reader\'s browser beside recorded CPU, MLIR, PyTorch and Triton runs; exercises and an instructors\' page. '
-            'In English and Russian.')
+            'reader\'s browser beside recorded CPU, MLIR, PyTorch and Triton runs; exercises and an instructors\' page.')
 
 
 def courses(C):
