@@ -24,10 +24,10 @@ import content  # noqa: E402
 
 LIVE = 'blueprint'
 # (key, label); the order of the banner. The first one lives at preview/ itself.
-VARIANTS = [('blueprint', 'Blueprint'), ('monograph-a', 'Monograph A'), ('monograph', 'Monograph B'), ('monograph-c', 'Monograph C'), ('trace', 'Trace'),
+VARIANTS = [('blueprint', 'Blueprint'), ('monograph-a', 'Monograph A'), ('monograph', 'Monograph B'), ('monograph-c', 'Monograph C'), ('monograph-d', 'Monograph D'), ('raisonne', 'Raisonné'), ('bill', 'Bill'), ('stack', 'Stack'), ('trace', 'Trace'),
             ('addrspace', 'Address space'), ('mosaic', 'Mosaic'), ('feature', 'Feature')]
 # a variant rendered by another variant's theme module (the theme reads ctx.key)
-MODULES = {'monograph-a': 'monograph', 'monograph-c': 'monograph'}
+MODULES = {'monograph-a': 'monograph', 'monograph-c': 'monograph', 'monograph-d': 'monograph_d'}
 NOINDEX = '<meta name="robots" content="noindex">'
 # files of the site root that pages link to relatively; a preview page sits one or two levels below
 ROOT_LINKS = ('href="Alexey-Paznikov-CV.pdf"', 'href="publications/')
