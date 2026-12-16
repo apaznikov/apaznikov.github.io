@@ -6,7 +6,7 @@
 Content: _src/content.py (plus the text the variants share with the live page, in _src/homekit.py).
 Design: one theme_<key>.py per design, with its assets in _src/<key>/. Jekyll does not publish _src/.
 
-    index.html, publications.html, home.css, pubs.js   the live homepage, in the Monograph C design (since 2026-12-16)
+    index.html, publications.html, home.css, pubs.js   the live homepage, in the Monograph C2 design (since 2026-12-16)
     preview/                                            every design variant, with a banner linking them all; Blueprint
                                                         at preview/ itself, the others at preview/<key>/. noindex.
 """
@@ -22,7 +22,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import content  # noqa: E402
 
-LIVE = 'monograph-c'  # Blueprint was live until 2026-12-16; it stays at preview/
+LIVE = 'monograph-c2'  # Blueprint was live until 2026-12-16, Monograph C until later that day; both stay in preview/
 # (key, label); the order of the banner. The first one lives at preview/ itself.
 VARIANTS = [('blueprint', 'Blueprint'), ('monograph-a', 'Monograph A'), ('monograph', 'Monograph B'), ('monograph-c', 'Monograph C'), ('monograph-c2', 'Monograph C2'), ('field', 'Field'), ('folio', 'Folio'), ('axis', 'Axis'), ('teaching-programme', 'Teaching (programme)'), ('teaching-index', 'Teaching (index)'), ('monograph-d', 'Monograph D'), ('raisonne', 'Raisonné'), ('bill', 'Bill'), ('stack', 'Stack'), ('trace', 'Trace'),
             ('addrspace', 'Address space'), ('mosaic', 'Mosaic'), ('feature', 'Feature')]
