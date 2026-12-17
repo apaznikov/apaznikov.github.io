@@ -247,9 +247,9 @@ POSITIONS = [
     ('2016–2024', 'Associate Professor & Senior Researcher', 'Saint Petersburg Electrotechnical University “LETI”',
      'Parallel programming, computer systems and performance engineering; LLVM data-layout passes; MPI RMA collectives and relaxed distributed data structures; scalable locks. Supervised more than 30 bachelor and master students and 3 PhD students.'),
     ('2021', 'Senior Research Engineer (part-time consultant)', 'Huawei', 'Data layout optimisation; LLVM-based static analysis.'),
-    ('2011–2018', 'Research Scientist', 'Rzhanov Institute of Semiconductor Physics SB RAS',
+    ('2011–2017', 'Research Scientist', 'Rzhanov Institute of Semiconductor Physics SB RAS',
      'Mapping MPI programs to distributed systems; decentralised scheduling for multiclusters and grids; collectives and profiling for Chapel.'),
-    ('2009–2016', 'Associate Professor', 'Siberian State University of Telecommunications and Information Sciences',
+    ('2010–2017', 'Associate Professor', 'Siberian State University of Telecommunications and Information Sciences',
      'Parallel computing, distributed systems, C++; designed and administered computer clusters.'),
     ('2011', 'Software Engineer (intern)', 'Intel', 'Interoperability of Intel ArBB, Cilk Plus and TBB.'),
 ]
