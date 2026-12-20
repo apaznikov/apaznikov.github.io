@@ -105,10 +105,11 @@ GPU_BLURB = ('How a GPU runs a program, in fifteen chapters: warps and divergenc
              'matrix multiply, tensor cores, fusion, the roofline, streams, FlashAttention, a compiler backend, data '
              'races, parallel patterns and many GPUs. Simulators, live WebGPU benches in the reader\'s browser and CUDA '
              'runs recorded on RTX 2080 Ti cards; exercises, programming assignments and an instructors\' page.')
-NN_BLURB = ('How a model becomes fast code, in sixteen chapters: what a model asks of the hardware, graph capture, a toy compiler built on the page, graph '
+NN_BLURB = ('How a model becomes fast code, in eighteen chapters: what a model asks of the hardware, graph capture, a toy compiler built on the page, graph '
             'passes, fusion, loop schedules, the polyhedral view, matmul on a CPU, MLIR, code generation, Triton on a GPU, '
-            'autotuning, dynamic shapes and quantisation, attention, real compilers side by side, and a workshop that extends the toy compiler. Live runs in the '
-            'reader\'s browser beside recorded CPU, MLIR, PyTorch and Triton runs; exercises and an instructors\' page.')
+            'autotuning, dynamic shapes and quantisation, attention, real compilers side by side, a workshop that extends the toy compiler, automatic differentiation as a graph '
+            'transform, and serving language models. Live runs in the '
+            'reader\'s browser beside recorded CPU, MLIR, PyTorch and Triton runs; exercises, labs and an instructors\' page.')
 
 
 def courses(C):
